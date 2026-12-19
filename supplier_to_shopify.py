@@ -149,7 +149,7 @@ def scrape_shopify(base, path):
     else:
         endpoint = f"{base}/products.json"
 
-    products, page = [], 1
+    products, seen, page = [], set(), 1
     while True:
         r = get(endpoint, params={"limit": 250, "page": page})
         if not r or r.status_code != 200:
@@ -160,8 +160,12 @@ def scrape_shopify(base, path):
             break
         if not batch:
             break
-        print(f"  page {page}: {len(batch)} products")
-        for p in batch:
+        new = [p for p in batch if p.get("id") not in seen]
+        print(f"  page {page}: {len(batch)} products ({len(new)} new)")
+        if not new:  # store is repeating pages -> finished
+            break
+        for p in new:
+            seen.add(p.get("id"))
             products.append(normalise_shopify(p, base))
         page += 1
         time.sleep(0.5)
