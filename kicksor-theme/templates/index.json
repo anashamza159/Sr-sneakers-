@@ -445,7 +445,7 @@
         "l7"
       ],
       "settings": {
-        "style": "spotlight",
+        "style": "split",
         "image_side": "right",
         "image_desktop": "shopify://shop_images/kicksor-pitch-boots.jpg",
         "image_mobile": "shopify://shop_images/kicksor-pitch-boots.jpg",
@@ -458,8 +458,8 @@
         "show_products": true,
         "products_heading": "Trending boots",
         "limit": 10,
-        "scheme": "ink",
-        "pt": 0,
+        "scheme": "white",
+        "pt": 72,
         "pb": 64
       }
     },
@@ -504,6 +504,231 @@
         "pt": 0,
         "pb": 64
       }
+    },
+    "orders_proof": {
+      "type": "customer-proof",
+      "blocks": {
+        "shot_1": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5408.jpg",
+            "caption": ""
+          }
+        },
+        "shot_2": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5918.jpg",
+            "caption": ""
+          }
+        },
+        "shot_3": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6697.jpg",
+            "caption": ""
+          }
+        },
+        "shot_4": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5923.jpg",
+            "caption": ""
+          }
+        },
+        "shot_5": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5925.jpg",
+            "caption": ""
+          }
+        },
+        "shot_6": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6692.jpg",
+            "caption": ""
+          }
+        },
+        "shot_7": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5001.jpg",
+            "caption": ""
+          }
+        },
+        "shot_8": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5920.jpg",
+            "caption": ""
+          }
+        },
+        "shot_9": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5921.jpg",
+            "caption": ""
+          }
+        },
+        "shot_10": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5919.jpg",
+            "caption": ""
+          }
+        },
+        "shot_11": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6694.jpg",
+            "caption": ""
+          }
+        },
+        "shot_12": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6690.jpg",
+            "caption": ""
+          }
+        },
+        "shot_13": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6691.jpg",
+            "caption": ""
+          }
+        },
+        "shot_14": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6687.jpg",
+            "caption": ""
+          }
+        },
+        "shot_15": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6686.jpg",
+            "caption": ""
+          }
+        },
+        "shot_16": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5916.jpg",
+            "caption": ""
+          }
+        },
+        "shot_17": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6685.jpg",
+            "caption": ""
+          }
+        },
+        "shot_18": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6693.jpg",
+            "caption": ""
+          }
+        },
+        "shot_19": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_4507.jpg",
+            "caption": ""
+          }
+        },
+        "shot_20": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_4518.jpg",
+            "caption": ""
+          }
+        },
+        "shot_21": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_4519.jpg",
+            "caption": ""
+          }
+        },
+        "shot_22": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_4585.jpg",
+            "caption": ""
+          }
+        },
+        "shot_23": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_4766.jpg",
+            "caption": ""
+          }
+        },
+        "shot_24": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5922.jpg",
+            "caption": ""
+          }
+        },
+        "shot_25": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_5924.jpg",
+            "caption": ""
+          }
+        },
+        "shot_26": {
+          "type": "shot",
+          "settings": {
+            "image": "shopify://shop_images/kicksor-order-IMG_6698.jpg",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "shot_1",
+        "shot_2",
+        "shot_3",
+        "shot_4",
+        "shot_5",
+        "shot_6",
+        "shot_7",
+        "shot_8",
+        "shot_9",
+        "shot_10",
+        "shot_11",
+        "shot_12",
+        "shot_13",
+        "shot_14",
+        "shot_15",
+        "shot_16",
+        "shot_17",
+        "shot_18",
+        "shot_19",
+        "shot_20",
+        "shot_21",
+        "shot_22",
+        "shot_23",
+        "shot_24",
+        "shot_25",
+        "shot_26"
+      ],
+      "settings": {
+        "eyebrow": "Real orders",
+        "heading": "Straight from our customers",
+        "text": "<p>Unedited messages and photos customers sent us after their order arrived. Tap any screenshot to see it full size.</p>",
+        "per_row": 5,
+        "note": "",
+        "scheme": "ink",
+        "pt": 72,
+        "pb": 72
+      }
     }
   },
   "order": [
@@ -517,6 +742,7 @@
     "jerseys_feature",
     "tabs",
     "reviews",
+    "orders_proof",
     "benefits",
     "gallery",
     "newsletter"

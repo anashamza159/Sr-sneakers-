@@ -295,5 +295,11 @@
     "close": "Close social and contact links",
     "email": "Email us",
     "support": "Contact us"
+  },
+  "proof": {
+    "count": "real customer messages",
+    "alt": "Customer order message {{ n }}",
+    "open": "View full size",
+    "editor_empty": "Add screenshots in this section's blocks to show real customer messages."
   }
 }
