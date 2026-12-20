@@ -2,7 +2,30 @@
   assign menu = section.settings.menu
   assign megas = section.blocks | where: 'type', 'mega'
 -%}
-<div class="header-wrapper" data-header data-hide="{{ section.settings.hide_on_scroll }}">
+{%- liquid
+  assign hs = section.settings
+  assign sticky_ann = false
+  if hs.sticky_header and hs.sticky_announcement
+    assign sticky_ann = true
+  endif
+-%}
+{% style %}
+  :root {
+    --hdr-h-m: {{ hs.height_mobile }}px;
+    --hdr-h-d: {{ hs.height_desktop }}px;
+    --hdr-compact: {{ hs.compact_offset }}px;
+    --logo-w-m: {{ hs.logo_width_mobile }}px;
+    --logo-w-d: {{ hs.logo_width_desktop }}px;
+    {%- if hs.bg != blank and hs.bg.alpha != 0.0 %}--hdr-bg: {{ hs.bg }};{% endif %}
+  }
+  {%- if hs.sticky_header %}
+  .section-header { position: sticky; top: var(--ann-sticky-h, 0px); z-index: 60; }
+  {%- endif %}
+  {%- if sticky_ann %}
+  .section-announcement { position: sticky; top: 0; z-index: 61; }
+  {%- endif %}
+{% endstyle %}
+<div class="header-wrapper" data-header data-sticky="{{ hs.sticky_header }}" data-sticky-ann="{{ sticky_ann }}" data-shrink="{{ hs.shrink_on_scroll }}" data-hide="false">
   <header class="header{% if section.settings.scheme == 'ink' %} scheme-ink{% endif %}">
     <div class="page-width header__inner">
       <div class="header__left">
@@ -10,7 +33,7 @@
         <button type="button" class="icon-btn" data-open="SearchModal" aria-label="{{ 'accessibility.search' | t }}">{% render 'icon', icon: 'search' %}</button>
       </div>
 
-      {%- if request.page_type == 'index' -%}<h1 class="header__logo" style="--logo-w: {{ settings.logo_width }}px">{%- else -%}<div class="header__logo" style="--logo-w: {{ settings.logo_width }}px">{%- endif -%}
+      {%- if request.page_type == 'index' -%}<h1 class="header__logo">{%- else -%}<div class="header__logo">{%- endif -%}
         <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
           {%- if settings.logo -%}
             {{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 300, 400, 600', sizes: '200px', fetchpriority: 'high' }}
@@ -74,7 +97,7 @@
           <a href="{{ routes.account_url }}" class="icon-btn hide-mobile" aria-label="{{ 'accessibility.account' | t }}">{% render 'icon', icon: 'account' %}</a>
         {%- endif -%}
         {%- if settings.enable_wishlist -%}
-          <a href="{{ settings.wishlist_url | default: '/pages/wishlist' }}" class="icon-btn hide-mobile" aria-label="{{ 'accessibility.wishlist' | t }}" style="position:relative">{% render 'icon', icon: 'heart-outline' %}<span class="count-bubble" data-wish-count></span></a>
+          <a href="{{ settings.wishlist_url | default: '/pages/wishlist' }}" class="icon-btn header__wish" aria-label="{{ 'accessibility.wishlist' | t }}" style="position:relative">{% render 'icon', icon: 'heart-outline' %}<span class="count-bubble" data-wish-count></span></a>
         {%- endif -%}
         <a href="{{ routes.cart_url }}" class="icon-btn" data-open="CartDrawer" aria-label="{{ 'accessibility.cart' | t }}" style="position:relative">{% render 'icon', icon: 'cart' %}<span class="count-bubble" data-cart-count>{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
       </div>
@@ -124,7 +147,17 @@
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "select", "id": "scheme", "label": "Color scheme", "default": "white", "options": [ { "value": "white", "label": "Light" }, { "value": "ink", "label": "Dark" } ] },
-    { "type": "checkbox", "id": "hide_on_scroll", "label": "Hide when scrolling down", "default": true }
+    { "type": "header", "content": "Sticky behaviour" },
+    { "type": "checkbox", "id": "sticky_header", "label": "Sticky header", "default": true },
+    { "type": "checkbox", "id": "sticky_announcement", "label": "Keep announcement bar visible", "info": "Needs sticky header", "default": true },
+    { "type": "checkbox", "id": "shrink_on_scroll", "label": "Slightly reduce header height when scrolling", "default": true },
+    { "type": "range", "id": "compact_offset", "label": "Height reduction when scrolling", "min": 0, "max": 20, "step": 2, "unit": "px", "default": 8 },
+    { "type": "header", "content": "Size & colour" },
+    { "type": "color", "id": "bg", "label": "Header background", "info": "Leave empty to follow the colour scheme" },
+    { "type": "range", "id": "height_mobile", "label": "Header height on mobile", "min": 48, "max": 80, "step": 2, "unit": "px", "default": 58 },
+    { "type": "range", "id": "height_desktop", "label": "Header height on desktop", "min": 56, "max": 110, "step": 2, "unit": "px", "default": 76 },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width on mobile", "min": 60, "max": 200, "step": 4, "unit": "px", "default": 104 },
+    { "type": "range", "id": "logo_width_desktop", "label": "Logo width on desktop", "min": 60, "max": 260, "step": 4, "unit": "px", "default": 128 }
   ],
   "blocks": [
     { "type": "mega", "name": "Mega menu feature", "settings": [

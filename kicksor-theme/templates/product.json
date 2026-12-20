@@ -3,23 +3,122 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": { "type": "vendor", "settings": {} },
-        "title": { "type": "title", "settings": {} },
-        "price": { "type": "price", "settings": {} },
-        "details": { "type": "type_details", "settings": {} },
-        "variants": { "type": "variant_picker", "settings": {} },
-        "stock": { "type": "stock", "settings": {} },
-        "buy": { "type": "buy_buttons", "settings": { "show_quantity": true, "show_dynamic_checkout": true } },
-        "description": { "type": "description", "settings": { "open": true } },
-        "shipping": { "type": "shipping", "settings": { "text": "<p>Shipping costs and delivery options are calculated at checkout.</p>" } },
-        "sku": { "type": "sku", "settings": {} }
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "details": {
+          "type": "type_details",
+          "settings": {}
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "stock": {
+          "type": "stock",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "open": true
+          }
+        },
+        "shipping": {
+          "type": "shipping",
+          "settings": {
+            "text": "<p>Shipping costs and delivery options are calculated at checkout.</p>"
+          }
+        },
+        "sku": {
+          "type": "sku",
+          "settings": {}
+        },
+        "sg_gloves": {
+          "type": "size_guide",
+          "settings": {
+            "only_kind": "gloves",
+            "page": "goalkeeper-glove-size-guide"
+          }
+        },
+        "sg_jerseys": {
+          "type": "size_guide",
+          "settings": {
+            "only_kind": "jerseys",
+            "page": "football-shirt-size-guide"
+          }
+        }
       },
-      "block_order": ["vendor", "title", "price", "details", "variants", "stock", "buy", "description", "shipping", "sku"],
-      "settings": { "sticky_atc": true, "size_guide_page": "size-guide" }
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "details",
+        "variants",
+        "stock",
+        "buy",
+        "description",
+        "shipping",
+        "sku",
+        "sg_gloves",
+        "sg_jerseys"
+      ],
+      "settings": {
+        "sticky_atc": true,
+        "size_guide_page": "size-guide"
+      }
     },
-    "reviews": { "type": "product-reviews", "settings": { "heading": "Customer reviews", "scheme": "white", "pt": 56, "pb": 56 } },
-    "related": { "type": "product-recommendations", "settings": { "heading": "You may also like", "intent": "related", "limit": 8, "scheme": "white", "pt": 56, "pb": 56 } },
-    "recent": { "type": "recently-viewed", "settings": { "heading": "Recently viewed", "limit": 8, "scheme": "bg", "pt": 48, "pb": 64 } }
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Customer reviews",
+        "scheme": "white",
+        "pt": 56,
+        "pb": 56
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "intent": "related",
+        "limit": 8,
+        "scheme": "white",
+        "pt": 56,
+        "pb": 56
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "limit": 8,
+        "scheme": "bg",
+        "pt": 48,
+        "pb": 64
+      }
+    }
   },
-  "order": ["main", "reviews", "related", "recent"]
+  "order": [
+    "main",
+    "reviews",
+    "related",
+    "recent"
+  ]
 }

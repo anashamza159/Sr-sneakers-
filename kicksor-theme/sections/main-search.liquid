@@ -24,6 +24,7 @@
         {%- endpaginate -%}
       {%- else -%}
         <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">{% render 'icon', icon: 'search' %}</span>
           <p class="h3">{{ 'search.title' | t }}</p>
           <p>{{ 'search.placeholder' | t }}</p>
         </div>

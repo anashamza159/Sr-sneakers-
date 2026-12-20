@@ -11,10 +11,21 @@
       assign size_page = b.settings.page
     endif
   endfor
+  assign crumb_title = collection.title
+  assign crumb_url = collection.url
+  if collection == blank
+    for pc in product.collections
+      if pc.handle == 'football-boots' or pc.handle == 'goalkeeper-gloves' or pc.handle == 'football-shirts'
+        assign crumb_title = pc.title
+        assign crumb_url = pc.url
+        break
+      endif
+    endfor
+  endif
 -%}
 <section class="section scheme-bg" data-product-section style="--pt: 24px; --pb: 40px">
   <div class="page-width">
-    {% render 'breadcrumbs', current: product.title, parent_title: collection.title, parent_url: collection.url %}
+    {% render 'breadcrumbs', current: product.title, parent_title: crumb_title, parent_url: crumb_url %}
     <div class="product" data-recent-handle="{{ product.handle }}">
       {% render 'product-gallery', product: product %}
 

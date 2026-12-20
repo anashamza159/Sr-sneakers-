@@ -1,10 +1,33 @@
 {%- assign s = section.settings -%}
 {%- assign items = section.blocks | where: 'type', 'image' -%}
 {%- assign shown = 0 -%}{%- for b in items -%}{%- if b.settings.image != blank -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}
-{%- if shown > 0 -%}
-<section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+{%- liquid
+  assign socials = 'instagram,tiktok,facebook,youtube,whatsapp,telegram' | split: ','
+  assign has_social = false
+  if s.show_social
+    for sn in socials
+      assign key = 'social_' | append: sn
+      if settings[key] != blank
+        assign has_social = true
+      endif
+    endfor
+  endif
+-%}
+{%- if shown > 0 or has_social -%}
+<section class="section scheme-{{ s.scheme }} community" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
   <div class="page-width">
     {% render 'section-head', eyebrow: s.eyebrow, heading: s.heading, text: s.text, link: s.link, link_label: s.link_label %}
+    {%- if has_social -%}
+      <ul class="community__social" role="list" data-reveal>
+        {%- for sn in socials -%}
+          {%- assign key = 'social_' | append: sn -%}
+          {%- if settings[key] != blank -%}
+            <li><a href="{{ settings[key] }}" class="community__link" target="_blank" rel="noopener">{% render 'icon', icon: sn %}<span>{{ sn | capitalize | replace: 'Tiktok', 'TikTok' | replace: 'Youtube', 'YouTube' | replace: 'Whatsapp', 'WhatsApp' }}</span><span class="visually-hidden">{{ 'accessibility.new_window' | t }}</span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if shown > 0 -%}
     <div class="gallery-grid" data-stagger>
       {%- for block in items -%}
         {%- if block.settings.image != blank -%}
@@ -20,6 +43,7 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {%- endif -%}
   </div>
 </section>
 {%- endif -%}
@@ -27,7 +51,8 @@
 {
   "name": "Community gallery",
   "settings": [
-    { "type": "paragraph", "content": "Use only photos you own or have permission to share. The section is hidden until an image is added." },
+    { "type": "paragraph", "content": "Use only photos you own or have permission to share. The section is hidden until an image or a social link (Theme settings > Social media) is added." },
+    { "type": "checkbox", "id": "show_social", "label": "Show social media buttons", "default": true },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "On the pitch" },
     { "type": "text", "id": "text", "label": "Text" },

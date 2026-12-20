@@ -3,6 +3,7 @@
     <h1 class="h1" style="margin-bottom:28px">{{ 'cart.title' | t }}</h1>
     {%- if cart.item_count == 0 -%}
       <div class="empty-state">
+          <span class="empty-state__icon" aria-hidden="true">{% render 'icon', icon: 'bag' %}</span>
         <p class="h3">{{ 'cart.empty' | t }}</p>
         <a href="{{ routes.all_products_collection_url }}" class="btn btn--dark">{{ 'general.continue_shopping' | t }}</a>
       </div>

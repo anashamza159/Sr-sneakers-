@@ -58,7 +58,9 @@
     "sale_price": "Sale price",
     "regular_price": "Regular price",
     "unit_price": "Unit price",
-    "announcement": "Announcement"
+    "announcement": "Announcement",
+    "back_to_top": "Back to top",
+    "new_window": "(opens in a new window)"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -100,7 +102,10 @@
     "shipping_at_checkout": "Shipping calculated at checkout.",
     "surface_mg": "MG — Multi ground: mixed natural and artificial surfaces",
     "specifications": "Specifications",
-    "size_guide_title": "Size guide"
+    "size_guide_title": "Size guide",
+    "add_to_cart_named": "Add {{ title }} to cart",
+    "choose_size_named": "Choose a size for {{ title }}",
+    "select_size": "Select a size"
   },
   "wishlist": {
     "add": "Add to wishlist",
@@ -122,7 +127,8 @@
     "error": "Something went wrong. Please try again.",
     "note": "Order note",
     "remove": "Remove",
-    "update": "Update"
+    "update": "Update",
+    "added_short": "Added to cart"
   },
   "collections": {
     "products_count": {
@@ -137,9 +143,10 @@
     "price_from": "From",
     "price_to": "To",
     "empty": "No products found",
-    "empty_text": "Try removing some filters.",
+    "empty_text": "Try removing filters or browse our other collections.",
     "remove_filter": "Remove filter {{ filter }}",
-    "no_filters": "Filters can be set up in the Search & Discovery app."
+    "no_filters": "Filters can be set up in the Search & Discovery app.",
+    "reset": "Reset"
   },
   "search": {
     "title": "Search",
@@ -156,14 +163,65 @@
     "collections": "Collections",
     "suggestions": "Suggestions",
     "popular": "Popular searches",
-    "view_all": "View all results"
+    "view_all": "View all results",
+    "browse_collections": "Browse collections"
   },
   "reviews": {
     "title": "Customer reviews",
     "based_on": {
       "one": "Based on {{ count }} review",
       "other": "Based on {{ count }} reviews"
-    }
+    },
+    "write": "Write a review",
+    "all": "All reviews",
+    "with_photos": "With photos",
+    "filter_label": "Filter reviews",
+    "filter_stars": "Show {{ count }}-star reviews",
+    "no_match": "No reviews match this filter yet.",
+    "view_photo": "View customer photo",
+    "your_rating": "Your rating",
+    "stars_label": "{{ count }} out of 5 stars",
+    "review_title": "Review title",
+    "optional": "optional",
+    "comment": "Your review",
+    "name": "Name",
+    "email": "Email",
+    "photos": "Photos of your order",
+    "photos_hint": "up to {{ max }} images",
+    "add_photos": "Add photos",
+    "submit": "Submit review",
+    "remove_photo": "Remove photo",
+    "photo_limit": "You can add up to {{ max }} photos.",
+    "err_rating": "Please choose a star rating.",
+    "err_required": "Please fill in your review, name and a valid email.",
+    "demo_badge": "Demo",
+    "demo_notice": "Sample content for design preview only. These are not real customer reviews and are never shown on the live store.",
+    "demo_form_notice": "Preview of the review form. Real submissions will be saved by the reviews app once it is connected.",
+    "demo_submit_info": "Demo mode: nothing is sent or stored.",
+    "demo_sent": "Demo only: your review was checked but not sent or saved.",
+    "demo_name": "Sample customer",
+    "demo_date": "Sample date",
+    "star_1": "Poor",
+    "star_2": "Fair",
+    "star_3": "Good",
+    "star_4": "Very good",
+    "star_5": "Excellent",
+    "demo_1_title": "Sample review title",
+    "demo_1_body": "Sample text showing how a longer customer review about fit, comfort and delivery will look in this layout.",
+    "demo_2_title": "Sample review title",
+    "demo_2_body": "Short sample comment to preview a brief review.",
+    "demo_3_title": "Sample review title",
+    "demo_3_body": "Sample text showing a review with one customer photo of how the order arrived.",
+    "demo_4_title": "Sample review title",
+    "demo_4_body": "Sample text for layout testing. Replace with genuine reviews from your reviews app.",
+    "demo_5_title": "Sample review title",
+    "demo_5_body": "Sample three-star review used to test the rating filters.",
+    "demo_6_title": "Sample review title",
+    "demo_6_body": "Sample text with a photo attachment to preview the photo filter.",
+    "demo_7_title": "Sample review title",
+    "demo_7_body": "Sample text for layout testing only.",
+    "demo_8_title": "Sample review title",
+    "demo_8_body": "Sample text for layout testing only."
   },
   "newsletter": {
     "email": "Email address",
@@ -224,5 +282,12 @@
     "message": "Message",
     "send": "Send",
     "success": "Thanks for contacting us. We'll get back to you as soon as possible."
+  },
+  "social": {
+    "menu_title": "Follow & contact us",
+    "open": "Open social and contact links",
+    "close": "Close social and contact links",
+    "email": "Email us",
+    "support": "Contact us"
   }
 }

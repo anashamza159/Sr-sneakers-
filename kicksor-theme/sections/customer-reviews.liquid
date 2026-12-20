@@ -3,21 +3,44 @@
   Nothing renders if no app block is added, so no reviews are ever invented.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-{%- if section.blocks.size > 0 -%}
+{%- assign app_blocks = section.blocks | where: 'type', '@app' -%}
+{%- if app_blocks.size > 0 -%}
 <section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
   <div class="page-width">
     {% render 'section-head', eyebrow: s.eyebrow, heading: s.heading %}
     <div class="reviews-app">
-      {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+      {%- for block in app_blocks -%}{% render block %}{%- endfor -%}
     </div>
   </div>
 </section>
+{%- elsif s.demo_preview -%}
+<div data-demo-reviews-slot></div>
+<template data-demo-reviews>
+  <section class="section scheme-{{ s.scheme }} rv rv--home" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+    <div class="page-width">
+      <div class="rv__demo-banner" role="note"><strong>{{ 'reviews.demo_badge' | t }}</strong><span>{{ 'reviews.demo_notice' | t }}</span></div>
+      {% render 'section-head', eyebrow: s.eyebrow, heading: s.heading %}
+      <ul class="rv-home__list" role="list">
+        {%- assign demo = 'reviews.demo_1,reviews.demo_3,reviews.demo_6' | split: ',' -%}
+        {%- for key in demo -%}
+          <li class="rv-home__card">
+            <span class="rv__stars" style="--r: 5" role="img" aria-label="{{ 'accessibility.rating' | t: rating: 5 }}"></span>
+            <p class="rv__title">{{ key | append: '_title' | t }}</p>
+            <p class="rv__body">{{ key | append: '_body' | t }}</p>
+            <p class="rv__name">{{ 'reviews.demo_name' | t }} {{ forloop.index }} <span class="rv__tag">{{ 'reviews.demo_badge' | t }}</span></p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+</template>
 {%- endif -%}
 {% schema %}
 {
   "name": "Customer reviews",
   "settings": [
     { "type": "paragraph", "content": "Add a block from your reviews app. This section stays hidden until an app block is added, so only genuine reviews are shown." },
+    { "type": "checkbox", "id": "demo_preview", "label": "Show labelled DEMO testimonials in theme preview", "info": "Only used while no app block is added. Never shown on the live (published) theme.", "default": true },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "What players say" },
     { "type": "select", "id": "scheme", "label": "Color scheme", "default": "bg", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },

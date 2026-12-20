@@ -2,10 +2,14 @@
   assign s = section.settings
   assign banner_img = collection.image
   assign banner_text = collection.description
+  assign banner_img_m = nil
   for block in section.blocks
     if block.type == 'banner' and block.settings.collection.id == collection.id
       if block.settings.image != blank
         assign banner_img = block.settings.image
+      endif
+      if block.settings.image_mobile != blank
+        assign banner_img_m = block.settings.image_mobile
       endif
       if block.settings.text != blank
         assign banner_text = block.settings.text
@@ -17,8 +21,13 @@
   endif
 -%}
 <div data-facets-section="{{ section.id }}">
-  <div class="coll-hero{% if banner_img == blank %} coll-hero--plain{% endif %}" style="--h: {{ s.banner_height }}px" data-reveal-root>
-    {%- if banner_img != blank -%}{{ banner_img | image_url: width: 2400 | image_tag: widths: '800, 1400, 2000, 2400', sizes: '100vw', fetchpriority: 'high', alt: '' }}{%- endif -%}
+  <div class="coll-hero{% if banner_img == blank %} coll-hero--plain{% endif %}{% if banner_img_m != blank %} coll-hero--has-mobile{% endif %}" style="--h: {{ s.banner_height }}px" data-reveal-root>
+    {%- if banner_img != blank -%}
+      <picture>
+        {%- if banner_img_m != blank -%}<source media="(max-width: 749px)" srcset="{{ banner_img_m | image_url: width: 600 }} 600w, {{ banner_img_m | image_url: width: 900 }} 900w, {{ banner_img_m | image_url: width: 1200 }} 1200w" sizes="100vw">{%- endif -%}
+        {{ banner_img | image_url: width: 2400 | image_tag: widths: '800, 1400, 2000, 2400', sizes: '100vw', fetchpriority: 'high', alt: '' }}
+      </picture>
+    {%- endif -%}
     <div class="page-width coll-hero__content">
       {% render 'breadcrumbs', current: collection.title %}
       <h1 class="h1" style="margin-top:12px">{{ collection.title | escape }}</h1>
@@ -48,7 +57,8 @@
   "blocks": [
     { "type": "banner", "name": "Collection banner", "settings": [
       { "type": "collection", "id": "collection", "label": "Collection" },
-      { "type": "image_picker", "id": "image", "label": "Banner image" },
+      { "type": "image_picker", "id": "image", "label": "Banner image (desktop)" },
+      { "type": "image_picker", "id": "image_mobile", "label": "Banner image (mobile)", "info": "Portrait 4:5 works best" },
       { "type": "richtext", "id": "text", "label": "Banner text", "info": "Overrides the collection description in the banner" }
     ] }
   ]

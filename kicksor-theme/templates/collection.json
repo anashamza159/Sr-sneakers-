@@ -3,13 +3,44 @@
     "main": {
       "type": "main-collection",
       "blocks": {
-        "boots": { "type": "banner", "settings": { "collection": "football-boots", "image": "shopify://shop_images/kicksor-pitch-boots.jpg" } },
-        "gloves": { "type": "banner", "settings": { "collection": "goalkeeper-gloves", "image": "shopify://shop_images/kicksor-pitch-gloves.jpg" } },
-        "shirts": { "type": "banner", "settings": { "collection": "football-shirts", "image": "shopify://shop_images/kicksor-pitch-jerseys.jpg" } }
+        "boots": {
+          "type": "banner",
+          "settings": {
+            "collection": "football-boots",
+            "image": "shopify://shop_images/kicksor-pitch-boots.jpg"
+          }
+        },
+        "gloves": {
+          "type": "banner",
+          "settings": {
+            "collection": "goalkeeper-gloves",
+            "image": "shopify://shop_images/kicksor-pitch-gloves.jpg"
+          }
+        },
+        "shirts": {
+          "type": "banner",
+          "settings": {
+            "collection": "football-shirts",
+            "image": "shopify://shop_images/kicksor-pitch-jerseys-editorial.jpg",
+            "image_mobile": "shopify://shop_images/kicksor-pitch-jerseys-editorial-mobile.jpg"
+          }
+        }
       },
-      "block_order": ["boots", "gloves", "shirts"],
-      "settings": { "show_banner": true, "banner_height": 340, "per_page": 24, "columns": 4, "pagination": "load_more" }
+      "block_order": [
+        "boots",
+        "gloves",
+        "shirts"
+      ],
+      "settings": {
+        "show_banner": true,
+        "banner_height": 340,
+        "per_page": 24,
+        "columns": 4,
+        "pagination": "load_more"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

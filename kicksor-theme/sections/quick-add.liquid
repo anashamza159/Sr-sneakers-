@@ -1,26 +1,28 @@
-{%- comment -%} Fetched with ?section_id=quick-add on a product URL. {%- endcomment -%}
+{%- comment -%}
+  Fetched with ?section_id=quick-add on a product URL. Opened from the bag icon on product cards
+  when a product has more than one purchasable variant. No size is preselected: the shopper must choose.
+{%- endcomment -%}
 {%- if product -%}
-{%- assign current = product.selected_or_first_available_variant -%}
 {%- assign form_id = 'QuickAddForm-' | append: product.id -%}
 <div data-quick-add-content>
-  <div data-product data-money-format="{{ shop.money_format | escape }}" data-update-url="false" style="display:grid;gap:18px">
+  <div class="qa" data-product data-require-choice="true" data-money-format="{{ shop.money_format | escape }}" data-update-url="false">
     {% render 'product-variants-json', product: product %}
-    <div style="display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center">
-      <div class="sticky-atc__img" style="width:96px;height:96px">{% if product.featured_media %}{{ product.featured_media | image_url: width: 240 | image_tag: alt: product.title }}{% endif %}</div>
-      <div>
+    <div class="qa__head">
+      {%- assign qa_alt = product.featured_media.alt | default: product.title -%}
+      <div class="qa__img">{% if product.featured_media %}{{ product.featured_media | image_url: width: 240 | image_tag: alt: qa_alt, widths: '120, 240', sizes: '88px' }}{% endif %}</div>
+      <div class="qa__meta">
         {%- if product.vendor != blank -%}<p class="card__vendor">{{ product.vendor | escape }}</p>{%- endif -%}
-        <p class="h4"><a href="{{ product.url }}">{{ product.title | escape }}</a></p>
-        {% render 'price', product: product, variant: current %}
+        <p class="qa__title">{{ product.title | escape }}</p>
+        {% render 'price', product: product %}
       </div>
     </div>
-    {% render 'product-options', product: product, form_id: form_id %}
-    <p class="stock{% unless current.available %} stock--out{% endunless %}" data-stock data-in-stock="{{ 'products.in_stock' | t }}" data-out-stock="{{ 'products.out_of_stock' | t }}">{% if current.available %}{{ 'products.in_stock' | t }}{% else %}{{ 'products.out_of_stock' | t }}{% endif %}</p>
-    {%- form 'product', product, id: form_id, data-product-form: '', novalidate: 'novalidate' -%}
-      <input type="hidden" name="id" value="{{ current.id }}">
+    <div class="qa__options">{% render 'product-options', product: product, form_id: form_id, preselect: false %}</div>
+    {%- form 'product', product, id: form_id, data-product-form: '', novalidate: 'novalidate', class: 'qa__form' -%}
+      <input type="hidden" name="id" value="" disabled>
       <input type="hidden" name="quantity" value="1">
-      <button type="submit" class="btn btn--dark btn--block" data-atc{% unless current.available %} disabled{% endunless %}><span data-label>{% if current.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span></button>
+      <button type="submit" class="btn btn--dark btn--block" data-atc disabled><span data-label>{{ 'products.select_size' | t }}</span></button>
     {%- endform -%}
-    <a href="{{ product.url }}" class="link-arrow">{{ 'products.view_product' | t }} {% render 'icon', icon: 'arrow' %}</a>
+    <a href="{{ product.url }}" class="qa__link link-arrow">{{ 'products.view_product' | t }} {% render 'icon', icon: 'arrow' %}</a>
   </div>
 </div>
 {%- endif -%}

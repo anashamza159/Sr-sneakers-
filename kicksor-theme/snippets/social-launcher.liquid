@@ -1,0 +1,90 @@
+{%- comment -%}
+  Floating, draggable social launcher. Only platforms with a URL in Theme settings > Social media are listed.
+  Nothing renders when the launcher is disabled or no link is configured.
+{%- endcomment -%}
+{%- liquid
+  assign links = ''
+  if settings.social_whatsapp != blank
+    assign links = links | append: 'whatsapp,'
+  endif
+  if settings.social_instagram != blank
+    assign links = links | append: 'instagram,'
+  endif
+  if settings.social_tiktok != blank
+    assign links = links | append: 'tiktok,'
+  endif
+  if settings.social_facebook != blank
+    assign links = links | append: 'facebook,'
+  endif
+  if settings.social_youtube != blank
+    assign links = links | append: 'youtube,'
+  endif
+  if settings.social_telegram != blank
+    assign links = links | append: 'telegram,'
+  endif
+  if settings.support_email != blank
+    assign links = links | append: 'mail,'
+  endif
+  if settings.support_link != blank
+    assign links = links | append: 'support,'
+  endif
+  assign platforms = links | split: ','
+-%}
+{%- if settings.sl_enable and platforms.size > 0 -%}
+<div class="sl sl--{{ settings.sl_position }} sl--anim-{{ settings.sl_animation }}" data-social-launcher style="--sl-bg: {{ settings.sl_color }}; --sl-fg: {{ settings.sl_icon_color }}; --sl-size: {{ settings.sl_size }}px">
+  <div class="sl__menu" id="SocialLauncherMenu" role="dialog" aria-label="{{ 'social.menu_title' | t }}" hidden>
+    <p class="sl__title">{{ 'social.menu_title' | t }}</p>
+    <ul class="sl__list" role="list">
+      {%- for p in platforms -%}
+        {%- liquid
+          case p
+            when 'whatsapp'
+              assign url = settings.social_whatsapp
+              assign label = 'WhatsApp'
+              assign icon = 'whatsapp'
+            when 'instagram'
+              assign url = settings.social_instagram
+              assign label = 'Instagram'
+              assign icon = 'instagram'
+            when 'tiktok'
+              assign url = settings.social_tiktok
+              assign label = 'TikTok'
+              assign icon = 'tiktok'
+            when 'facebook'
+              assign url = settings.social_facebook
+              assign label = 'Facebook'
+              assign icon = 'facebook'
+            when 'youtube'
+              assign url = settings.social_youtube
+              assign label = 'YouTube'
+              assign icon = 'youtube'
+            when 'telegram'
+              assign url = settings.social_telegram
+              assign label = 'Telegram'
+              assign icon = 'telegram'
+            when 'mail'
+              assign url = 'mailto:' | append: settings.support_email
+              assign label = 'social.email' | t
+              assign icon = 'mail'
+            when 'support'
+              assign url = settings.support_link
+              assign label = 'social.support' | t
+              assign icon = 'chat'
+          endcase
+        -%}
+        <li style="--i: {{ forloop.index0 }}">
+          <a href="{{ url }}" class="sl__link sl__link--{{ p }}"{% unless p == 'mail' or p == 'support' %} target="_blank" rel="noopener"{% endunless %}>
+            <span class="sl__icon">{% render 'icon', icon: icon %}</span>
+            <span class="sl__label">{{ label }}</span>
+            {%- unless p == 'mail' or p == 'support' -%}<span class="visually-hidden">{{ 'accessibility.new_window' | t }}</span>{%- endunless -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  <button type="button" class="sl__btn" data-sl-toggle aria-expanded="false" aria-controls="SocialLauncherMenu" aria-label="{{ 'social.open' | t }}" data-label-open="{{ 'social.open' | t }}" data-label-close="{{ 'social.close' | t }}">
+    <span class="sl__btn-open">{% render 'icon', icon: 'share-social' %}</span>
+    <span class="sl__btn-close">{% render 'icon', icon: 'close' %}</span>
+  </button>
+</div>
+{%- endif -%}

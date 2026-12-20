@@ -2,7 +2,7 @@
   assign s = section.settings
   assign lines = s.heading | newline_to_br | split: '<br />'
 -%}
-<section class="hero{% if s.align == 'center' %} hero--center{% endif %}" data-hero style="--h-mobile: {{ s.height_mobile }}svh; --h-desktop: {{ s.height_desktop }}vh; --align-y: {{ s.vertical }}; --overlay: {{ s.overlay | divided_by: 100.0 }}; --focal: {{ s.image_desktop.presentation.focal_point | default: 'center' }};">
+<section class="hero{% if s.align == 'center' %} hero--center{% endif %}" data-hero style="--h-mobile: {{ s.height_mobile }}svh; --h-desktop: {{ s.height_desktop }}vh; --align-y: {{ s.vertical }}; --overlay: {{ s.overlay | divided_by: 100.0 }}; --focal: {{ s.image_desktop.presentation.focal_point | default: 'center' }}; --focal-m: {{ s.mobile_focus }}% center;">
   {%- if s.image_mobile != blank -%}
     <div class="hero__media hero__media--mobile">{{ s.image_mobile | image_url: width: 1500 | image_tag: widths: '600, 900, 1200, 1500', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: s.image_mobile.alt | default: s.heading }}</div>
   {%- endif -%}
@@ -31,6 +31,7 @@
   "settings": [
     { "type": "image_picker", "id": "image_desktop", "label": "Desktop image" },
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Portrait (4:5) recommended" },
+    { "type": "range", "id": "mobile_focus", "label": "Desktop image focus on mobile (left → right)", "info": "Used when no mobile image is set", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New season" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Built for\n[the pitch]", "info": "One line per row. Wrap words in [brackets] to highlight them in the accent color." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Football boots, goalkeeper gloves and shirts from the brands players trust.</p>" },

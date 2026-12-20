@@ -28,17 +28,30 @@
     <div data-pagination>{% render 'pagination', paginate: paginate, style: style %}</div>
   {%- else -%}
     <div class="empty-state">
-      <p class="h3">{{ 'collections.empty' | t }}</p>
-      <p>{{ 'collections.empty_text' | t }}</p>
-      <a href="{{ url }}" class="btn btn--dark" data-facet-link>{{ 'collections.clear_all' | t }}</a>
+      <span class="empty-state__icon" aria-hidden="true">{% render 'icon', icon: 'search' %}</span>
+      {%- if results.terms -%}
+        <p class="h3">{{ 'search.no_results' | t: terms: results.terms }}</p>
+        <p>{{ 'search.no_results_text' | t }}</p>
+        <div class="empty-state__actions">
+          <a href="{{ routes.collections_url }}" class="btn btn--dark">{{ 'search.browse_collections' | t }}</a>
+        </div>
+      {%- else -%}
+        <p class="h3">{{ 'collections.empty' | t }}</p>
+        <p>{{ 'collections.empty_text' | t }}</p>
+        <div class="empty-state__actions">
+          {%- assign active_n = 0 -%}{%- for f in results.filters -%}{%- assign active_n = active_n | plus: f.active_values.size -%}{%- endfor -%}
+          {%- if active_n > 0 -%}<a href="{{ url }}" class="btn btn--dark" data-facet-link>{{ 'collections.clear_all' | t }}</a>{%- endif -%}
+          <a href="{{ routes.collections_url }}" class="btn btn--outline">{{ 'search.browse_collections' | t }}</a>
+        </div>
+      {%- endif -%}
     </div>
   {%- endif -%}
 </div>
-<div class="drawer" id="FacetsDrawer" data-drawer hidden aria-hidden="true">
+<div class="drawer drawer--sheet" id="FacetsDrawer" data-drawer hidden aria-hidden="true">
   <div class="drawer__overlay" data-drawer-close></div>
   <div class="drawer__panel drawer__panel--left" role="dialog" aria-modal="true" aria-labelledby="FacetsTitle" tabindex="-1">
     <div class="drawer__head">
-      <p class="drawer__title" id="FacetsTitle">{{ 'collections.filters' | t }}</p>
+      <p class="drawer__title" id="FacetsTitle">{{ 'collections.filters' | t }} <span class="drawer__count" data-filter-count>{%- if n > 0 -%}<span class="count">{{ n }}</span>{%- endif -%}</span></p>
       <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
     </div>
     <div data-facets-drawer-body style="display:flex;flex-direction:column;flex:1;min-height:0">{% render 'facets', results: results, url: url %}</div>

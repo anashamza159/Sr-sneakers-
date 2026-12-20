@@ -4,7 +4,7 @@
     {%- if page.content != blank -%}<div class="prose muted" style="margin-bottom:24px">{{ page.content }}</div>{%- endif -%}
     <div class="grid" style="--cols: 4; margin-top:24px" data-wishlist-grid hidden></div>
     <div class="empty-state" data-wishlist-empty>
-      {% render 'icon', icon: 'heart-outline' %}
+      <span class="empty-state__icon" aria-hidden="true">{% render 'icon', icon: 'heart-outline' %}</span>
       <p class="h3">{{ 'wishlist.empty' | t }}</p>
       <a href="{{ routes.all_products_collection_url }}" class="btn btn--dark">{{ 'general.continue_shopping' | t }}</a>
     </div>

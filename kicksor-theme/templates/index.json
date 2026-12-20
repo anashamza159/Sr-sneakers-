@@ -4,11 +4,11 @@
       "type": "hero",
       "settings": {
         "image_desktop": "shopify://shop_images/kicksor-pitch-hero.jpg",
-        "image_mobile": "shopify://shop_images/kicksor-pitch-boots.jpg",
+        "image_mobile": "",
         "eyebrow": "Boots · Gloves · Jerseys",
         "heading": "Built for\n[the pitch]",
         "text": "<p>Football boots, goalkeeper gloves and football shirts from Nike, adidas, Puma and more.</p>",
-        "btn1_label": "Shop boots",
+        "btn1_label": "Shop football boots",
         "btn1_link": "shopify://collections/football-boots",
         "btn2_label": "Shop jerseys",
         "btn2_link": "shopify://collections/football-shirts",
@@ -16,85 +16,509 @@
         "vertical": "flex-end",
         "overlay": 55,
         "height_mobile": 85,
-        "height_desktop": 90
+        "height_desktop": 90,
+        "mobile_focus": 70
       }
     },
     "categories": {
       "type": "category-cards",
       "blocks": {
-        "c1": { "type": "category", "settings": { "collection": "football-boots", "image": "shopify://shop_images/kicksor-pitch-boots.jpg", "title": "Football Boots", "text": "FG, SG, AG and TF boots for every surface.", "cta": "" } },
-        "c2": { "type": "category", "settings": { "collection": "goalkeeper-gloves", "image": "shopify://shop_images/kicksor-pitch-gloves.jpg", "title": "Goalkeeper Gloves", "text": "Grip and protection for keepers.", "cta": "" } },
-        "c3": { "type": "category", "settings": { "collection": "football-shirts", "image": "shopify://shop_images/kicksor-pitch-jerseys.jpg", "title": "Football Jerseys", "text": "Club and national team shirts.", "cta": "" } },
-        "c4": { "type": "category", "settings": { "image": "shopify://shop_images/kicksor-pitch-accessories.jpg", "title": "Accessories", "text": "", "cta": "" } }
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": "football-boots",
+            "image": "shopify://shop_images/kicksor-pitch-boots.jpg",
+            "title": "Football Boots",
+            "text": "FG, SG, AG and TF boots for every surface.",
+            "cta": ""
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": "goalkeeper-gloves",
+            "image": "shopify://shop_images/kicksor-pitch-gloves.jpg",
+            "title": "Goalkeeper Gloves",
+            "text": "Grip and protection for keepers.",
+            "cta": ""
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "collection": "football-shirts",
+            "image": "shopify://shop_images/kicksor-pitch-jerseys.jpg",
+            "title": "Football Jerseys",
+            "text": "Club and national team shirts.",
+            "cta": ""
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3", "c4"],
-      "settings": { "eyebrow": "Shop by category", "heading": "Gear for every position", "text": "", "ratio": "4/5", "scroll_mobile": true, "scheme": "bg", "pt": 72, "pb": 56 }
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "eyebrow": "Categories",
+        "heading": "Shop by category",
+        "text": "",
+        "ratio": "4/5",
+        "scroll_mobile": true,
+        "scheme": "bg",
+        "pt": 64,
+        "pb": 56
+      }
     },
     "new_arrivals": {
       "type": "featured-collection",
-      "settings": { "collection": "new-drops", "eyebrow": "Just landed", "heading": "New arrivals", "banner_text": "", "layout": "carousel", "limit": 12, "columns": 4, "scheme": "bg", "pt": 40, "pb": 64 }
+      "settings": {
+        "collection": "new-drops",
+        "eyebrow": "Just landed",
+        "heading": "New arrivals",
+        "banner_text": "",
+        "layout": "carousel",
+        "limit": 12,
+        "columns": 4,
+        "scheme": "bg",
+        "pt": 40,
+        "pb": 64
+      }
     },
     "teams": {
       "type": "team-grid",
       "blocks": {
-        "t1": { "type": "team", "settings": { "name": "Real Madrid", "tag": "Real Madrid", "monogram": "RM", "color1": "#FFFFFF", "color2": "#1A1A5E" } },
-        "t2": { "type": "team", "settings": { "name": "FC Barcelona", "tag": "FC Barcelona", "monogram": "FCB", "color1": "#A50044", "color2": "#004D98" } },
-        "t3": { "type": "team", "settings": { "name": "Manchester United", "tag": "Manchester United", "monogram": "MU", "color1": "#DA291C", "color2": "#FBE122" } },
-        "t4": { "type": "team", "settings": { "name": "Liverpool", "tag": "Liverpool", "monogram": "LFC", "color1": "#C8102E", "color2": "#FFFFFF" } },
-        "t5": { "type": "team", "settings": { "name": "Arsenal", "tag": "Arsenal", "monogram": "AFC", "color1": "#EF0107", "color2": "#FFFFFF" } },
-        "t6": { "type": "team", "settings": { "name": "Chelsea", "tag": "Chelsea", "monogram": "CFC", "color1": "#034694", "color2": "#FFFFFF" } },
-        "t7": { "type": "team", "settings": { "name": "Bayern Munich", "tag": "Bayern Munich", "monogram": "FCB", "color1": "#DC052D", "color2": "#FFFFFF" } },
-        "t8": { "type": "team", "settings": { "name": "Juventus", "tag": "Juventus", "monogram": "JUV", "color1": "#FFFFFF", "color2": "#111111" } },
-        "t9": { "type": "team", "settings": { "name": "Paris Saint-Germain", "tag": "Paris Saint-Germain", "monogram": "PSG", "color1": "#004170", "color2": "#DA291C" } },
-        "t10": { "type": "team", "settings": { "name": "Morocco", "tag": "Morocco", "monogram": "MAR", "color1": "#C1272D", "color2": "#006233" } },
-        "t11": { "type": "team", "settings": { "name": "Spain", "tag": "Spain", "monogram": "ESP", "color1": "#AA151B", "color2": "#F1BF00" } },
-        "t12": { "type": "team", "settings": { "name": "Argentina", "tag": "Argentina", "monogram": "ARG", "color1": "#75AADB", "color2": "#FFFFFF" } }
+        "t1": {
+          "type": "team",
+          "settings": {
+            "name": "Real Madrid",
+            "tag": "Real Madrid",
+            "monogram": "RM",
+            "color1": "#FFFFFF",
+            "color2": "#1A1A5E"
+          }
+        },
+        "t2": {
+          "type": "team",
+          "settings": {
+            "name": "FC Barcelona",
+            "tag": "FC Barcelona",
+            "monogram": "FCB",
+            "color1": "#A50044",
+            "color2": "#004D98"
+          }
+        },
+        "t3": {
+          "type": "team",
+          "settings": {
+            "name": "Manchester United",
+            "tag": "Manchester United",
+            "monogram": "MU",
+            "color1": "#DA291C",
+            "color2": "#FBE122"
+          }
+        },
+        "t4": {
+          "type": "team",
+          "settings": {
+            "name": "Manchester City",
+            "tag": "Manchester City",
+            "monogram": "MCI",
+            "color1": "#6CABDD",
+            "color2": "#1C2C5B"
+          }
+        },
+        "t5": {
+          "type": "team",
+          "settings": {
+            "name": "Liverpool",
+            "tag": "Liverpool",
+            "monogram": "LFC",
+            "color1": "#C8102E",
+            "color2": "#FFFFFF"
+          }
+        },
+        "t6": {
+          "type": "team",
+          "settings": {
+            "name": "Arsenal",
+            "tag": "Arsenal",
+            "monogram": "AFC",
+            "color1": "#EF0107",
+            "color2": "#FFFFFF"
+          }
+        },
+        "t7": {
+          "type": "team",
+          "settings": {
+            "name": "Chelsea",
+            "tag": "Chelsea",
+            "monogram": "CFC",
+            "color1": "#034694",
+            "color2": "#FFFFFF"
+          }
+        },
+        "t8": {
+          "type": "team",
+          "settings": {
+            "name": "Paris Saint-Germain",
+            "tag": "Paris Saint-Germain",
+            "monogram": "PSG",
+            "color1": "#004170",
+            "color2": "#DA291C"
+          }
+        },
+        "t9": {
+          "type": "team",
+          "settings": {
+            "name": "Bayern Munich",
+            "tag": "Bayern Munich",
+            "monogram": "FCB",
+            "color1": "#DC052D",
+            "color2": "#FFFFFF"
+          }
+        },
+        "t10": {
+          "type": "team",
+          "settings": {
+            "name": "Juventus",
+            "tag": "Juventus",
+            "monogram": "JUV",
+            "color1": "#FFFFFF",
+            "color2": "#111111"
+          }
+        },
+        "t11": {
+          "type": "team",
+          "settings": {
+            "name": "AC Milan",
+            "tag": "AC Milan",
+            "monogram": "ACM",
+            "color1": "#FB090B",
+            "color2": "#111111"
+          }
+        },
+        "t12": {
+          "type": "team",
+          "settings": {
+            "name": "Inter Milan",
+            "tag": "Inter Milan",
+            "monogram": "INT",
+            "color1": "#0068A8",
+            "color2": "#111111"
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12"],
-      "settings": { "eyebrow": "Shop by team", "heading": "Wear your colours", "text": "", "base_collection": "football-shirts", "link": "shopify://collections/football-shirts", "link_label": "All jerseys", "background": "shopify://shop_images/kicksor-pitch-stadium.jpg", "scroll_mobile": true, "pt": 80, "pb": 80 }
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10",
+        "t11",
+        "t12"
+      ],
+      "settings": {
+        "eyebrow": "Shop by team",
+        "heading": "Wear your colours",
+        "text": "",
+        "base_collection": "football-shirts",
+        "link": "shopify://collections/football-shirts",
+        "link_label": "All jerseys",
+        "background": "shopify://shop_images/kicksor-pitch-stadium.jpg",
+        "scroll_mobile": true,
+        "pt": 80,
+        "pb": 80
+      }
     },
     "best_sellers": {
       "type": "featured-collection",
-      "settings": { "collection": "best-sellers", "eyebrow": "Most wanted", "heading": "Best sellers", "banner_text": "", "layout": "carousel", "limit": 12, "columns": 4, "scheme": "white", "pt": 64, "pb": 64 }
+      "settings": {
+        "collection": "best-sellers",
+        "eyebrow": "Most wanted",
+        "heading": "Best sellers",
+        "banner_text": "",
+        "layout": "carousel",
+        "limit": 12,
+        "columns": 4,
+        "scheme": "white",
+        "pt": 64,
+        "pb": 64
+      }
     },
     "tabs": {
       "type": "collection-tabs",
       "blocks": {
-        "b1": { "type": "tab", "settings": { "collection": "nike", "label": "Nike" } },
-        "b2": { "type": "tab", "settings": { "collection": "adidas", "label": "adidas" } },
-        "b3": { "type": "tab", "settings": { "collection": "puma", "label": "Puma" } },
-        "b4": { "type": "tab", "settings": { "collection": "goalkeeper-gloves", "label": "Gloves" } }
+        "b1": {
+          "type": "tab",
+          "settings": {
+            "collection": "nike",
+            "label": "Nike"
+          }
+        },
+        "b2": {
+          "type": "tab",
+          "settings": {
+            "collection": "adidas",
+            "label": "adidas"
+          }
+        },
+        "b3": {
+          "type": "tab",
+          "settings": {
+            "collection": "puma",
+            "label": "Puma"
+          }
+        }
       },
-      "block_order": ["b1", "b2", "b3", "b4"],
-      "settings": { "eyebrow": "Featured brands", "heading": "Shop by brand", "limit": 8, "scheme": "bg", "pt": 64, "pb": 64 }
-    },
-    "banner": {
-      "type": "banner",
-      "settings": { "image": "shopify://shop_images/kicksor-pitch-gloves.jpg", "eyebrow": "Goalkeepers", "heading": "Own your box", "text": "Goalkeeper gloves for training and match day.", "btn_label": "Shop gloves", "btn_link": "shopify://collections/goalkeeper-gloves", "position": "left", "height": 480, "scheme": "bg", "pt": 32, "pb": 32 }
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "eyebrow": "Featured brands",
+        "heading": "Shop by brand",
+        "limit": 8,
+        "scheme": "bg",
+        "pt": 64,
+        "pb": 64
+      }
     },
     "benefits": {
       "type": "benefits",
       "blocks": {
-        "w1": { "type": "benefit", "settings": { "icon": "lock", "title": "Secure checkout", "text": "<p>Payments are processed by Shopify’s secure checkout.</p>", "link": "", "link_label": "" } },
-        "w2": { "type": "benefit", "settings": { "icon": "ruler", "title": "Size guide", "text": "<p>Check boot and glove sizing before you order.</p>", "link": "shopify://pages/size-guide", "link_label": "View size guide" } },
-        "w3": { "type": "benefit", "settings": { "icon": "return", "title": "Clear returns policy", "text": "<p>Read exactly how returns work before you buy.</p>", "link": "/policies/refund-policy", "link_label": "Refund policy" } },
-        "w4": { "type": "benefit", "settings": { "icon": "chat", "title": "Real support", "text": "<p>Questions about sizing or orders? Contact us.</p>", "link": "shopify://pages/contact", "link_label": "Contact us" } }
+        "w1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "<p>Payments are processed by Shopify’s secure checkout.</p>",
+            "link": "",
+            "link_label": ""
+          }
+        },
+        "w2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "Size guide",
+            "text": "<p>Check boot and glove sizing before you order.</p>",
+            "link": "shopify://pages/size-guide",
+            "link_label": "View size guide"
+          }
+        },
+        "w3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "Clear returns policy",
+            "text": "<p>Read exactly how returns work before you buy.</p>",
+            "link": "/policies/refund-policy",
+            "link_label": "Refund policy"
+          }
+        },
+        "w4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Real support",
+            "text": "<p>Questions about sizing or orders? Contact us.</p>",
+            "link": "shopify://pages/contact",
+            "link_label": "Contact us"
+          }
+        }
       },
-      "block_order": ["w1", "w2", "w3", "w4"],
-      "settings": { "eyebrow": "Why KICKSOR", "heading": "Shop with confidence", "scheme": "white", "pt": 64, "pb": 64 }
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ],
+      "settings": {
+        "eyebrow": "Why KICKSOR",
+        "heading": "Shop with confidence",
+        "scheme": "white",
+        "pt": 64,
+        "pb": 64
+      }
     },
     "reviews": {
       "type": "customer-reviews",
-      "settings": { "eyebrow": "Reviews", "heading": "What players say", "scheme": "bg", "pt": 64, "pb": 64 }
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What players say",
+        "scheme": "bg",
+        "pt": 64,
+        "pb": 64
+      }
     },
     "gallery": {
       "type": "community-gallery",
-      "settings": { "eyebrow": "Community", "heading": "On the pitch", "text": "", "link": "", "link_label": "", "scheme": "white", "pt": 64, "pb": 64 }
+      "settings": {
+        "eyebrow": "Community",
+        "heading": "On the pitch",
+        "text": "",
+        "link": "",
+        "link_label": "",
+        "scheme": "white",
+        "pt": 64,
+        "pb": 64
+      }
     },
     "newsletter": {
       "type": "newsletter",
-      "settings": { "eyebrow": "Newsletter", "heading": "Be first to the new drops", "text": "<p>New arrivals and restocks, straight to your inbox. Unsubscribe anytime.</p>", "scheme": "ink", "pt": 96, "pb": 96 }
+      "settings": {
+        "eyebrow": "Newsletter",
+        "heading": "Be first to the new drops",
+        "text": "<p>New arrivals and restocks, straight to your inbox. Unsubscribe anytime.</p>",
+        "scheme": "ink",
+        "pt": 96,
+        "pb": 96
+      }
+    },
+    "boots_feature": {
+      "type": "category-feature",
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "label": "FG",
+            "link": "shopify://collections/fg-firm-ground-boots"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "label": "SG",
+            "link": "shopify://collections/sg-soft-ground"
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "label": "AG",
+            "link": "shopify://collections/ag-artificial-grass"
+          }
+        },
+        "l4": {
+          "type": "link",
+          "settings": {
+            "label": "TF",
+            "link": "shopify://collections/tf-turf"
+          }
+        },
+        "l5": {
+          "type": "link",
+          "settings": {
+            "label": "Nike",
+            "link": "shopify://collections/nike"
+          }
+        },
+        "l6": {
+          "type": "link",
+          "settings": {
+            "label": "adidas",
+            "link": "shopify://collections/adidas"
+          }
+        },
+        "l7": {
+          "type": "link",
+          "settings": {
+            "label": "Puma",
+            "link": "shopify://collections/puma"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6",
+        "l7"
+      ],
+      "settings": {
+        "style": "spotlight",
+        "image_side": "right",
+        "image_desktop": "shopify://shop_images/kicksor-pitch-boots.jpg",
+        "image_mobile": "shopify://shop_images/kicksor-pitch-boots.jpg",
+        "eyebrow": "Football boots",
+        "heading": "Made for\nmatch day",
+        "text": "<p>Nike Mercurial, Phantom and Tiempo, adidas Predator and F50, Puma — in FG, SG, AG and TF for every surface.</p>",
+        "btn_label": "Shop football boots",
+        "btn_link": "shopify://collections/football-boots",
+        "collection": "football-boots",
+        "show_products": true,
+        "products_heading": "Trending boots",
+        "limit": 10,
+        "scheme": "ink",
+        "pt": 0,
+        "pb": 64
+      }
+    },
+    "gloves_feature": {
+      "type": "category-feature",
+      "settings": {
+        "style": "split",
+        "image_side": "left",
+        "image_desktop": "shopify://shop_images/kicksor-pitch-gloves.jpg",
+        "image_mobile": "shopify://shop_images/kicksor-pitch-gloves.jpg",
+        "eyebrow": "Goalkeeper gloves",
+        "heading": "Own your box",
+        "text": "<p>Grip, cut and protection for training and match day.</p>",
+        "btn_label": "Shop goalkeeper gloves",
+        "btn_link": "shopify://collections/goalkeeper-gloves",
+        "collection": "goalkeeper-gloves",
+        "show_products": true,
+        "products_heading": "Goalkeeper gloves",
+        "limit": 8,
+        "scheme": "bg",
+        "pt": 0,
+        "pb": 64
+      }
+    },
+    "jerseys_feature": {
+      "type": "category-feature",
+      "settings": {
+        "style": "banner",
+        "image_side": "right",
+        "image_desktop": "shopify://shop_images/kicksor-pitch-jerseys-editorial.jpg",
+        "image_mobile": "shopify://shop_images/kicksor-pitch-jerseys-editorial-mobile.jpg",
+        "eyebrow": "Football jerseys",
+        "heading": "Club colours",
+        "text": "<p>Real Madrid, FC Barcelona, Manchester United and more of the world’s biggest clubs.</p>",
+        "btn_label": "Shop football jerseys",
+        "btn_link": "shopify://collections/football-shirts",
+        "collection": "football-shirts",
+        "show_products": true,
+        "products_heading": "Latest jerseys",
+        "limit": 8,
+        "scheme": "white",
+        "pt": 0,
+        "pb": 64
+      }
     }
   },
-  "order": ["hero", "categories", "new_arrivals", "teams", "best_sellers", "tabs", "banner", "benefits", "reviews", "gallery", "newsletter"]
+  "order": [
+    "hero",
+    "boots_feature",
+    "categories",
+    "teams",
+    "best_sellers",
+    "new_arrivals",
+    "gloves_feature",
+    "jerseys_feature",
+    "tabs",
+    "reviews",
+    "benefits",
+    "gallery",
+    "newsletter"
+  ]
 }

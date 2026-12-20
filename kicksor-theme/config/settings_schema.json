@@ -10,96 +10,419 @@
   {
     "name": "Logo & identity",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the KICKSOR text wordmark." },
-      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 260, "step": 4, "unit": "px", "default": 120 },
-      { "type": "text", "id": "wordmark_text", "label": "Wordmark text", "default": "KICKSOR" },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 × 32px .png recommended" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the KICKSOR text wordmark."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 60,
+        "max": 260,
+        "step": 4,
+        "unit": "px",
+        "default": 120
+      },
+      {
+        "type": "text",
+        "id": "wordmark_text",
+        "label": "Wordmark text",
+        "default": "KICKSOR"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32px .png recommended"
+      }
     ]
   },
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_ink", "label": "Primary (ink)", "default": "#111111" },
-      { "type": "color", "id": "color_white", "label": "Secondary (white)", "default": "#FFFFFF" },
-      { "type": "color", "id": "color_background", "label": "Page background", "default": "#F5F5F5" },
-      { "type": "color", "id": "color_text", "label": "Text", "default": "#171717" },
-      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#C6F432" },
-      { "type": "color", "id": "color_accent_text", "label": "Text on accent", "default": "#111111" },
-      { "type": "color", "id": "color_sale", "label": "Sale price", "default": "#C8102E" },
-      { "type": "color", "id": "color_product_surface", "label": "Product image background", "default": "#FFFFFF" }
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Primary (ink)",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "Secondary (white)",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#F5F5F5"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#171717"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "default": "#C6F432"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_text",
+        "label": "Text on accent",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale price",
+        "default": "#C8102E"
+      },
+      {
+        "type": "color",
+        "id": "color_product_surface",
+        "label": "Product image background",
+        "default": "#FFFFFF"
+      }
     ]
   },
   {
     "name": "Typography",
     "settings": [
-      { "type": "font_picker", "id": "type_heading_font", "label": "Heading font", "default": "inter_n7" },
-      { "type": "font_picker", "id": "type_body_font", "label": "Body font", "default": "inter_n4" },
-      { "type": "range", "id": "heading_scale", "label": "Heading size", "min": 80, "max": 130, "step": 5, "unit": "%", "default": 100 },
-      { "type": "checkbox", "id": "heading_uppercase", "label": "Uppercase headings", "default": true }
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Heading font",
+        "default": "inter_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading size",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "checkbox",
+        "id": "heading_uppercase",
+        "label": "Uppercase headings",
+        "default": true
+      }
     ]
   },
   {
     "name": "Layout",
     "settings": [
-      { "type": "range", "id": "page_width", "label": "Page width", "min": 1100, "max": 1800, "step": 20, "unit": "px", "default": 1480 },
-      { "type": "range", "id": "radius", "label": "Card corner radius", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 2 },
-      { "type": "range", "id": "radius_buttons", "label": "Button corner radius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 2 }
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1100,
+        "max": 1800,
+        "step": 20,
+        "unit": "px",
+        "default": 1480
+      },
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "unit": "px",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "radius_buttons",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 2
+      }
     ]
   },
   {
     "name": "Product cards",
     "settings": [
       {
-        "type": "select", "id": "card_image_ratio", "label": "Image ratio",
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image ratio",
         "options": [
-          { "value": "1 / 1", "label": "Square" },
-          { "value": "4 / 5", "label": "Portrait" },
-          { "value": "5 / 4", "label": "Landscape" }
+          {
+            "value": "1 / 1",
+            "label": "Square"
+          },
+          {
+            "value": "4 / 5",
+            "label": "Portrait"
+          },
+          {
+            "value": "5 / 4",
+            "label": "Landscape"
+          }
         ],
         "default": "1 / 1"
       },
-      { "type": "checkbox", "id": "card_show_second_image", "label": "Show second image on hover", "default": true },
-      { "type": "checkbox", "id": "card_show_vendor", "label": "Show brand", "default": true },
-      { "type": "checkbox", "id": "card_show_quick_add", "label": "Show quick add", "default": true },
-      { "type": "checkbox", "id": "card_show_rating", "label": "Show product rating", "info": "Shows only when a reviews app provides ratings.", "default": true }
+      {
+        "type": "checkbox",
+        "id": "card_show_second_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show brand",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Show quick add (small cart icon)", "info": "Adds directly when only one size is available, otherwise opens a size picker",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_rating",
+        "label": "Show product rating",
+        "info": "Shows only when a reviews app provides ratings.",
+        "default": true
+      }
     ]
   },
   {
     "name": "Wishlist",
     "settings": [
-      { "type": "checkbox", "id": "enable_wishlist", "label": "Enable wishlist", "info": "Saved on the shopper's device. Create a page using the 'wishlist' template to show it.", "default": true },
-      { "type": "url", "id": "wishlist_url", "label": "Wishlist page" }
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable wishlist",
+        "info": "Saved on the shopper's device. Create a page using the 'wishlist' template to show it.",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "wishlist_url",
+        "label": "Wishlist page"
+      }
     ]
   },
   {
     "name": "Animations",
     "settings": [
-      { "type": "checkbox", "id": "enable_animations", "label": "Enable scroll and entrance animations", "info": "Animations are always turned off for shoppers who prefer reduced motion.", "default": true },
-      { "type": "range", "id": "reveal_distance", "label": "Reveal travel distance", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 }
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable scroll and entrance animations",
+        "info": "Animations are always turned off for shoppers who prefer reduced motion.",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "reveal_distance",
+        "label": "Reveal travel distance",
+        "min": 0,
+        "max": 60,
+        "step": 4,
+        "unit": "px",
+        "default": 24
+      }
     ]
   },
   {
     "name": "Cart",
     "settings": [
-      { "type": "checkbox", "id": "cart_open_on_add", "label": "Open cart drawer after adding a product", "default": true },
-      { "type": "checkbox", "id": "cart_show_note", "label": "Show order note in cart", "default": false }
+      {
+        "type": "checkbox",
+        "id": "cart_open_on_add",
+        "label": "Open cart drawer after adding a product",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Show order note in cart",
+        "default": false
+      }
     ]
   },
   {
     "name": "Search",
     "settings": [
-      { "type": "checkbox", "id": "predictive_search", "label": "Enable predictive search", "default": true },
-      { "type": "text", "id": "search_suggestions", "label": "Popular searches", "info": "Comma separated", "default": "Mercurial, Predator, Goalkeeper gloves, Real Madrid" }
+      {
+        "type": "checkbox",
+        "id": "predictive_search",
+        "label": "Enable predictive search",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "search_suggestions",
+        "label": "Popular searches",
+        "info": "Comma separated",
+        "default": "Mercurial, Predator, Goalkeeper gloves, Real Madrid"
+      }
     ]
   },
   {
     "name": "Social media",
     "settings": [
-      { "type": "url", "id": "social_instagram", "label": "Instagram" },
-      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-      { "type": "url", "id": "social_facebook", "label": "Facebook" },
-      { "type": "url", "id": "social_youtube", "label": "YouTube" },
-      { "type": "url", "id": "social_x", "label": "X (Twitter)" }
+      {
+        "type": "paragraph",
+        "content": "Add your real account links. Empty fields are hidden everywhere (footer, social launcher, community section)."
+      },
+      {
+        "type": "url",
+        "id": "social_whatsapp",
+        "label": "WhatsApp",
+        "info": "e.g. https://wa.me/ followed by your number in international format"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_x",
+        "label": "X (Twitter)"
+      },
+      {
+        "type": "url",
+        "id": "social_telegram",
+        "label": "Telegram"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email",
+        "info": "Shown as an email option in the social launcher"
+      },
+      {
+        "type": "url",
+        "id": "support_link",
+        "label": "Contact / support page"
+      }
+    ]
+  },
+  {
+    "name": "Social launcher",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A small floating button customers can drag around the screen. It opens a menu with the social links set in 'Social media'. It is hidden when no link is set."
+      },
+      {
+        "type": "checkbox",
+        "id": "sl_enable",
+        "label": "Show floating social button",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "sl_position",
+        "label": "Default position",
+        "default": "right",
+        "options": [
+          {
+            "value": "right",
+            "label": "Bottom right"
+          },
+          {
+            "value": "left",
+            "label": "Bottom left"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "sl_size",
+        "label": "Button size",
+        "min": 44,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "default": 52
+      },
+      {
+        "type": "color",
+        "id": "sl_color",
+        "label": "Button colour",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "sl_icon_color",
+        "label": "Icon colour",
+        "default": "#C6F432"
+      },
+      {
+        "type": "select",
+        "id": "sl_animation",
+        "label": "Menu animation",
+        "default": "pop",
+        "options": [
+          {
+            "value": "pop",
+            "label": "Pop"
+          },
+          {
+            "value": "slide",
+            "label": "Slide up"
+          },
+          {
+            "value": "fade",
+            "label": "Fade"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Navigation helpers",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "back_to_top",
+        "label": "Show back-to-top button",
+        "default": true
+      }
     ]
   }
 ]

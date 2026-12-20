@@ -19,10 +19,14 @@
     assign img1_class = 'card__img-1 has-2'
   endif
   assign img1_alt = img1.alt | default: product.title | escape
-  assign single = false
-  if product.has_only_default_variant
-    assign single = true
-  endif
+  assign purchasable = 0
+  assign single_id = ''
+  for v in product.variants
+    if v.available
+      assign purchasable = purchasable | plus: 1
+      assign single_id = v.id
+    endif
+  endfor
 -%}
 <div class="card" data-wish-card style="--i: {{ index | default: 0 | modulo: 8 }}">
   <div class="card__media">
@@ -45,10 +49,14 @@
     <div class="card__wish">{% render 'wish-button', product: product %}</div>
 
     {%- if settings.card_show_quick_add and product.available -%}
-      {%- if single -%}
-        <button type="button" class="btn btn--dark card__quick" data-add-variant="{{ variant.id }}"><span data-label>{{ 'products.add_to_cart' | t }}</span></button>
+      {%- if purchasable == 1 -%}
+        <button type="button" class="card__bag" data-add-variant="{{ single_id }}" data-card-add aria-label="{{ 'products.add_to_cart_named' | t: title: product.title | escape }}">
+          <span class="card__bag-icon" aria-hidden="true">{% render 'icon', icon: 'bag' %}</span><span class="card__bag-done" aria-hidden="true">{% render 'icon', icon: 'check' %}</span>
+        </button>
       {%- else -%}
-        <button type="button" class="btn btn--dark card__quick" data-quick-add="{{ product.url }}" aria-haspopup="dialog">{{ 'products.quick_add' | t }}</button>
+        <button type="button" class="card__bag" data-quick-add="{{ product.url }}" aria-haspopup="dialog" aria-label="{{ 'products.choose_size_named' | t: title: product.title | escape }}">
+          <span class="card__bag-icon" aria-hidden="true">{% render 'icon', icon: 'bag' %}</span>
+        </button>
       {%- endif -%}
     {%- endif -%}
   </div>

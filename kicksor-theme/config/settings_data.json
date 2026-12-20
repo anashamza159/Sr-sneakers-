@@ -29,7 +29,15 @@
     "cart_open_on_add": true,
     "cart_show_note": false,
     "predictive_search": true,
-    "search_suggestions": "Mercurial, Predator, Goalkeeper gloves, Real Madrid"
+    "search_suggestions": "Mercurial, Predator, Goalkeeper gloves, Real Madrid",
+    "support_link": "shopify://pages/contact",
+    "sl_enable": true,
+    "sl_position": "right",
+    "sl_size": 52,
+    "sl_color": "#111111",
+    "sl_icon_color": "#C6F432",
+    "sl_animation": "pop",
+    "back_to_top": true
   },
   "presets": {}
 }

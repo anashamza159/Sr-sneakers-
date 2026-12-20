@@ -8,13 +8,14 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
-          assign q = b.name | url_encode
-          assign url = routes.search_url | append: '?type=product&q=' | append: q
-          if b.collection != blank
+          assign url = nil
+          if b.collection != blank and b.collection.products_count > 0
             assign url = b.collection.url
           elsif b.tag != blank and s.base_collection != blank
-            assign tag_handle = b.tag | handleize
-            assign url = s.base_collection.url | append: '/' | append: tag_handle
+            if s.base_collection.all_tags contains b.tag
+              assign tag_handle = b.tag | handleize
+              assign url = s.base_collection.url | append: '/' | append: tag_handle
+            endif
           endif
           assign words = b.name | split: ' '
           assign mono = ''
@@ -25,6 +26,7 @@
             assign mono = b.monogram
           endif
         -%}
+        {%- if url == blank -%}{%- continue -%}{%- endif -%}
         <a href="{{ url }}" class="team" data-reveal {{ block.shopify_attributes }}>
           <span class="team__crest">
             {%- if b.logo != blank -%}
@@ -52,7 +54,7 @@
     { "type": "text", "id": "link_label", "label": "View all label", "default": "All jerseys" },
     { "type": "image_picker", "id": "background", "label": "Background image" },
     { "type": "checkbox", "id": "scroll_mobile", "label": "Swipe on mobile", "default": true },
-    { "type": "paragraph", "content": "Only upload team logos you are licensed to use. Without a logo, a typographic monogram in the team colours is shown." },
+    { "type": "paragraph", "content": "Only upload team logos you are licensed to use. Without a logo, a typographic monogram in the team colours is shown. Teams with no matching products are hidden automatically, so no link ever leads to an empty page." },
     { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
     { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
   ],

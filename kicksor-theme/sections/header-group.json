@@ -5,17 +5,59 @@
     "announcement": {
       "type": "announcement-bar",
       "blocks": {
-        "m1": { "type": "message", "settings": { "text": "Football boots, gloves & shirts — all in one place", "link": "shopify://collections/football-boots" } },
-        "m2": { "type": "message", "settings": { "text": "Secure checkout", "link": "" } },
-        "m3": { "type": "message", "settings": { "text": "Shop goalkeeper gloves", "link": "shopify://collections/goalkeeper-gloves" } }
+        "m1": {
+          "type": "message",
+          "settings": {
+            "text": "Football boots, gloves & shirts — all in one place",
+            "link": "shopify://collections/football-boots"
+          }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "text": "Secure checkout",
+            "link": ""
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "text": "Shop goalkeeper gloves",
+            "link": "shopify://collections/goalkeeper-gloves"
+          }
+        }
       },
-      "block_order": ["m1", "m2", "m3"],
-      "settings": { "style": "marquee", "speed": 36, "bg": "#111111", "fg": "#FFFFFF" }
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "settings": {
+        "style": "marquee",
+        "speed": 36,
+        "bg": "#111111",
+        "fg": "#FFFFFF"
+      }
     },
     "header": {
       "type": "header",
-      "settings": { "menu": "kicksor-pitch-main-menu", "scheme": "white", "hide_on_scroll": true }
+      "settings": {
+        "menu": "kicksor-pitch-main-menu",
+        "scheme": "white",
+        "sticky_header": true,
+        "sticky_announcement": true,
+        "shrink_on_scroll": true,
+        "compact_offset": 8,
+        "bg": "",
+        "height_mobile": 58,
+        "height_desktop": 76,
+        "logo_width_mobile": 104,
+        "logo_width_desktop": 128
+      }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

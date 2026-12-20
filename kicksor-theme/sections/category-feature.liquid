@@ -1,0 +1,112 @@
+{%- comment -%}
+  Featured category: large editorial image (separate desktop / mobile images), headline, CTA,
+  optional quick links (blocks) and an optional product carousel from the chosen collection.
+  Style "spotlight" is the most prominent (used for Football Boots); "banner" suits wide editorial images.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign c = s.collection
+  assign img_d = s.image_desktop
+  assign img_m = s.image_mobile | default: s.image_desktop
+  if img_d == blank
+    assign img_d = img_m
+  endif
+  assign cta_url = s.btn_link
+  if cta_url == blank and c != blank
+    assign cta_url = c.url
+  endif
+  assign quick_links = section.blocks | where: 'type', 'link'
+-%}
+<section class="cf cf--{{ s.style }} scheme-{{ s.scheme }}{% if s.image_side == 'left' %} cf--img-left{% endif %}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px" data-cf>
+  <div class="cf__stage">
+    <div class="cf__media" data-reveal="fade">
+      {%- if img_d != blank -%}
+        <picture>
+          {%- if s.image_mobile != blank -%}
+            <source media="(max-width: 749px)" srcset="{{ img_m | image_url: width: 600 }} 600w, {{ img_m | image_url: width: 900 }} 900w, {{ img_m | image_url: width: 1200 }} 1200w" sizes="100vw">
+          {%- endif -%}
+          {%- assign alt = img_d.alt | default: s.heading -%}
+          {{ img_d | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 990px) 60vw, 100vw', alt: alt, class: 'cf__img' }}
+        </picture>
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'cf__img placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="cf__content page-width">
+      <div class="cf__text">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow cf__eyebrow" data-reveal>{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="cf__heading" data-reveal style="--i: 1">{{ s.heading | escape | newline_to_br }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="cf__body" data-reveal style="--i: 2">{{ s.text }}</div>{%- endif -%}
+        {%- if s.btn_label != blank and cta_url != blank -%}
+          <div class="cf__actions" data-reveal style="--i: 3">
+            <a href="{{ cta_url }}" class="btn btn--primary">{{ s.btn_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+          </div>
+        {%- endif -%}
+        {%- if quick_links.size > 0 -%}
+          <ul class="cf__chips" role="list" data-reveal style="--i: 4">
+            {%- for block in quick_links -%}
+              {%- if block.settings.label != blank and block.settings.link != blank -%}
+                <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}" class="cf__chip">{{ block.settings.label | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if s.show_products and c != blank and c.products_count > 0 -%}
+    <div class="page-width cf__products">
+      <div class="section-head" data-reveal>
+        <div class="section-head__text">
+          {%- if s.products_heading != blank -%}<h3 class="h3">{{ s.products_heading | escape }}</h3>{%- endif -%}
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <a href="{{ c.url }}" class="link-arrow">{{ 'general.view_all' | t }} {% render 'icon', icon: 'arrow' %}</a>
+          {% render 'carousel-nav' %}
+        </div>
+      </div>
+      <div class="carousel" data-carousel style="--cols: 4">
+        <div class="carousel__track">
+          {%- for product in c.products limit: s.limit -%}{% render 'product-card', product: product, index: forloop.index %}{%- endfor -%}
+        </div>
+        <div class="carousel__progress"><span></span></div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Featured category",
+  "class": "section-category-feature",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "default": "spotlight", "options": [
+      { "value": "spotlight", "label": "Spotlight (most prominent)" },
+      { "value": "split", "label": "Split image and text" },
+      { "value": "banner", "label": "Wide banner" }
+    ] },
+    { "type": "select", "id": "image_side", "label": "Image position on desktop", "default": "right", "options": [ { "value": "right", "label": "Right" }, { "value": "left", "label": "Left" } ] },
+    { "type": "image_picker", "id": "image_desktop", "label": "Desktop image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Portrait 4:5 recommended. Falls back to the desktop image." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Football boots" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "btn_link", "label": "Button link", "info": "Defaults to the collection below" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "checkbox", "id": "show_products", "label": "Show products from the collection", "default": true },
+    { "type": "text", "id": "products_heading", "label": "Products heading" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 1, "default": 8 },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "ink", "options": [ { "value": "ink", "label": "Dark" }, { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Quick link", "limit": 8, "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "FG boots" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [ { "name": "Featured category" } ]
+}
+{% endschema %}
