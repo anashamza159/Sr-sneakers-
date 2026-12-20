@@ -1,0 +1,40 @@
+{%- comment -%} Accepts: product {%- endcomment -%}
+{%- assign current = product.selected_or_first_available_variant -%}
+{%- assign selected_id = current.featured_media.id | default: product.featured_media.id -%}
+<div class="gallery" data-gallery>
+  <div class="gallery__main">
+    <div class="gallery__track">
+      {%- for media in product.media -%}
+        <div class="gallery__slide" data-media-id="{{ media.id }}" data-selected="{% if media.id == selected_id %}true{% else %}false{% endif %}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {%- if forloop.first -%}{%- assign ld = 'eager' -%}{%- else -%}{%- assign ld = 'lazy' -%}{%- endif -%}
+              {{ media | image_url: width: 1600 | image_tag: loading: ld, widths: '400, 600, 800, 1000, 1300, 1600', sizes: '(min-width: 990px) 55vw, 100vw', alt: media.alt | default: product.title }}
+            {%- when 'video', 'external_video' -%}
+              {{ media | media_tag: image_size: '1200x', autoplay: false, loop: true, controls: true }}
+            {%- else -%}
+              {{ media | media_tag }}
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+      {%- endfor -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <div class="gallery__arrows">
+        <button type="button" data-gallery-prev aria-label="{{ 'accessibility.slide_previous' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+        <button type="button" data-gallery-next aria-label="{{ 'accessibility.slide_next' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if product.media.size > 1 -%}
+    <div class="gallery__thumbs">
+      {%- for media in product.media -%}
+        <button type="button" class="gallery__thumb" aria-current="false" aria-label="{{ 'accessibility.image_of' | t: index: forloop.index, count: forloop.length }}">{{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
+      {%- endfor -%}
+    </div>
+    <div class="gallery__dots">
+      {%- for media in product.media -%}<button type="button" class="gallery__dot" aria-current="false" aria-label="{{ 'accessibility.image_of' | t: index: forloop.index, count: forloop.length }}"></button>{%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

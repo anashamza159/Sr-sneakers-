@@ -1,0 +1,15 @@
+<div class="section scheme-bg" data-wishlist-page style="--pt: 48px; --pb: 80px">
+  <div class="page-width">
+    <h1 class="h1" style="margin-bottom:12px">{{ 'wishlist.title' | t }}</h1>
+    {%- if page.content != blank -%}<div class="prose muted" style="margin-bottom:24px">{{ page.content }}</div>{%- endif -%}
+    <div class="grid" style="--cols: 4; margin-top:24px" data-wishlist-grid hidden></div>
+    <div class="empty-state" data-wishlist-empty>
+      {% render 'icon', icon: 'heart-outline' %}
+      <p class="h3">{{ 'wishlist.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--dark">{{ 'general.continue_shopping' | t }}</a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{ "name": "Wishlist", "settings": [] }
+{% endschema %}

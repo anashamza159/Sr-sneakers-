@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": { "type": "menu", "settings": { "title": "Shop", "menu": "kicksor-footer-shop" } },
+        "care": { "type": "menu", "settings": { "title": "Customer care", "menu": "kicksor-customer-care" } },
+        "help": { "type": "menu", "settings": { "title": "Help & policies", "menu": "kicksor-help" } }
+      },
+      "block_order": ["shop", "care", "help"],
+      "settings": { "show_policies": true, "show_payment": true, "show_localization": true, "giant_text": "KICKSOR" }
+    }
+  },
+  "order": ["footer"]
+}

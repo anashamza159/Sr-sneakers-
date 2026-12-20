@@ -1,0 +1,45 @@
+<div data-predictive-content>
+  {%- if predictive_search.performed -%}
+    {%- assign res = predictive_search.resources -%}
+    {%- if res.products.size > 0 or res.collections.size > 0 or res.queries.size > 0 -%}
+      <div class="predictive__grid">
+        <div>
+          {%- if res.queries.size > 0 -%}
+            <p class="predictive__title">{{ 'search.suggestions' | t }}</p>
+            <ul class="predictive__list" style="margin-bottom:24px">
+              {%- for q in res.queries -%}<li><a href="{{ q.url }}" class="u-line">{{ q.styled_text }}</a></li>{%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if res.collections.size > 0 -%}
+            <p class="predictive__title">{{ 'search.collections' | t }}</p>
+            <ul class="predictive__list">
+              {%- for c in res.collections -%}<li><a href="{{ c.url }}" class="u-line">{{ c.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+        <div>
+          {%- if res.products.size > 0 -%}
+            <p class="predictive__title">{{ 'search.products' | t }}</p>
+            <div class="predictive__products">
+              {%- for p in res.products limit: 8 -%}
+                <a href="{{ p.url }}" class="p-item" style="--i: {{ forloop.index0 }}">
+                  <div class="p-item__img">{% if p.featured_media %}{{ p.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', alt: p.title }}{% endif %}</div>
+                  <span class="card__vendor">{{ p.vendor | escape }}</span>
+                  <span class="p-item__title">{{ p.title | escape }}</span>
+                  {% render 'price', product: p %}
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last" class="link-arrow" style="margin-top:24px">{{ 'search.view_all' | t }} {% render 'icon', icon: 'arrow' %}</a>
+        </div>
+      </div>
+    {%- else -%}
+      <p class="h4">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+      <p class="muted" style="margin-top:8px">{{ 'search.no_results_text' | t }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Predictive search", "settings": [] }
+{% endschema %}

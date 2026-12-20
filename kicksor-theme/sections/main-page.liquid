@@ -1,0 +1,15 @@
+<div class="section scheme-{{ section.settings.scheme }}" style="--pt: 48px; --pb: 80px">
+  <div class="page-width" style="max-width:860px">
+    {% render 'breadcrumbs', current: page.title %}
+    <h1 class="h1 page-head" style="margin:14px 0 28px">{{ page.title | escape }}</h1>
+    <div class="prose">{{ page.content }}</div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "white", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" } ] }
+  ]
+}
+{% endschema %}

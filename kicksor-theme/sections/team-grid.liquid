@@ -1,0 +1,72 @@
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<section class="section teams scheme-ink" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+  {%- if s.background != blank -%}<div class="teams__bg">{{ s.background | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '900, 1600, 2400', sizes: '100vw', alt: '' }}</div>{%- endif -%}
+  <div class="page-width">
+    {% render 'section-head', eyebrow: s.eyebrow, heading: s.heading, text: s.text, link: s.link, link_label: s.link_label %}
+    <div class="team-grid{% if s.scroll_mobile %} team-grid--scroll{% endif %}" data-stagger>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign q = b.name | url_encode
+          assign url = routes.search_url | append: '?type=product&q=' | append: q
+          if b.collection != blank
+            assign url = b.collection.url
+          elsif b.tag != blank and s.base_collection != blank
+            assign tag_handle = b.tag | handleize
+            assign url = s.base_collection.url | append: '/' | append: tag_handle
+          endif
+          assign words = b.name | split: ' '
+          assign mono = ''
+          for w in words limit: 3
+            assign mono = mono | append: w | slice: 0
+          endfor
+          if b.monogram != blank
+            assign mono = b.monogram
+          endif
+        -%}
+        <a href="{{ url }}" class="team" data-reveal {{ block.shopify_attributes }}>
+          <span class="team__crest">
+            {%- if b.logo != blank -%}
+              {{ b.logo | image_url: width: 160 | image_tag: loading: 'lazy', alt: b.name, widths: '80, 160' }}
+            {%- else -%}
+              <span class="team__mono h4" style="--t1: {{ b.color1 }}; --t2: {{ b.color2 }}" aria-hidden="true">{{ mono | upcase }}</span>
+            {%- endif -%}
+          </span>
+          <span class="team__name">{{ b.name | escape }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Shop by team",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by team" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wear your colours" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "collection", "id": "base_collection", "label": "Shirts collection", "info": "Teams with a product tag link to this collection filtered by that tag." },
+    { "type": "url", "id": "link", "label": "View all link" },
+    { "type": "text", "id": "link_label", "label": "View all label", "default": "All jerseys" },
+    { "type": "image_picker", "id": "background", "label": "Background image" },
+    { "type": "checkbox", "id": "scroll_mobile", "label": "Swipe on mobile", "default": true },
+    { "type": "paragraph", "content": "Only upload team logos you are licensed to use. Without a logo, a typographic monogram in the team colours is shown." },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    { "type": "team", "name": "Team", "limit": 24, "settings": [
+      { "type": "text", "id": "name", "label": "Team name", "default": "Team" },
+      { "type": "text", "id": "tag", "label": "Product tag", "info": "Exact product tag, e.g. Real Madrid" },
+      { "type": "collection", "id": "collection", "label": "Team collection", "info": "Overrides the tag link" },
+      { "type": "image_picker", "id": "logo", "label": "Logo (licensed only)" },
+      { "type": "text", "id": "monogram", "label": "Monogram letters", "info": "Max 3 letters" },
+      { "type": "color", "id": "color1", "label": "Primary colour", "default": "#FFFFFF" },
+      { "type": "color", "id": "color2", "label": "Secondary colour", "default": "#111111" }
+    ] }
+  ],
+  "presets": [ { "name": "Shop by team", "blocks": [ { "type": "team" }, { "type": "team" }, { "type": "team" }, { "type": "team" }, { "type": "team" }, { "type": "team" } ] } ]
+}
+{% endschema %}

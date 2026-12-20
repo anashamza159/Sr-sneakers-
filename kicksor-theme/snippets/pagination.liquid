@@ -1,0 +1,19 @@
+{%- comment -%} Accepts: paginate, style ('load_more' or 'numbers') {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  {%- if style == 'load_more' -%}
+    {%- if paginate.next -%}
+      <div style="text-align:center;margin-top:48px">
+        <p class="muted" style="font-size:.85rem;margin-bottom:14px">{{ paginate.current_offset | plus: paginate.page_size | at_most: paginate.items }} / {{ paginate.items }}</p>
+        <a href="{{ paginate.next.url }}" class="btn btn--outline" data-load-more>{{ 'general.load_more' | t }}</a>
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+      {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" aria-label="{{ 'accessibility.slide_previous' | t }}">{% render 'icon', icon: 'arrow', class: 'icon--flip' %}</a>{%- endif -%}
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<span aria-current="page">{{ part.title }}</span>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+      {%- endfor -%}
+      {%- if paginate.next -%}<a href="{{ paginate.next.url }}" aria-label="{{ 'accessibility.slide_next' | t }}">{% render 'icon', icon: 'arrow' %}</a>{%- endif -%}
+    </nav>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,12 @@
+<div class="section" style="--pt: {{ section.settings.pt }}px; --pb: {{ section.settings.pb }}px"><div class="page-width">{{ section.settings.liquid }}</div></div>
+{% schema %}
+{
+  "name": "Custom Liquid",
+  "settings": [
+    { "type": "liquid", "id": "liquid", "label": "Liquid" },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [ { "name": "Custom Liquid" } ]
+}
+{% endschema %}

@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "main-search", "settings": {} }, "recent": { "type": "recently-viewed", "settings": { "heading": "Recently viewed", "limit": 8, "scheme": "bg", "pt": 48, "pb": 64 } } },
+  "order": ["main", "recent"]
+}

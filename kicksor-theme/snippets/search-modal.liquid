@@ -1,0 +1,26 @@
+<div class="drawer" id="SearchModal" data-drawer data-predictive="{{ settings.predictive_search }}" hidden aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel drawer__panel--top" role="dialog" aria-modal="true" aria-label="{{ 'search.title' | t }}" tabindex="-1">
+    <div class="page-width">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-bar">
+        {% render 'icon', icon: 'search' %}
+        <label for="SearchModalInput" class="visually-hidden">{{ 'search.title' | t }}</label>
+        <input id="SearchModalInput" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" data-autofocus>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+      </form>
+      <div class="predictive">
+        <div data-search-idle>
+          {%- assign pills = settings.search_suggestions | split: ',' -%}
+          {%- if pills.size > 0 -%}
+            <p class="predictive__title">{{ 'search.popular' | t }}</p>
+            <div class="search-pills">
+              {%- for pill in pills -%}{%- assign term = pill | strip -%}{%- if term != blank -%}<a href="{{ routes.search_url }}?q={{ term | url_encode }}&options%5Bprefix%5D=last">{{ term | escape }}</a>{%- endif -%}{%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+        <div data-predictive aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>

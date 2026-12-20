@@ -1,0 +1,30 @@
+{%- comment -%}
+  Store-wide reviews. Content comes only from a reviews app block (e.g. a carousel/testimonials widget).
+  Nothing renders if no app block is added, so no reviews are ever invented.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+<section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+  <div class="page-width">
+    {% render 'section-head', eyebrow: s.eyebrow, heading: s.heading %}
+    <div class="reviews-app">
+      {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Customer reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Add a block from your reviews app. This section stays hidden until an app block is added, so only genuine reviews are shown." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What players say" },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "bg", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "Customer reviews" } ]
+}
+{% endschema %}

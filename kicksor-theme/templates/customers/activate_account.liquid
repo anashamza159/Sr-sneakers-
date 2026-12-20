@@ -1,0 +1,10 @@
+<div class="section scheme-bg" style="--pt:56px;--pb:80px"><div class="page-width" style="max-width:520px">
+<h1 class="h1" style="margin-bottom:24px">{{ 'customer.activate' | t }}</h1>
+{%- form 'activate_customer_password', class: 'contact-form' -%}
+  {{ form.errors | default_errors }}
+  <div><label class="field-label" for="ActPass">{{ 'general.password' | t }}</label><input class="field__input" type="password" id="ActPass" name="customer[password]" autocomplete="new-password" required></div>
+  <div><label class="field-label" for="ActPass2">{{ 'customer.confirm_password' | t }}</label><input class="field__input" type="password" id="ActPass2" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+  <button class="btn btn--dark" type="submit">{{ 'customer.activate' | t }}</button>
+  <button class="btn btn--outline" type="submit" name="decline">{{ 'customer.decline' | t }}</button>
+{%- endform -%}
+</div></div>

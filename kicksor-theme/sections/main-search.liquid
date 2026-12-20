@@ -1,0 +1,43 @@
+{%- assign s = section.settings -%}
+<div data-facets-section="{{ section.id }}">
+  <div class="section scheme-white" style="--pt: 48px; --pb: 36px">
+    <div class="page-width">
+      <h1 class="h1">{% if search.performed %}{{ 'search.results_for' | t: terms: search.terms }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-bar" style="margin-top:24px;max-width:720px">
+        {% render 'icon', icon: 'search' %}
+        <label for="MainSearch" class="visually-hidden">{{ 'search.title' | t }}</label>
+        <input id="MainSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <input type="hidden" name="type" value="product">
+        <button type="submit" class="btn btn--dark">{{ 'search.submit' | t }}</button>
+      </form>
+    </div>
+  </div>
+  <div class="section scheme-bg" style="--pt: 0px; --pb: 72px">
+    <div class="page-width">
+      {%- if search.performed -%}
+        {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+        {%- assign q_enc = search.terms | url_encode -%}
+        {%- assign clear_url = routes.search_url | append: '?type=product&options%5Bprefix%5D=last&q=' | append: q_enc -%}
+        {%- paginate search.results by s.per_page -%}
+          {% render 'product-results', results: search, items: search.results, url: clear_url, paginate: paginate, style: s.pagination, columns: s.columns, sort_options: search.sort_options, sort_by: sort_by, count: search.results_count %}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="empty-state">
+          <p class="h3">{{ 'search.title' | t }}</p>
+          <p>{{ 'search.placeholder' | t }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "pagination", "label": "Pagination", "default": "load_more", "options": [ { "value": "load_more", "label": "Load more button" }, { "value": "numbers", "label": "Page numbers" } ] }
+  ]
+}
+{% endschema %}

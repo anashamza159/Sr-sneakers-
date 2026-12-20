@@ -1,0 +1,17 @@
+<div class="section scheme-bg" style="--pt:56px;--pb:80px"><div class="page-width" style="max-width:520px">
+<a href="{{ routes.account_url }}" class="u-line">{{ 'customer.account' | t }}</a>
+<h1 class="h1" style="margin:12px 0 6px">{{ order.name }}</h1>
+<p class="muted">{{ order.created_at | time_tag: format: 'date' }}{% if order.cancelled %} · {{ order.cancel_reason_label }}{% endif %}</p>
+<div style="margin-top:24px">
+  {%- for li in order.line_items -%}
+    <div class="cart-totals__row" style="padding:10px 0;border-bottom:1px solid rgba(var(--c-text-rgb),.1)"><span>{{ li.title | escape }} × {{ li.quantity }}</span><strong>{{ li.final_line_price | money }}</strong></div>
+  {%- endfor -%}
+  <div class="cart-totals" style="margin-top:16px">
+    <div class="cart-totals__row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ order.line_items_subtotal_price | money }}</span></div>
+    {%- for line in order.shipping_methods -%}<div class="cart-totals__row"><span>{{ line.title | escape }}</span><span>{{ line.price | money }}</span></div>{%- endfor -%}
+    {%- for tax in order.tax_lines -%}<div class="cart-totals__row"><span>{{ tax.title }} {{ tax.rate | times: 100 }}%</span><span>{{ tax.price | money }}</span></div>{%- endfor -%}
+    <div class="cart-totals__row cart-totals__row--total"><span>{{ 'customer.total' | t }}</span><strong>{{ order.total_price | money_with_currency }}</strong></div>
+  </div>
+</div>
+{%- if order.shipping_address -%}<h2 class="h4" style="margin:28px 0 8px">{{ 'customer.shipping_address' | t }}</h2><div class="prose">{{ order.shipping_address | format_address }}</div>{%- endif -%}
+</div></div>

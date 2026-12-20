@@ -1,0 +1,74 @@
+{%- liquid
+  assign menus = section.blocks | where: 'type', 'menu'
+-%}
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__top" style="--cols: {{ menus.size | at_least: 1 }}">
+      <div class="footer__brand">
+        {% render 'wordmark' %}
+        {%- if section.settings.text != blank -%}<div>{{ section.settings.text }}</div>{%- endif -%}
+        {%- capture socials -%}
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', icon: 'instagram' %}</a>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', icon: 'tiktok' %}</a>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', icon: 'facebook' %}</a>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', icon: 'youtube' %}</a>{%- endif -%}
+          {%- if settings.social_x != blank -%}<a href="{{ settings.social_x }}" target="_blank" rel="noopener" aria-label="X">{% render 'icon', icon: 'x' %}</a>{%- endif -%}
+        {%- endcapture -%}
+        {%- if socials != blank -%}<div class="socials">{{ socials }}</div>{%- endif -%}
+      </div>
+      {%- for block in menus -%}
+        {%- if block.settings.menu != blank -%}
+        <div class="footer__col" {{ block.shopify_attributes }}>
+          <details open>
+            <summary><p class="footer__title">{{ block.settings.title | default: block.settings.menu.title | escape }}</p></summary>
+            <ul class="footer__links">
+              {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          </details>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.show_policies -%}
+      <ul class="footer__links" style="display:flex;flex-wrap:wrap;gap:8px 22px;padding:22px 0 0;font-size:.82rem">
+        {%- for policy in shop.policies -%}{%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <div class="footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</p>
+      {%- if section.settings.show_localization and localization.available_countries.size > 1 -%}
+        {%- form 'localization', class: 'localization' -%}
+          <label class="visually-hidden" for="FooterCountry">{{ 'general.country_region' | t }}</label>
+          <select id="FooterCountry" name="country_code" data-localization-select>
+            {%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.iso_code }} {{ c.currency.symbol }})</option>{%- endfor -%}
+          </select>
+        {%- endform -%}
+      {%- endif -%}
+      {%- if section.settings.show_payment -%}
+        <ul class="payment-icons" aria-label="{{ 'general.payment_methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.giant_text != blank -%}<div class="footer__giant" aria-hidden="true">{{ section.settings.giant_text | escape }}</div>{%- endif -%}
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Brand text", "default": "<p>Football boots, goalkeeper gloves and football shirts, shipped to your door.</p>" },
+    { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_localization", "label": "Show country selector", "default": true },
+    { "type": "text", "id": "giant_text", "label": "Large background word", "default": "KICKSOR" }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu column", "limit": 4, "settings": [
+      { "type": "text", "id": "title", "label": "Heading" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] }
+  ]
+}
+{% endschema %}

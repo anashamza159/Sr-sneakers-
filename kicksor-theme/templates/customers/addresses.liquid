@@ -1,0 +1,20 @@
+<div class="section scheme-bg" style="--pt:56px;--pb:80px"><div class="page-width" style="max-width:520px">
+<a href="{{ routes.account_url }}" class="u-line">{{ 'customer.account' | t }}</a>
+<h1 class="h1" style="margin:12px 0 24px">{{ 'customer.addresses' | t }}</h1>
+{%- paginate customer.addresses by 10 -%}
+  {%- for address in customer.addresses -%}
+    <div style="padding:16px 0;border-bottom:1px solid rgba(var(--c-text-rgb),.1)">
+      <div class="prose">{{ address | format_address }}</div>
+      {%- if address == customer.default_address -%}<span class="badge badge--accent" style="margin-top:8px">{{ 'customer.default' | t }}</span>{%- endif -%}
+      <details style="margin-top:10px"><summary class="u-line" style="cursor:pointer">{{ 'customer.edit' | t }}</summary>
+        {%- form 'customer_address', address, class: 'contact-form' -%}{% render 'address-fields', form: form, id: address.id %}{%- endform -%}
+      </details>
+      <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}" style="margin-top:8px"><input type="hidden" name="_method" value="delete"><button type="submit" class="u-line" onclick="return confirm('{{ 'customer.delete_confirm' | t }}')">{{ 'customer.delete' | t }}</button></form>
+    </div>
+  {%- endfor -%}
+  {% render 'pagination', paginate: paginate, style: 'numbers' %}
+{%- endpaginate -%}
+<details style="margin-top:28px"><summary class="btn btn--dark">{{ 'customer.add_address' | t }}</summary>
+  {%- form 'customer_address', customer.new_address, class: 'contact-form' -%}{% render 'address-fields', form: form, id: 'new' %}{%- endform -%}
+</details>
+</div></div>

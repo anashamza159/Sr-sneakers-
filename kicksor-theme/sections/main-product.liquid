@@ -1,0 +1,187 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  capture kind
+    render 'product-kind', product: product
+  endcapture
+  assign kind = kind | strip
+  assign size_page = section.settings.size_guide_page
+  case kind
+    when 'boots'
+      if section.settings.size_guide_boots != blank
+        assign size_page = section.settings.size_guide_boots
+      endif
+    when 'gloves'
+      if section.settings.size_guide_gloves != blank
+        assign size_page = section.settings.size_guide_gloves
+      endif
+    when 'jerseys'
+      if section.settings.size_guide_jerseys != blank
+        assign size_page = section.settings.size_guide_jerseys
+      endif
+  endcase
+-%}
+<section class="section scheme-bg" data-product-section style="--pt: 24px; --pb: 40px">
+  <div class="page-width">
+    {% render 'breadcrumbs', current: product.title, parent_title: collection.title, parent_url: collection.url %}
+    <div class="product" data-recent-handle="{{ product.handle }}">
+      {% render 'product-gallery', product: product %}
+
+      <div class="product__info" data-product data-money-format="{{ shop.money_format | escape }}" data-update-url="true">
+        {% render 'product-variants-json', product: product %}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'vendor' -%}
+              {%- if product.vendor != blank -%}<p class="product__vendor" {{ block.shopify_attributes }}>{{ product.vendor | link_to_vendor }}</p>{%- endif -%}
+            {%- when 'title' -%}
+              <div {{ block.shopify_attributes }}>
+                <h1 class="product__title">{{ product.title | escape }}</h1>
+                {% render 'rating', product: product %}
+              </div>
+            {%- when 'price' -%}
+              <div {{ block.shopify_attributes }}>
+                {% render 'price', product: product, variant: current %}
+                {%- if cart.taxes_included -%}<p class="product__tax">{{ 'products.tax_included' | t }}</p>{%- else -%}<p class="product__tax">{{ 'products.shipping_at_checkout' | t }}</p>{%- endif -%}
+              </div>
+            {%- when 'type_details' -%}
+              <div {{ block.shopify_attributes }}>{% render 'product-type-details', product: product, kind: kind %}</div>
+            {%- when 'variant_picker' -%}
+              <div style="display:grid;gap:18px" {{ block.shopify_attributes }}>
+                {% render 'product-options', product: product, form_id: form_id %}
+                {%- if size_page != blank and kind != 'other' -%}
+                  <button type="button" class="size-guide-link" data-open="SizeGuide-{{ section.id }}">{% render 'icon', icon: 'ruler', class: 'icon--sm' %} {{ 'products.size_guide' | t }}</button>
+                {%- endif -%}
+              </div>
+            {%- when 'stock' -%}
+              <p class="stock{% unless current.available %} stock--out{% endunless %}" data-stock data-in-stock="{{ 'products.in_stock' | t }}" data-out-stock="{{ 'products.out_of_stock' | t }}" {{ block.shopify_attributes }}>{% if current.available %}{{ 'products.in_stock' | t }}{% else %}{{ 'products.out_of_stock' | t }}{% endif %}</p>
+            {%- when 'buy_buttons' -%}
+              <div style="display:grid;gap:12px" {{ block.shopify_attributes }}>
+                {%- form 'product', product, id: form_id, data-product-form: '', novalidate: 'novalidate' -%}
+                  <input type="hidden" name="id" value="{{ current.id }}">
+                  <div style="display:grid;gap:12px">
+                    {%- if block.settings.show_quantity -%}
+                      <div class="qty">
+                        <button type="button" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t: product: product.title | escape }}">{% render 'icon', icon: 'minus' %}</button>
+                        <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}" inputmode="numeric">
+                        <button type="button" data-qty-change="1" aria-label="{{ 'accessibility.increase_quantity' | t: product: product.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+                      </div>
+                    {%- endif -%}
+                    <div class="buy">
+                      <button type="submit" class="btn btn--dark" data-atc{% unless current.available %} disabled{% endunless %}>
+                        <span data-label>{% if current.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span>
+                      </button>
+                      {%- if settings.enable_wishlist -%}{% render 'wish-button', product: product %}{%- endif -%}
+                    </div>
+                    {%- if block.settings.show_dynamic_checkout -%}<div class="dynamic-checkout">{{ form | payment_button }}</div>{%- endif -%}
+                  </div>
+                {%- endform -%}
+              </div>
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <details class="accordion" data-accordion {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>{{ 'products.description' | t }}<span class="accordion__icon"></span></summary>
+                  <div class="accordion__content"><div class="accordion__content-inner prose">{{ product.description }}</div></div>
+                </details>
+              {%- endif -%}
+            {%- when 'collapsible' -%}
+              {%- liquid
+                assign show = true
+                if block.settings.only_kind != 'all' and block.settings.only_kind != kind
+                  assign show = false
+                endif
+                if block.settings.content == blank and block.settings.page == blank
+                  assign show = false
+                endif
+              -%}
+              {%- if show -%}
+                <details class="accordion" data-accordion {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.heading | escape }}<span class="accordion__icon"></span></summary>
+                  <div class="accordion__content"><div class="accordion__content-inner prose">
+                    {{ block.settings.content }}
+                    {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+                  </div></div>
+                </details>
+              {%- endif -%}
+            {%- when 'shipping' -%}
+              <details class="accordion" data-accordion {{ block.shopify_attributes }}>
+                <summary>{{ 'products.shipping' | t }} &amp; {{ 'products.returns' | t }}<span class="accordion__icon"></span></summary>
+                <div class="accordion__content"><div class="accordion__content-inner prose">
+                  {{ block.settings.text }}
+                  <p>
+                    {%- if shop.shipping_policy != blank -%}<a href="{{ shop.shipping_policy.url }}" class="u-line">{{ shop.shipping_policy.title }}</a>{%- endif -%}
+                    {%- if shop.refund_policy != blank -%} · <a href="{{ shop.refund_policy.url }}" class="u-line">{{ shop.refund_policy.title }}</a>{%- endif -%}
+                  </p>
+                </div></div>
+              </details>
+            {%- when 'sku' -%}
+              <p class="muted" style="font-size:.8rem" {{ block.shopify_attributes }}>{{ 'products.sku' | t }}: <span data-sku>{{ current.sku }}</span></p>
+            {%- when 'custom_liquid' -%}
+              <div {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
+            {%- when '@app' -%}
+              {% render block %}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.sticky_atc -%}
+    <div class="sticky-atc" data-sticky-atc aria-hidden="true">
+      <div class="page-width sticky-atc__inner">
+        <div class="sticky-atc__img">{% if product.featured_media %}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</div>
+        <div class="sticky-atc__info">
+          <span class="sticky-atc__title">{{ product.title | escape }}</span>
+          <span class="sticky-atc__variant" data-sticky-variant>{% unless product.has_only_default_variant %}{{ current.title | escape }}{% endunless %}</span>
+        </div>
+        <button type="button" class="btn btn--primary"{% unless current.available %} disabled{% endunless %}>{{ 'products.add_to_cart' | t }}</button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if size_page != blank -%}
+    <div class="modal-page" id="SizeGuide-{{ section.id }}" hidden aria-hidden="true">
+      <div data-drawer-close style="position:absolute;inset:0;background:rgba(10,10,10,.5)"></div>
+      <div class="modal-page__panel" role="dialog" aria-modal="true" aria-labelledby="SizeGuideTitle-{{ section.id }}" tabindex="-1">
+        <button type="button" class="icon-btn modal-page__close" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+        <h2 class="h3" id="SizeGuideTitle-{{ section.id }}" style="margin-bottom:18px">{{ size_page.title | escape }}</h2>
+        <div class="prose">{{ size_page.content }}</div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Product information",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "checkbox", "id": "sticky_atc", "label": "Sticky add to cart bar", "default": true },
+    { "type": "page", "id": "size_guide_page", "label": "Default size guide page" },
+    { "type": "page", "id": "size_guide_boots", "label": "Boots size guide page" },
+    { "type": "page", "id": "size_guide_gloves", "label": "Gloves size guide page" },
+    { "type": "page", "id": "size_guide_jerseys", "label": "Jerseys size guide page" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "vendor", "name": "Vendor", "limit": 1, "settings": [] },
+    { "type": "title", "name": "Title & rating", "limit": 1, "settings": [] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [] },
+    { "type": "type_details", "name": "Product type details", "limit": 1, "settings": [ { "type": "paragraph", "content": "Boots: playing surface from FG/SG/AG/TF tags. Jerseys: team, player and jersey type from tags or custom.team / custom.player / custom.jersey_type metafields. Gloves: custom.specifications metafield." } ] },
+    { "type": "variant_picker", "name": "Variant picker", "limit": 1, "settings": [] },
+    { "type": "stock", "name": "Availability", "limit": 1, "settings": [] },
+    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_quantity", "label": "Show quantity", "default": true },
+      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now", "default": true }
+    ] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [ { "type": "checkbox", "id": "open", "label": "Open by default", "default": true } ] },
+    { "type": "collapsible", "name": "Collapsible tab", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+      { "type": "richtext", "id": "content", "label": "Content" },
+      { "type": "page", "id": "page", "label": "Content from page" },
+      { "type": "select", "id": "only_kind", "label": "Show on", "default": "all", "options": [ { "value": "all", "label": "All products" }, { "value": "boots", "label": "Boots" }, { "value": "gloves", "label": "Gloves" }, { "value": "jerseys", "label": "Jerseys" } ] }
+    ] },
+    { "type": "shipping", "name": "Shipping & returns", "limit": 1, "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Shipping costs and delivery options are shown at checkout.</p>" } ] },
+    { "type": "sku", "name": "SKU", "limit": 1, "settings": [] },
+    { "type": "custom_liquid", "name": "Custom liquid", "settings": [ { "type": "liquid", "id": "liquid", "label": "Liquid" } ] }
+  ]
+}
+{% endschema %}

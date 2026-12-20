@@ -1,0 +1,13 @@
+<article class="section scheme-white" style="--pt: 48px; --pb: 80px">
+  <div class="page-width" style="max-width:860px">
+    {% render 'breadcrumbs', current: article.title, parent_title: blog.title, parent_url: blog.url %}
+    <h1 class="h1" style="margin:14px 0 10px">{{ article.title | escape }}</h1>
+    <p class="muted">{{ article.published_at | time_tag: format: 'date' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+    {%- if article.image -%}<div style="margin:28px 0">{{ article.image | image_url: width: 1800 | image_tag: widths: '600, 1000, 1400, 1800', sizes: '(min-width: 900px) 860px, 100vw', alt: article.image.alt | default: article.title }}</div>{%- endif -%}
+    <div class="prose">{{ article.content }}</div>
+    <a href="{{ blog.url }}" class="link-arrow" style="margin-top:36px">{{ 'blogs.back' | t }}</a>
+  </div>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

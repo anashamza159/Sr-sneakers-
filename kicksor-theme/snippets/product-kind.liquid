@@ -1,0 +1,14 @@
+{%- comment -%} Outputs: boots | gloves | jerseys | other, from the product type and tags. {%- endcomment -%}
+{%- liquid
+  assign t = product.type | downcase
+  assign tags = product.tags | join: '|' | downcase
+  if t contains 'boot' or tags contains 'football boots'
+    echo 'boots'
+  elsif t contains 'glove' or tags contains 'goalkeeper gloves'
+    echo 'gloves'
+  elsif t contains 'shirt' or t contains 'jersey' or tags contains 'football shirts'
+    echo 'jerseys'
+  else
+    echo 'other'
+  endif
+-%}

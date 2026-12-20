@@ -1,0 +1,40 @@
+{%- comment -%}
+  Product reviews come only from a reviews app (app block). Rating summary uses the standard
+  reviews.rating / reviews.rating_count metafields that review apps write. Nothing is invented.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign count = product.metafields.reviews.rating_count.value | default: 0 -%}
+{%- if section.blocks.size > 0 -%}
+<section class="section scheme-{{ s.scheme }}" id="Reviews" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+  <div class="page-width">
+    <div class="reviews-summary">
+      <div>
+        <p class="eyebrow">{{ 'reviews.title' | t }}</p>
+        <h2 class="h2" style="margin-top:10px">{{ s.heading | escape }}</h2>
+      </div>
+      {%- if rating != blank and count > 0 -%}
+        <div style="display:flex;align-items:center;gap:18px">
+          <span class="reviews-score">{{ rating.rating | round: 1 }}</span>
+          <div>{% render 'rating', product: product %}<p class="muted">{{ 'reviews.based_on' | t: count: count }}</p></div>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="reviews-app">{%- for block in section.blocks -%}{% render block %}{%- endfor -%}</div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Product reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Install a reviews app (with photo reviews, moderation and verified buyers) and add its block here. Hidden until an app block is added." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer reviews" },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "white", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "Product reviews" } ]
+}
+{% endschema %}

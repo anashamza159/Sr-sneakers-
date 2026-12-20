@@ -1,0 +1,46 @@
+{%- comment -%} Accepts: results (collection or search), items (products to list), url, section_id, paginate, style, columns, sort_options, sort_by, count {%- endcomment -%}
+<div class="toolbar">
+  <div class="toolbar__left">
+    <button type="button" class="filter-btn" data-open="FacetsDrawer" aria-controls="FacetsDrawer">{% render 'icon', icon: 'filter', class: 'icon--sm' %} {{ 'collections.filter' | t }}
+      <span data-filter-count>{%- assign n = 0 -%}{%- for f in results.filters -%}{%- assign n = n | plus: f.active_values.size -%}{%- if f.type == 'price_range' -%}{%- if f.min_value.value != nil or f.max_value.value != nil -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- if n > 0 -%}<span class="count">{{ n }}</span>{%- endif -%}</span>
+    </button>
+    <span class="toolbar__count" data-toolbar-count>{{ 'collections.products_count' | t: count: count }}</span>
+  </div>
+  {%- if sort_options.size > 0 -%}
+    <div class="sort">
+      <label for="SortBy" class="visually-hidden">{{ 'collections.sort_by' | t }}</label>
+      <select id="SortBy" data-sort>
+        {%- for o in sort_options -%}<option value="{{ o.value | escape }}"{% if o.value == sort_by %} selected{% endif %}>{{ o.name | escape }}</option>{%- endfor -%}
+      </select>
+    </div>
+  {%- endif -%}
+</div>
+<div class="active-filters" data-active-filters>{% render 'active-filters', results: results, url: url %}</div>
+<div class="results" data-results>
+  {%- if count > 0 -%}
+    <div class="grid" style="--cols: {{ columns }}" data-product-grid>
+      {%- for product in items -%}
+        {%- if product.object_type == nil or product.object_type == 'product' -%}
+          {%- if product.url -%}{% render 'product-card', product: product, index: forloop.index, lazy: true %}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div data-pagination>{% render 'pagination', paginate: paginate, style: style %}</div>
+  {%- else -%}
+    <div class="empty-state">
+      <p class="h3">{{ 'collections.empty' | t }}</p>
+      <p>{{ 'collections.empty_text' | t }}</p>
+      <a href="{{ url }}" class="btn btn--dark" data-facet-link>{{ 'collections.clear_all' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+<div class="drawer" id="FacetsDrawer" data-drawer hidden aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel drawer__panel--left" role="dialog" aria-modal="true" aria-labelledby="FacetsTitle" tabindex="-1">
+    <div class="drawer__head">
+      <p class="drawer__title" id="FacetsTitle">{{ 'collections.filters' | t }}</p>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <div data-facets-drawer-body style="display:flex;flex-direction:column;flex:1;min-height:0">{% render 'facets', results: results, url: url %}</div>
+  </div>
+</div>

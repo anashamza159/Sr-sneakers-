@@ -1,0 +1,26 @@
+{%- assign s = section.settings -%}
+<section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px" data-recently-viewed data-exclude="{{ product.handle }}" data-limit="{{ s.limit }}" hidden>
+  <div class="page-width">
+    <div class="section-head">
+      <div class="section-head__text"><h2 class="h2">{{ s.heading | escape }}</h2></div>
+      {% render 'carousel-nav' %}
+    </div>
+    <div class="carousel" data-carousel style="--cols: 5">
+      <div class="carousel__track" data-recent-track></div>
+      <div class="carousel__progress"><span></span></div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "bg", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [ { "name": "Recently viewed" } ]
+}
+{% endschema %}

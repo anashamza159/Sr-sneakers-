@@ -1,0 +1,11 @@
+{%- comment -%} Accepts: results, url {%- endcomment -%}
+{%- assign any = false -%}
+{%- for filter in results.filters -%}
+  {%- for v in filter.active_values -%}{%- assign any = true -%}<a href="{{ v.url_to_remove }}" class="chip" data-facet-link aria-label="{{ 'collections.remove_filter' | t: filter: v.label }}">{{ v.label | escape }} {% render 'icon', icon: 'close', class: 'icon--sm' %}</a>{%- endfor -%}
+  {%- if filter.type == 'price_range' -%}
+    {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}{%- assign any = true -%}
+      <a href="{{ filter.url_to_remove }}" class="chip" data-facet-link>{{ filter.min_value.value | default: 0 | money }} – {% if filter.max_value.value %}{{ filter.max_value.value | money }}{% else %}{{ filter.range_max | money }}{% endif %} {% render 'icon', icon: 'close', class: 'icon--sm' %}</a>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if any -%}<a href="{{ url }}" class="chip chip--clear" data-facet-link>{{ 'collections.clear_all' | t }}</a>{%- endif -%}

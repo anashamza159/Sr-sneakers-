@@ -1,0 +1,53 @@
+{%- comment -%} Accepts: results (collection or search), url (base url for clear links) {%- endcomment -%}
+<form class="facets-form" data-facets-form>
+  {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}"><input type="hidden" name="options[prefix]" value="last">{%- endif -%}
+  <div class="drawer__body">
+    {%- for filter in results.filters -%}
+      {%- assign label_d = filter.label | downcase -%}
+      {%- assign is_size = false -%}
+      {%- if label_d contains 'size' or label_d contains 'talla' -%}{%- assign is_size = true -%}{%- endif -%}
+      <details class="facet" {% if forloop.index <= 3 or filter.active_values.size > 0 %}open{% endif %}>
+        <summary>{{ filter.label | escape }}{% render 'icon', icon: 'caret' %}</summary>
+        {%- case filter.type -%}
+          {%- when 'price_range' -%}
+            {%- assign maxp = filter.range_max | money_without_currency | remove: ',' -%}
+            <div class="price-range">
+              <div>
+                <label class="field-label" for="Price-gte-{{ forloop.index }}">{{ 'collections.price_from' | t }}</label>
+                <input class="field__input" type="number" inputmode="decimal" min="0" max="{{ maxp }}" id="Price-gte-{{ forloop.index }}" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | money_without_currency | remove: ',' }}{% endif %}" placeholder="0">
+              </div>
+              <div>
+                <label class="field-label" for="Price-lte-{{ forloop.index }}">{{ 'collections.price_to' | t }}</label>
+                <input class="field__input" type="number" inputmode="decimal" min="0" max="{{ maxp }}" id="Price-lte-{{ forloop.index }}" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | money_without_currency | remove: ',' }}{% endif %}" placeholder="{{ maxp }}">
+              </div>
+            </div>
+          {%- else -%}
+            <ul class="facet__list{% if is_size %} facet__list--sizes{% endif %}">
+              {%- for value in filter.values -%}
+                <li>
+                  {%- if is_size -%}
+                    <label class="size-chip">
+                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                      <span>{{ value.label | escape }}</span>
+                    </label>
+                  {%- else -%}
+                    <label class="check">
+                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                      <span>{{ value.label | escape }}</span>
+                      <span class="count">{{ value.count }}</span>
+                    </label>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+        {%- endcase -%}
+      </details>
+    {%- else -%}
+      <p class="muted">{{ 'collections.no_filters' | t }}</p>
+    {%- endfor -%}
+  </div>
+  <div class="drawer__foot" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <a href="{{ url }}" class="btn btn--outline" data-facet-link>{{ 'collections.clear_all' | t }}</a>
+    <button type="submit" class="btn btn--dark">{{ 'collections.apply' | t }}</button>
+  </div>
+</form>

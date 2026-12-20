@@ -1,0 +1,21 @@
+<div class="section scheme-bg" style="--pt:56px;--pb:80px"><div class="page-width" style="max-width:520px">
+<h1 class="h1">{{ 'customer.account' | t }}</h1>
+<p class="muted" style="margin:8px 0 28px">{{ customer.name }} · {{ customer.email }} · <a href="{{ routes.account_logout_url }}" class="u-line">{{ 'customer.log_out' | t }}</a></p>
+<h2 class="h3" style="margin-bottom:14px">{{ 'customer.orders' | t }}</h2>
+{%- paginate customer.orders by 20 -%}
+  {%- for order in customer.orders -%}
+    <div class="cart-totals__row" style="padding:12px 0;border-bottom:1px solid rgba(var(--c-text-rgb),.1)">
+      <a href="{{ order.customer_url }}" class="u-line">{{ order.name }}</a>
+      <span>{{ order.created_at | time_tag: format: 'date' }}</span>
+      <span>{{ order.financial_status_label }}</span>
+      <strong>{{ order.total_price | money }}</strong>
+    </div>
+  {%- else -%}
+    <p class="muted">{{ 'customer.no_orders' | t }}</p>
+  {%- endfor -%}
+  {% render 'pagination', paginate: paginate, style: 'numbers' %}
+{%- endpaginate -%}
+<h2 class="h3" style="margin:32px 0 14px">{{ 'customer.addresses' | t }}</h2>
+{%- if customer.default_address -%}<div class="prose">{{ customer.default_address | format_address }}</div>{%- endif -%}
+<a href="{{ routes.account_addresses_url }}" class="link-arrow">{{ 'customer.manage_addresses' | t }} ({{ customer.addresses_count }})</a>
+</div></div>

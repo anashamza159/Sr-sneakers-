@@ -1,0 +1,56 @@
+{%- liquid
+  assign s = section.settings
+  assign banner_img = collection.image
+  assign banner_text = collection.description
+  for block in section.blocks
+    if block.type == 'banner' and block.settings.collection.id == collection.id
+      if block.settings.image != blank
+        assign banner_img = block.settings.image
+      endif
+      if block.settings.text != blank
+        assign banner_text = block.settings.text
+      endif
+    endif
+  endfor
+  if s.show_banner == false
+    assign banner_img = nil
+  endif
+-%}
+<div data-facets-section="{{ section.id }}">
+  <div class="coll-hero{% if banner_img == blank %} coll-hero--plain{% endif %}" style="--h: {{ s.banner_height }}px" data-reveal-root>
+    {%- if banner_img != blank -%}{{ banner_img | image_url: width: 2400 | image_tag: widths: '800, 1400, 2000, 2400', sizes: '100vw', fetchpriority: 'high', alt: '' }}{%- endif -%}
+    <div class="page-width coll-hero__content">
+      {% render 'breadcrumbs', current: collection.title %}
+      <h1 class="h1" style="margin-top:12px">{{ collection.title | escape }}</h1>
+      {%- if banner_text != blank -%}<div class="coll-hero__desc">{{ banner_text }}</div>{%- endif -%}
+    </div>
+  </div>
+  <div class="section scheme-bg" style="--pt: 0px; --pb: 72px">
+    <div class="page-width">
+      {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+      {%- paginate collection.products by s.per_page -%}
+        {% render 'product-results', results: collection, items: collection.products, url: collection.url, paginate: paginate, style: s.pagination, columns: s.columns, sort_options: collection.sort_options, sort_by: sort_by, count: collection.products_count %}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_banner", "label": "Show banner image", "default": true },
+    { "type": "range", "id": "banner_height", "label": "Banner height", "min": 200, "max": 560, "step": 20, "unit": "px", "default": 340 },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "pagination", "label": "Pagination", "default": "load_more", "options": [ { "value": "load_more", "label": "Load more button" }, { "value": "numbers", "label": "Page numbers" } ] }
+  ],
+  "blocks": [
+    { "type": "banner", "name": "Collection banner", "settings": [
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "image_picker", "id": "image", "label": "Banner image" },
+      { "type": "richtext", "id": "text", "label": "Banner text", "info": "Overrides the collection description in the banner" }
+    ] }
+  ]
+}
+{% endschema %}

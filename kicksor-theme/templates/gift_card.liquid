@@ -1,0 +1,34 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ 'gift_cards.title' | t }} — {{ shop.name }}</title>
+    <meta name="robots" content="noindex">
+    {% render 'theme-styles' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="scheme-bg">
+    <main class="section page-width" style="max-width:560px;text-align:center">
+      {% render 'wordmark' %}
+      <h1 class="h2" style="margin-top:28px">{{ 'gift_cards.title' | t }}</h1>
+      <p class="reviews-score" style="margin-top:20px">{{ gift_card.balance | money }}</p>
+      {%- if gift_card.expired or gift_card.enabled == false -%}<p class="badge badge--soldout">{{ 'gift_cards.expired' | t }}</p>{%- endif -%}
+      <p class="field-label" style="margin-top:24px">{{ 'gift_cards.code' | t }}</p>
+      <p class="h3" style="letter-spacing:.12em">{{ gift_card.code | format_code }}</p>
+      <p class="muted" style="margin-top:12px">{{ 'gift_cards.use' | t }}</p>
+      <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}" style="display:flex;justify-content:center;margin:24px 0"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a href="{{ shop.url }}" class="btn btn--dark">{{ 'general.continue_shopping' | t }}</a>
+        <button type="button" class="btn btn--outline" onclick="window.print()">{{ 'gift_cards.print' | t }}</button>
+      </div>
+      {%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}" style="display:inline-block;margin-top:20px"><img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" width="120" height="40" alt="Add to Apple Wallet" loading="lazy"></a>{%- endif -%}
+    </main>
+    <script>
+      window.addEventListener('load', function () { var el = document.getElementById('QrCode'); if (window.QRCode && el) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 }); });
+    </script>
+  </body>
+</html>

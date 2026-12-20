@@ -1,0 +1,49 @@
+{%- liquid
+  assign s = section.settings
+  assign lines = s.heading | newline_to_br | split: '<br />'
+-%}
+<section class="hero{% if s.align == 'center' %} hero--center{% endif %}" data-hero style="--h-mobile: {{ s.height_mobile }}svh; --h-desktop: {{ s.height_desktop }}vh; --align-y: {{ s.vertical }}; --overlay: {{ s.overlay | divided_by: 100.0 }}; --focal: {{ s.image_desktop.presentation.focal_point | default: 'center' }};">
+  {%- if s.image_mobile != blank -%}
+    <div class="hero__media hero__media--mobile">{{ s.image_mobile | image_url: width: 1500 | image_tag: widths: '600, 900, 1200, 1500', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: s.image_mobile.alt | default: s.heading }}</div>
+  {%- endif -%}
+  {%- if s.image_desktop != blank -%}
+    <div class="hero__media hero__media--desktop">{{ s.image_desktop | image_url: width: 3000 | image_tag: widths: '900, 1400, 1920, 2400, 3000', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: s.image_desktop.alt | default: s.heading }}</div>
+  {%- endif -%}
+  <div class="hero__overlay"></div>
+  <div class="hero__content page-width">
+    <div class="hero__inner">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="hero__heading">
+        {%- for line in lines -%}<span class="split-line"><span style="--i: {{ forloop.index0 }}">{{ line | strip | replace: '[', '<em>' | replace: ']', '</em>' }}</span></span>{%- endfor -%}
+      </h2>
+      {%- if s.text != blank -%}<div class="hero__text" data-reveal>{{ s.text }}</div>{%- endif -%}
+      <div class="hero__ctas" data-reveal>
+        {%- if s.btn1_label != blank and s.btn1_link != blank -%}<a href="{{ s.btn1_link }}" class="btn btn--primary">{{ s.btn1_label | escape }} {% render 'icon', icon: 'arrow' %}</a>{%- endif -%}
+        {%- if s.btn2_label != blank and s.btn2_link != blank -%}<a href="{{ s.btn2_link }}" class="btn btn--outline">{{ s.btn2_label | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Hero",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image_desktop", "label": "Desktop image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Portrait (4:5) recommended" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New season" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Built for\n[the pitch]", "info": "One line per row. Wrap words in [brackets] to highlight them in the accent color." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Football boots, goalkeeper gloves and shirts from the brands players trust.</p>" },
+    { "type": "text", "id": "btn1_label", "label": "Primary button label", "default": "Shop boots" },
+    { "type": "url", "id": "btn1_link", "label": "Primary button link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button label", "default": "Shop jerseys" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary button link" },
+    { "type": "select", "id": "align", "label": "Alignment", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" } ] },
+    { "type": "select", "id": "vertical", "label": "Vertical position", "default": "flex-end", "options": [ { "value": "flex-start", "label": "Top" }, { "value": "center", "label": "Middle" }, { "value": "flex-end", "label": "Bottom" } ] },
+    { "type": "range", "id": "overlay", "label": "Overlay opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
+    { "type": "range", "id": "height_mobile", "label": "Mobile height", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 85 },
+    { "type": "range", "id": "height_desktop", "label": "Desktop height", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 90 }
+  ],
+  "presets": [ { "name": "Hero" } ]
+}
+{% endschema %}

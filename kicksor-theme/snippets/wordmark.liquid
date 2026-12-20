@@ -1,0 +1,7 @@
+{%- comment -%}
+  Renders the KICKSOR wordmark as live text so it stays crisp and editable.
+  Accepts: text (string), class (string)
+{%- endcomment -%}
+<span class="wordmark {{ class }}" aria-hidden="true">
+  <span class="wordmark__text">{{ text | default: shop.name | escape }}</span><span class="wordmark__mark"></span>
+</span>

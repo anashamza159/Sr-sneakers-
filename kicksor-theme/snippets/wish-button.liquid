@@ -1,0 +1,9 @@
+{%- comment -%} Accepts: product, class {%- endcomment -%}
+{%- if settings.enable_wishlist -%}
+  <button type="button" class="wish {{ class }}" data-wish="{{ product.handle }}" aria-pressed="false"
+    aria-label="{{ 'wishlist.add' | t }}: {{ product.title | escape }}"
+    data-label-add="{{ 'wishlist.add' | t }}: {{ product.title | escape }}"
+    data-label-remove="{{ 'wishlist.remove' | t }}: {{ product.title | escape }}">
+    {%- render 'icon', icon: 'heart' -%}
+  </button>
+{%- endif -%}

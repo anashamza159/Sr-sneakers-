@@ -1,0 +1,11 @@
+<div class="section scheme-bg" style="--pt: 96px; --pb: 96px">
+  <div class="page-width empty-state">
+    <p class="footer__giant" style="color:rgba(var(--c-text-rgb),.08);padding:0">404</p>
+    <h1 class="h2">{{ 'general.page_not_found' | t }}</h1>
+    <p>{{ 'general.page_not_found_text' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn--dark">{{ 'general.continue_shopping' | t }}</a>
+  </div>
+</div>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

@@ -1,0 +1,138 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign megas = section.blocks | where: 'type', 'mega'
+-%}
+<div class="header-wrapper" data-header data-hide="{{ section.settings.hide_on_scroll }}">
+  <header class="header{% if section.settings.scheme == 'ink' %} scheme-ink{% endif %}">
+    <div class="page-width header__inner">
+      <div class="header__left">
+        <button type="button" class="icon-btn" data-open="MenuDrawer" aria-label="{{ 'accessibility.open_menu' | t }}" aria-controls="MenuDrawer">{% render 'icon', icon: 'menu' %}</button>
+        <button type="button" class="icon-btn" data-open="SearchModal" aria-label="{{ 'accessibility.search' | t }}">{% render 'icon', icon: 'search' %}</button>
+      </div>
+
+      {%- if request.page_type == 'index' -%}<h1 class="header__logo" style="--logo-w: {{ settings.logo_width }}px">{%- else -%}<div class="header__logo" style="--logo-w: {{ settings.logo_width }}px">{%- endif -%}
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+          {%- if settings.logo -%}
+            {{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 300, 400, 600', sizes: '200px', fetchpriority: 'high' }}
+          {%- else -%}
+            {% render 'wordmark' %}
+          {%- endif -%}
+        </a>
+      {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+      <nav class="nav" aria-label="{{ 'accessibility.menu' | t }}">
+        <ul class="nav__list">
+          {%- for link in menu.links -%}
+            {%- assign mega = nil -%}
+            {%- for b in megas -%}{%- assign t1 = b.settings.parent_title | strip | downcase -%}{%- assign t2 = link.title | strip | downcase -%}{%- if t1 == t2 -%}{%- assign mega = b -%}{%- endif -%}{%- endfor -%}
+            {%- if link.links.size > 0 or mega -%}
+              <li class="nav__item" data-has-mega>
+                <a href="{{ link.url }}" class="nav__link" aria-expanded="false" aria-haspopup="true"{% if link.current %} aria-current="page"{% endif %}><span class="label">{{ link.title | escape }}</span>{% render 'icon', icon: 'caret' %}</a>
+                <div class="mega" {% if mega %}{{ mega.shopify_attributes }}{% endif %}>
+                  {%- assign has_feature = false -%}{%- if mega and mega.settings.image != blank -%}{%- assign has_feature = true -%}{%- endif -%}
+                  <div class="page-width mega__inner{% if has_feature %} mega__inner--has-feature{% endif %}" style="--cols: {{ link.links.size | at_least: 1 | at_most: 4 }}">
+                    {%- if link.links.size > 0 -%}
+                      {%- assign has_grand = false -%}{%- for c in link.links -%}{%- if c.links.size > 0 -%}{%- assign has_grand = true -%}{%- endif -%}{%- endfor -%}
+                      {%- if has_grand -%}
+                        {%- for child in link.links -%}
+                          <div class="mega__item" style="--i: {{ forloop.index0 }}">
+                            <p class="mega__col-title"><a href="{{ child.url }}">{{ child.title | escape }}</a></p>
+                            <ul class="mega__links">{%- for g in child.links -%}<li><a href="{{ g.url }}">{{ g.title | escape }}</a></li>{%- endfor -%}</ul>
+                          </div>
+                        {%- endfor -%}
+                      {%- else -%}
+                        <div class="mega__item" style="--i: 0">
+                          <p class="mega__col-title">{{ link.title | escape }}</p>
+                          <ul class="mega__links">
+                            {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
+                            <li><a href="{{ link.url }}" class="link-arrow">{{ 'general.view_all' | t }}</a></li>
+                          </ul>
+                        </div>
+                      {%- endif -%}
+                    {%- else -%}
+                      <div class="mega__item" style="--i: 0"><a href="{{ link.url }}" class="link-arrow">{{ 'general.view_all' | t }} {{ link.title | escape }} {% render 'icon', icon: 'arrow' %}</a></div>
+                    {%- endif -%}
+                    {%- if has_feature -%}
+                      <a href="{{ mega.settings.link | default: link.url }}" class="mega__feature mega__item" style="--i: 4">
+                        {{ mega.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 700, 900', sizes: '420px', alt: mega.settings.image.alt | default: mega.settings.heading }}
+                        <span class="mega__feature-text"><span class="h4">{{ mega.settings.heading | escape }}</span>{% render 'icon', icon: 'arrow' %}</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </li>
+            {%- else -%}
+              <li class="nav__item"><a href="{{ link.url }}" class="nav__link"{% if link.current %} aria-current="page"{% endif %}><span class="label">{{ link.title | escape }}</span></a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="header__icons">
+        <button type="button" class="icon-btn hide-mobile" data-open="SearchModal" aria-label="{{ 'accessibility.search' | t }}">{% render 'icon', icon: 'search' %}</button>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="icon-btn hide-mobile" aria-label="{{ 'accessibility.account' | t }}">{% render 'icon', icon: 'account' %}</a>
+        {%- endif -%}
+        {%- if settings.enable_wishlist -%}
+          <a href="{{ settings.wishlist_url | default: '/pages/wishlist' }}" class="icon-btn hide-mobile" aria-label="{{ 'accessibility.wishlist' | t }}" style="position:relative">{% render 'icon', icon: 'heart-outline' %}<span class="count-bubble" data-wish-count></span></a>
+        {%- endif -%}
+        <a href="{{ routes.cart_url }}" class="icon-btn" data-open="CartDrawer" aria-label="{{ 'accessibility.cart' | t }}" style="position:relative">{% render 'icon', icon: 'cart' %}<span class="count-bubble" data-cart-count>{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="drawer" id="MenuDrawer" data-drawer hidden aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel drawer__panel--left" role="dialog" aria-modal="true" aria-label="{{ 'accessibility.menu' | t }}" tabindex="-1">
+    <div class="drawer__head">
+      {% render 'wordmark' %}
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="mobile-nav">
+        {%- for link in menu.links -%}
+          <li style="--i: {{ forloop.index0 }}">
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary>{{ link.title | escape }}{% render 'icon', icon: 'plus' %}</summary>
+                <ul class="mobile-nav__sub">
+                  <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                    {%- for g in child.links -%}<li><a href="{{ g.url }}" style="padding-left:14px">{{ g.title | escape }}</a></li>{%- endfor -%}
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="mobile-nav__utility">
+        {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}" class="btn btn--outline btn--block">{% render 'icon', icon: 'account' %} {{ 'customer.account' | t }}</a>{%- endif -%}
+        {%- if settings.enable_wishlist -%}<a href="{{ settings.wishlist_url | default: '/pages/wishlist' }}" class="btn btn--outline btn--block">{% render 'icon', icon: 'heart-outline' %} {{ 'wishlist.title' | t }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "white", "options": [ { "value": "white", "label": "Light" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "checkbox", "id": "hide_on_scroll", "label": "Hide when scrolling down", "default": true }
+  ],
+  "blocks": [
+    { "type": "mega", "name": "Mega menu feature", "settings": [
+      { "type": "text", "id": "parent_title", "label": "Menu item title", "info": "Must match a top-level menu item exactly, e.g. Football Boots" },
+      { "type": "image_picker", "id": "image", "label": "Feature image" },
+      { "type": "text", "id": "heading", "label": "Feature heading", "default": "Shop the latest" },
+      { "type": "url", "id": "link", "label": "Feature link" }
+    ] }
+  ]
+}
+{% endschema %}

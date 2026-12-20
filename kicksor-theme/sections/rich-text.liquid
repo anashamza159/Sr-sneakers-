@@ -1,0 +1,28 @@
+{%- assign s = section.settings -%}
+{%- if s.heading != blank or s.text != blank -%}
+<section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+  <div class="page-width" style="max-width:820px;text-align:{{ s.align }}" data-reveal>
+    {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="h2" style="margin-top:10px">{{ s.heading | escape }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="prose" style="margin-top:16px">{{ s.text }}</div>{%- endif -%}
+    {%- if s.btn_label != blank and s.btn_link != blank -%}<a href="{{ s.btn_link }}" class="btn btn--dark" style="margin-top:24px">{{ s.btn_label | escape }}</a>{%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk about your brand" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button label" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    { "type": "select", "id": "align", "label": "Alignment", "default": "center", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" } ] },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "white", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [ { "name": "Rich text" } ]
+}
+{% endschema %}

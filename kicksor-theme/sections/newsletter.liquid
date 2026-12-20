@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="section newsletter scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+  {%- if s.image != blank -%}<div class="newsletter__bg">{{ s.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '800, 1600, 2400', sizes: '100vw', alt: '' }}</div>{%- endif -%}
+  <div class="page-width newsletter__inner" data-reveal>
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="h1" style="margin-top:12px">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<div class="muted" style="margin-top:14px">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <div>
+      {%- assign nl_id = 'Newsletter-' | append: section.id -%}
+      {%- form 'customer', id: nl_id -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-message" role="status">{% render 'icon', icon: 'check' %} {{ 'newsletter.success' | t }}</p>
+        {%- else -%}
+          <div class="newsletter__form">
+            <div class="field">
+              <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">{{ 'newsletter.email' | t }}</label>
+              <input id="NewsletterEmail-{{ section.id }}" class="field__input" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}" value="{{ form.email }}"{% if form.errors %} aria-invalid="true"{% endif %}>
+            </div>
+            <button type="submit" class="btn btn--primary">{{ 'newsletter.subscribe' | t }}</button>
+          </div>
+          {%- if form.errors -%}<p class="form-message" role="alert" style="margin-top:10px">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Newsletter" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Be first to the new drops" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New arrivals and restocks, straight to your inbox. Unsubscribe anytime.</p>" },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "ink", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

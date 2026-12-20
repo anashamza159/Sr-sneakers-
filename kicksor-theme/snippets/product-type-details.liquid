@@ -1,0 +1,61 @@
+{%- comment -%}
+  Type-specific details from real product data only (tags / metafields). Accepts: product, kind
+{%- endcomment -%}
+{%- case kind -%}
+  {%- when 'boots' -%}
+    {%- assign surfaces = '' -%}
+    {%- for tag in product.tags -%}
+      {%- assign up = tag | upcase | strip -%}
+      {%- if up == 'FG' or up == 'SG' or up == 'AG' or up == 'TF' or up == 'MG' -%}{%- assign surfaces = surfaces | append: up | append: ',' -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign list = surfaces | split: ',' | uniq -%}
+    {%- if list.size > 0 -%}
+      <div>
+        <p class="option__legend"><span>{{ 'products.surface' | t }}</span></p>
+        <ul class="surface-list">
+          {%- for s in list -%}
+            {%- case s -%}
+              {%- when 'FG' -%}<li><strong>FG</strong><span>{{ 'products.surface_fg' | t }}</span></li>
+              {%- when 'SG' -%}<li><strong>SG</strong><span>{{ 'products.surface_sg' | t }}</span></li>
+              {%- when 'AG' -%}<li><strong>AG</strong><span>{{ 'products.surface_ag' | t }}</span></li>
+              {%- when 'TF' -%}<li><strong>TF</strong><span>{{ 'products.surface_tf' | t }}</span></li>
+              {%- when 'MG' -%}<li><strong>MG</strong><span>{{ 'products.surface_mg' | t }}</span></li>
+            {%- endcase -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  {%- when 'jerseys' -%}
+    {%- liquid
+      assign skip = 'adults|kids|men|women|unisex|replica|authentic|football shirts|shirts|t shirts|poloshirts|jerseys|test-placeholder|adidas originals|jordan|converse|score draw|new balance|nike|adidas|puma|como'
+      assign skip_list = skip | split: '|'
+      assign vendor_d = product.vendor | downcase
+      assign team = product.metafields.custom.team.value
+      if team == blank
+        for tag in product.tags
+          assign d = tag | downcase
+          unless skip_list contains d or d == vendor_d
+            assign team = tag
+            break
+          endunless
+        endfor
+      endif
+      assign jtype = product.metafields.custom.jersey_type.value
+      if jtype == blank and product.tags contains 'Replica'
+        assign jtype = 'Replica'
+      endif
+      assign player = product.metafields.custom.player.value
+    -%}
+    {%- if team != blank or jtype != blank or player != blank -%}
+      <div class="chips">
+        {%- if team != blank -%}<span class="chip chip--static"><span class="muted">{{ 'products.team' | t }}:</span> {{ team | escape }}</span>{%- endif -%}
+        {%- if player != blank -%}<span class="chip chip--static"><span class="muted">{{ 'products.player' | t }}:</span> {{ player | escape }}</span>{%- endif -%}
+        {%- if jtype != blank -%}<span class="chip chip--static"><span class="muted">{{ 'products.jersey_type' | t }}:</span> {{ jtype | escape }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- when 'gloves' -%}
+    {%- assign specs = product.metafields.custom.specifications -%}
+    {%- if specs != blank -%}
+      <div class="chips">{%- for line in specs.value -%}<span class="chip chip--static">{{ line | escape }}</span>{%- endfor -%}</div>
+    {%- endif -%}
+{%- endcase -%}

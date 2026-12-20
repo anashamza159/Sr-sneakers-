@@ -1,0 +1,24 @@
+<div class="section scheme-bg" style="--pt: 48px; --pb: 80px">
+  <div class="page-width">
+    <h1 class="h1" style="margin-bottom:28px">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by 12 -%}
+      <div class="grid" style="--cols: 3">
+        {%- for article in blog.articles -%}
+          <article class="card">
+            <a href="{{ article.url }}" class="card__media" style="aspect-ratio:4/3">{% if article.image %}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 33vw, 50vw', alt: article.image.alt | default: article.title, style: 'object-fit:cover;width:100%;height:100%' }}{% endif %}</a>
+            <div class="card__info">
+              <span class="card__vendor">{{ article.published_at | time_tag: format: 'date' }}</span>
+              <h2 class="card__title h4"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p class="muted">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+              <a href="{{ article.url }}" class="link-arrow">{{ 'blogs.read_more' | t }} {% render 'icon', icon: 'arrow' %}</a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate, style: 'numbers' %}
+    {%- endpaginate -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

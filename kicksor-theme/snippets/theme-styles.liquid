@@ -1,0 +1,41 @@
+{%- liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign body_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_medium = body_font | font_modify: 'weight', '500'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+-%}
+<style>
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_bold | font_face: font_display: 'swap' }}
+  {{ body_medium | font_face: font_display: 'swap' }}
+  {{ body_italic | font_face: font_display: 'swap' }}
+
+  :root {
+    --c-ink: {{ settings.color_ink }};
+    --c-ink-rgb: {{ settings.color_ink.red }}, {{ settings.color_ink.green }}, {{ settings.color_ink.blue }};
+    --c-white: {{ settings.color_white }};
+    --c-bg: {{ settings.color_background }};
+    --c-text: {{ settings.color_text }};
+    --c-text-rgb: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+    --c-accent: {{ settings.color_accent }};
+    --c-accent-ink: {{ settings.color_accent_text }};
+    --c-sale: {{ settings.color_sale }};
+    --c-surface: {{ settings.color_product_surface }};
+
+    --f-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --f-heading-weight: {{ heading_font.weight }};
+    --f-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --f-body-weight: {{ body_font.weight }};
+    --f-body-weight-bold: {{ body_bold.weight | default: 700 }};
+
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --heading-case: {% if settings.heading_uppercase %}uppercase{% else %}none{% endif %};
+    --radius: {{ settings.radius }}px;
+    --radius-btn: {{ settings.radius_buttons }}px;
+    --page-width: {{ settings.page_width }}px;
+    --card-ratio: {{ settings.card_image_ratio }};
+    --reveal-distance: {{ settings.reveal_distance }}px;
+  }
+</style>

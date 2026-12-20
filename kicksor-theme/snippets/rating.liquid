@@ -1,0 +1,14 @@
+{%- comment -%}
+  Shows a star rating ONLY when a reviews app has written real data to the
+  standard product.metafields.reviews.rating / rating_count metafields.
+  Accepts: product
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+{%- if rating != blank and rating_count > 0 -%}
+  {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 -%}
+  <div class="rating">
+    <span class="stars" style="--pct: {{ pct }}%" role="img" aria-label="{{ 'accessibility.rating' | t: rating: rating.rating }}"></span>
+    <span>{{ rating.rating | round: 1 }} ({{ rating_count }})</span>
+  </div>
+{%- endif -%}

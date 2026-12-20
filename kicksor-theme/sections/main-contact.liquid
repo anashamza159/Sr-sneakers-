@@ -1,0 +1,23 @@
+<div class="section scheme-white" style="--pt: 48px; --pb: 80px">
+  <div class="page-width" style="max-width:860px">
+    <h1 class="h1" style="margin-bottom:20px">{{ page.title | escape }}</h1>
+    {%- if page.content != blank -%}<div class="prose" style="margin-bottom:28px">{{ page.content }}</div>{%- endif -%}
+    {%- form 'contact', class: 'contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-message" role="status">{% render 'icon', icon: 'check' %} {{ 'contact.success' | t }}</p>
+      {%- elsif form.errors -%}
+        <div class="form-message" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <div class="contact-form__row">
+        <div><label class="field-label" for="ContactName">{{ 'contact.name' | t }}</label><input class="field__input" id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
+        <div><label class="field-label" for="ContactEmail">{{ 'contact.email' | t }} *</label><input class="field__input" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
+      </div>
+      <div><label class="field-label" for="ContactPhone">{{ 'contact.phone' | t }}</label><input class="field__input" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+      <div><label class="field-label" for="ContactBody">{{ 'contact.message' | t }}</label><textarea class="field__input" id="ContactBody" name="contact[body]" rows="6">{{ form.body }}</textarea></div>
+      <button type="submit" class="btn btn--dark">{{ 'contact.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Contact form", "settings": [] }
+{% endschema %}

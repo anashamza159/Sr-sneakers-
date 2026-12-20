@@ -1,0 +1,35 @@
+<div class="section scheme-bg" data-main-cart data-section="{{ section.id }}" style="--pt: 40px; --pb: 80px">
+  <div class="page-width">
+    <h1 class="h1" style="margin-bottom:28px">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <div class="empty-state">
+        <p class="h3">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--dark">{{ 'general.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="product" style="padding:0">
+        <div style="background:var(--c-white);padding:8px 24px;border-radius:var(--radius)">
+          {%- for item in cart.items -%}{% render 'cart-line', item: item, index: forloop.index %}{%- endfor -%}
+        </div>
+        <form action="{{ routes.cart_url }}" method="post" class="product__info" style="background:var(--c-white);padding:24px;border-radius:var(--radius)">
+          <div class="cart-note">
+            <label for="CartNote" class="field-label">{{ 'cart.note' | t }}</label>
+            <textarea id="CartNote" name="note" data-cart-note>{{ cart.note }}</textarea>
+          </div>
+          <div class="cart-totals">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <div class="cart-totals__row"><span>{{ discount.title | escape }}</span><strong>-{{ discount.total_allocated_amount | money }}</strong></div>
+            {%- endfor -%}
+            <div class="cart-totals__row cart-totals__row--total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money_with_currency }}</strong></div>
+          </div>
+          <p class="cart-foot-small">{{ 'cart.taxes_shipping' | t }}</p>
+          <button type="submit" name="checkout" class="btn btn--primary btn--block">{% render 'icon', icon: 'lock', class: 'icon--sm' %} {{ 'cart.checkout' | t }}</button>
+          {%- if additional_checkout_buttons -%}<div class="dynamic-checkout">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        </form>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

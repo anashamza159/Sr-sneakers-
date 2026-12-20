@@ -1,0 +1,49 @@
+{%- assign s = section.settings -%}
+{%- assign items = section.blocks | where: 'type', 'image' -%}
+{%- assign shown = 0 -%}{%- for b in items -%}{%- if b.settings.image != blank -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if shown > 0 -%}
+<section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+  <div class="page-width">
+    {% render 'section-head', eyebrow: s.eyebrow, heading: s.heading, text: s.text, link: s.link, link_label: s.link_label %}
+    <div class="gallery-grid" data-stagger>
+      {%- for block in items -%}
+        {%- if block.settings.image != blank -%}
+          {%- capture inner -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '300, 500, 800, 1000', sizes: '(min-width: 750px) 25vw, 50vw', alt: block.settings.image.alt | default: block.settings.caption }}
+            {%- if block.settings.caption != blank -%}<span class="gallery-item__cap">{{ block.settings.caption | escape }}</span>{%- endif -%}
+          {%- endcapture -%}
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="gallery-item" data-reveal {{ block.shopify_attributes }}>{{ inner }}</a>
+          {%- else -%}
+            <div class="gallery-item" data-reveal {{ block.shopify_attributes }}>{{ inner }}</div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Community gallery",
+  "settings": [
+    { "type": "paragraph", "content": "Use only photos you own or have permission to share. The section is hidden until an image is added." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Community" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "On the pitch" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "select", "id": "scheme", "label": "Color scheme", "default": "white", "options": [ { "value": "bg", "label": "Light grey" }, { "value": "white", "label": "White" }, { "value": "ink", "label": "Dark" } ] },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Image", "limit": 9, "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "caption", "label": "Caption" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [ { "name": "Community gallery" } ]
+}
+{% endschema %}

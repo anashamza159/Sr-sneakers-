@@ -1,0 +1,8 @@
+{%- comment -%} Accepts: current (string), parent_title, parent_url {%- endcomment -%}
+<nav class="breadcrumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+  <ol>
+    <li><a href="{{ routes.root_url }}" class="u-line">{{ 'general.home' | t }}</a></li>
+    {%- if parent_title != blank -%}<li><a href="{{ parent_url }}" class="u-line">{{ parent_title | escape }}</a></li>{%- endif -%}
+    <li aria-current="page">{{ current | escape }}</li>
+  </ol>
+</nav>

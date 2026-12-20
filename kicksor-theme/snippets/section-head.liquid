@@ -1,0 +1,11 @@
+{%- comment -%} Accepts: eyebrow, heading, text, link, link_label {%- endcomment -%}
+{%- if heading != blank or eyebrow != blank -%}
+<div class="section-head" data-reveal>
+  <div class="section-head__text">
+    {%- if eyebrow != blank -%}<p class="eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
+    {%- if heading != blank -%}<h2 class="h2" style="margin-top:10px">{{ heading | escape }}</h2>{%- endif -%}
+    {%- if text != blank -%}<p class="muted">{{ text | escape }}</p>{%- endif -%}
+  </div>
+  {%- if link != blank and link_label != blank -%}<a href="{{ link }}" class="link-arrow">{{ link_label | escape }} {% render 'icon', icon: 'arrow' %}</a>{%- endif -%}
+</div>
+{%- endif -%}

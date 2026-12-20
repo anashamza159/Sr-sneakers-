@@ -1,0 +1,61 @@
+{%- comment -%}
+  Product card. Accepts: product, index (number), lazy (bool, default true), sizes (string)
+{%- endcomment -%}
+{%- liquid
+  assign img1 = product.featured_media
+  assign img2 = product.media[1]
+  assign variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if variant.compare_at_price > variant.price
+    assign on_sale = true
+  endif
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+  assign sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign img1_class = 'card__img-1'
+  if img2 and settings.card_show_second_image and img2.media_type == 'image'
+    assign img1_class = 'card__img-1 has-2'
+  endif
+  assign img1_alt = img1.alt | default: product.title | escape
+  assign single = false
+  if product.has_only_default_variant
+    assign single = true
+  endif
+-%}
+<div class="card" data-wish-card style="--i: {{ index | default: 0 | modulo: 8 }}">
+  <div class="card__media">
+    {%- if img1 -%}
+      {{ img1 | image_url: width: 900 | image_tag: loading: loading, sizes: sizes, widths: '300, 450, 600, 900', alt: img1_alt, class: img1_class }}
+      {%- if img2 and settings.card_show_second_image and img2.media_type == 'image' -%}
+        {{ img2 | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '300, 450, 600, 900', alt: '', class: 'card__img-2' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
+    {%- endif -%}
+
+    <div class="card__badges">
+      {%- unless product.available -%}
+        <span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>
+      {%- else -%}
+        {%- if on_sale -%}<span class="badge badge--sale">{{ 'products.on_sale' | t }}</span>{%- endif -%}
+      {%- endunless -%}
+    </div>
+    <div class="card__wish">{% render 'wish-button', product: product %}</div>
+
+    {%- if settings.card_show_quick_add and product.available -%}
+      {%- if single -%}
+        <button type="button" class="btn btn--dark card__quick" data-add-variant="{{ variant.id }}"><span data-label>{{ 'products.add_to_cart' | t }}</span></button>
+      {%- else -%}
+        <button type="button" class="btn btn--dark card__quick" data-quick-add="{{ product.url }}" aria-haspopup="dialog">{{ 'products.quick_add' | t }}</button>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="card__info">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}<span class="card__vendor">{{ product.vendor | escape }}</span>{%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {%- if settings.card_show_rating -%}{% render 'rating', product: product %}{%- endif -%}
+    {% render 'price', product: product %}
+  </div>
+</div>

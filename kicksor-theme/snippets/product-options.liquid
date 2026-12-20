@@ -1,0 +1,29 @@
+{%- comment -%} Accepts: product, form_id. Options with a single value are hidden (irrelevant selectors). {%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  {%- for option in product.options_with_values -%}
+    {%- assign opt_idx = forloop.index0 -%}
+    {%- assign oname = option.name | downcase -%}
+    {%- assign is_size = false -%}
+    {%- if oname contains 'size' or oname contains 'talla' or oname contains 'taille' -%}{%- assign is_size = true -%}{%- endif -%}
+    <fieldset class="option" data-option{% if option.values.size < 2 %} hidden{% endif %}>
+      <legend class="option__legend"><span>{{ option.name | escape }}</span><span data-option-value>{{ option.selected_value | escape }}</span></legend>
+      <div class="option__values{% unless is_size %} option__values--wide{% endunless %}">
+        {%- for value in option.values -%}
+          {%- liquid
+            assign avail = false
+            for v in product.variants
+              if v.options[opt_idx] == value and v.available
+                assign avail = true
+                break
+              endif
+            endfor
+          -%}
+          <label class="size-chip{% unless avail %} is-unavailable{% endunless %}">
+            <input type="radio" name="{{ form_id }}-{{ option.position }}" value="{{ value | escape }}" form="{{ form_id }}-noop"{% if option.selected_value == value %} checked{% endif %}>
+            <span>{{ value | escape }}</span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endfor -%}
+{%- endunless -%}
