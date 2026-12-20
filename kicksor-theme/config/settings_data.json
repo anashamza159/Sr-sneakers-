@@ -37,7 +37,14 @@
     "sl_color": "#111111",
     "sl_icon_color": "#C6F432",
     "sl_animation": "pop",
-    "back_to_top": true
+    "back_to_top": true,
+    "blocks": {
+      "judgeme_core_embed": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      }
+    }
   },
   "presets": {}
 }

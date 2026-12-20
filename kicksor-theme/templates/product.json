@@ -91,7 +91,16 @@
         "scheme": "white",
         "pt": 56,
         "pb": 56
-      }
+      },
+      "blocks": {
+        "judgeme_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judgeme_widget"
+      ]
     },
     "related": {
       "type": "product-recommendations",
