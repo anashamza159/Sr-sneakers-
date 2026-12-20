@@ -554,9 +554,16 @@
   /* ---------------- Reviews (demo preview + interactions) ---------------- */
   const isLiveTheme = () => !!(window.Shopify && Shopify.theme && Shopify.theme.role === 'main' && !Shopify.designMode);
   const initReviews = (root = document) => {
+    let demo = false;
     if (!isLiveTheme()) {
-      $$('template[data-demo-reviews]', root).forEach((t) => { const slot = t.previousElementSibling; if (slot && slot.matches('[data-demo-reviews-slot]')) slot.replaceWith(t.content.cloneNode(true)); t.remove(); });
+      $$('template[data-demo-reviews]', root).forEach((t) => { const slot = t.previousElementSibling; if (slot && slot.matches('[data-demo-reviews-slot]')) { slot.replaceWith(t.content.cloneNode(true)); demo = true; } t.remove(); });
     }
+    demo = demo || !!$('[data-rv-demo-empty]');
+    const demoEmpty = demo && /[?&]rv_demo=empty\b/.test(location.search);
+    if (demoEmpty) { $$('[data-rv-demo-full]').forEach((e) => { e.hidden = true; }); $$('[data-rv-demo-empty]').forEach((e) => { e.hidden = false; }); }
+    // Rating summary under the title: real app present -> "No reviews yet" link; theme preview -> labelled demo summary.
+    $$('template[data-demo-rating]').forEach((t) => { if (demo && !demoEmpty) t.replaceWith(t.content.cloneNode(true)); });
+    if ($('[data-reviews-live]') || demoEmpty) $$('[data-rv-empty-link]').forEach((a) => { a.hidden = false; });
     $$('[data-reviews]', root).forEach((sec) => {
       if (sec.dataset.ready) return; sec.dataset.ready = '1';
       const items = $$('.rv__item', sec); const empty = $('[data-rv-empty]', sec);
@@ -573,7 +580,7 @@
       const stars = $('[data-star-input]', form); const labels = (stars.dataset.labels || '').split('|'); const txt = $('[data-star-text]', form);
       const paint = (n) => $$('.rv-star', stars).forEach((l) => l.classList.toggle('is-on', Number(l.dataset.star) <= n));
       const value = () => { const c = $('input[name=rating]:checked', form); return c ? Number(c.value) : 0; };
-      stars.addEventListener('change', () => { paint(value()); txt.textContent = labels[value() - 1] || ''; });
+      stars.addEventListener('change', () => { paint(value()); txt.textContent = labels[value() - 1] || ''; const fe = $('[data-form-error]', form); if (fe && !fe.classList.contains('is-success')) fe.hidden = true; });
       $$('.rv-star', stars).forEach((l) => { l.addEventListener('mouseenter', () => paint(Number(l.dataset.star))); l.addEventListener('mouseleave', () => paint(value())); });
       // photos
       const input = $('#RvPhotos', form); const list = $('[data-photo-list]', form); const msg = $('[data-photo-msg]', form);

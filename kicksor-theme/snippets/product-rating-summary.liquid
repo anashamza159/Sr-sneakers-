@@ -1,0 +1,32 @@
+{%- comment -%}
+  Small rating summary under the product title.
+  - Real data: the standard reviews.rating / reviews.rating_count metafields written by a reviews app.
+  - No reviews yet: a "No reviews yet" link, revealed by theme.js only when a real reviews app block is on the page.
+  - Theme preview without an app: a clearly labelled DEMO summary, inserted by theme.js only on a non-live theme.
+  Accepts: product
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign rc = product.metafields.reviews.rating_count.value | default: 0 -%}
+<div class="pr-sum">
+  {%- if rating != blank and rc > 0 -%}
+    {%- assign pct = rating.rating | divided_by: rating.scale_max | times: 100 -%}
+    <a href="#Reviews" class="pr-sum__link">
+      <span class="stars" style="--pct: {{ pct }}%" role="img" aria-label="{{ 'accessibility.rating' | t: rating: rating.rating }}"></span>
+      <strong>{{ rating.rating | round: 1 }}</strong>
+      <span class="pr-sum__count">{{ 'reviews.count' | t: count: rc }}</span>
+    </a>
+  {%- else -%}
+    <a href="#Reviews" class="pr-sum__link pr-sum__link--empty" data-rv-empty-link hidden>
+      <span class="stars" style="--pct: 0%" aria-hidden="true"></span>
+      <span class="pr-sum__count">{{ 'reviews.none_short' | t }}</span>
+    </a>
+    <template data-demo-rating>
+      <a href="#Reviews" class="pr-sum__link">
+        <span class="stars" style="--pct: 92%" role="img" aria-label="{{ 'accessibility.rating' | t: rating: 4.6 }}"></span>
+        <strong>4.6</strong>
+        <span class="pr-sum__count">{{ 'reviews.count' | t: count: 8 }}</span>
+        <span class="rv__tag">{{ 'reviews.demo_badge' | t }}</span>
+      </a>
+    </template>
+  {%- endif -%}
+</div>

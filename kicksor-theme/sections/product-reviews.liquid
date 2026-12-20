@@ -11,7 +11,7 @@
 {%- assign rating = product.metafields.reviews.rating.value -%}
 {%- assign count = product.metafields.reviews.rating_count.value | default: 0 -%}
 {%- if app_blocks.size > 0 -%}
-<section class="section scheme-{{ s.scheme }}" id="Reviews" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px">
+<section class="section scheme-{{ s.scheme }}" id="Reviews" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px" data-reviews-live>
   <div class="page-width">
     <div class="reviews-summary">
       <div>
@@ -25,6 +25,12 @@
         </div>
       {%- endif -%}
     </div>
+    {%- if count == 0 -%}
+      <div class="rv-empty">
+        {% render 'icon', icon: 'star' %}
+        <p class="rv-empty__title">{{ 'reviews.empty' | t }}</p>
+      </div>
+    {%- endif -%}
     <div class="reviews-app">{%- for block in app_blocks -%}{% render block %}{%- endfor -%}</div>
   </div>
 </section>
@@ -43,7 +49,13 @@
         <span>{{ 'reviews.demo_notice' | t }}</span>
       </div>
 
-      <div class="rv__top">
+      <div class="rv-empty" data-rv-demo-empty hidden>
+        {% render 'icon', icon: 'star' %}
+        <p class="rv-empty__title">{{ 'reviews.empty' | t }}</p>
+        <button type="button" class="btn btn--primary" data-open="ReviewForm">{{ 'reviews.write' | t }}</button>
+      </div>
+
+      <div class="rv__top" data-rv-demo-full>
         <div class="rv__intro">
           <p class="eyebrow">{{ 'reviews.title' | t }}</p>
           <h2 class="h2">{{ s.heading | escape }}</h2>
@@ -72,7 +84,7 @@
         </div>
       </div>
 
-      <div class="rv__filters" role="toolbar" aria-label="{{ 'reviews.filter_label' | t }}">
+      <div class="rv__filters" data-rv-demo-full role="toolbar" aria-label="{{ 'reviews.filter_label' | t }}">
         <button type="button" class="rv__chip" data-rv-filter="all" aria-pressed="true">{{ 'reviews.all' | t }}</button>
         {%- for n in (1..5) reversed -%}
           <button type="button" class="rv__chip" data-rv-filter="{{ n }}" aria-pressed="false">{{ n }} {% render 'icon', icon: 'star', class: 'icon--xs' %}</button>
@@ -80,19 +92,20 @@
         <button type="button" class="rv__chip" data-rv-filter="photos" aria-pressed="false">{% render 'icon', icon: 'camera', class: 'icon--xs' %} {{ 'reviews.with_photos' | t }}</button>
       </div>
 
-      <ul class="rv__list" role="list" data-rv-list>
+      <ul class="rv__list" role="list" data-rv-list data-rv-demo-full>
         {%- assign demo = 'reviews.demo_1,reviews.demo_2,reviews.demo_3,reviews.demo_4,reviews.demo_5,reviews.demo_6,reviews.demo_7,reviews.demo_8' | split: ',' -%}
         {%- assign stars = '5,5,4,5,3,5,5,5' | split: ',' -%}
         {%- assign photos = '2,0,1,0,0,1,0,0' | split: ',' -%}
         {%- for key in demo -%}
           {%- assign st = stars[forloop.index0] | plus: 0 -%}
           {%- assign ph = photos[forloop.index0] | plus: 0 -%}
+          {%- assign ago = forloop.index | times: 9 | minus: 5 | times: 86400 -%}
           <li class="rv__item" data-stars="{{ st }}" data-photos="{{ ph }}">
             <div class="rv__item-head">
               <span class="rv__avatar" aria-hidden="true">{{ 'reviews.demo_name' | t | slice: 0 }}{{ forloop.index }}</span>
               <div>
                 <p class="rv__name">{{ 'reviews.demo_name' | t }} {{ forloop.index }} <span class="rv__tag">{{ 'reviews.demo_badge' | t }}</span></p>
-                <p class="rv__meta"><span class="rv__stars rv__stars--sm" style="--r: {{ st }}" role="img" aria-label="{{ 'accessibility.rating' | t: rating: st }}"></span> <span class="muted">{{ 'reviews.demo_date' | t }}</span></p>
+                <p class="rv__meta"><span class="rv__stars rv__stars--sm" style="--r: {{ st }}" role="img" aria-label="{{ 'accessibility.rating' | t: rating: st }}"></span> <span class="muted">{{ 'now' | date: '%s' | minus: ago | date: '%d %b %Y' }}</span></p>
               </div>
             </div>
             <p class="rv__title">{{ key | append: '_title' | t }}</p>

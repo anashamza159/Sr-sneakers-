@@ -221,7 +221,13 @@
     "demo_7_title": "Sample review title",
     "demo_7_body": "Sample text for layout testing only.",
     "demo_8_title": "Sample review title",
-    "demo_8_body": "Sample text for layout testing only."
+    "demo_8_body": "Sample text for layout testing only.",
+    "empty": "No reviews yet. Be the first to review this product.",
+    "none_short": "No reviews yet — write the first one",
+    "count": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    }
   },
   "newsletter": {
     "email": "Email address",
