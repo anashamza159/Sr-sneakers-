@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
-<section class="section scheme-{{ s.scheme }}" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px" data-recommendations-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.limit }}&intent={{ s.intent }}">
+<section class="scheme-{{ s.scheme }}" data-recommendations-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.limit }}&intent={{ s.intent }}">
   {%- if recommendations.performed and recommendations.products_count > 0 -%}
-    <div class="page-width" data-recommendations>
+    <div class="section" style="--pt: {{ s.pt }}px; --pb: {{ s.pb }}px" data-recommendations><div class="page-width">
       <div class="section-head">
         <div class="section-head__text"><h2 class="h2">{{ s.heading | escape }}</h2></div>
         {% render 'carousel-nav' %}
@@ -12,7 +12,7 @@
         </div>
         <div class="carousel__progress"><span></span></div>
       </div>
-    </div>
+    </div></div>
   {%- endif -%}
 </section>
 <script>

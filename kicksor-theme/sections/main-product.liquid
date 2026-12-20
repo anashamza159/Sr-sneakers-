@@ -6,20 +6,11 @@
   endcapture
   assign kind = kind | strip
   assign size_page = section.settings.size_guide_page
-  case kind
-    when 'boots'
-      if section.settings.size_guide_boots != blank
-        assign size_page = section.settings.size_guide_boots
-      endif
-    when 'gloves'
-      if section.settings.size_guide_gloves != blank
-        assign size_page = section.settings.size_guide_gloves
-      endif
-    when 'jerseys'
-      if section.settings.size_guide_jerseys != blank
-        assign size_page = section.settings.size_guide_jerseys
-      endif
-  endcase
+  for b in section.blocks
+    if b.type == 'size_guide' and b.settings.only_kind == kind and b.settings.page != blank
+      assign size_page = b.settings.page
+    endif
+  endfor
 -%}
 <section class="section scheme-bg" data-product-section style="--pt: 24px; --pb: 40px">
   <div class="page-width">
@@ -114,7 +105,7 @@
                 </div></div>
               </details>
             {%- when 'sku' -%}
-              <p class="muted" style="font-size:.8rem" {{ block.shopify_attributes }}>{{ 'products.sku' | t }}: <span data-sku>{{ current.sku }}</span></p>
+              {%- if current.sku != blank -%}<p class="muted" style="font-size:.8rem" {{ block.shopify_attributes }}>{{ 'products.sku' | t }}: <span data-sku>{{ current.sku }}</span></p>{%- endif -%}
             {%- when 'custom_liquid' -%}
               <div {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
             {%- when '@app' -%}
@@ -155,10 +146,7 @@
   "class": "section-main-product",
   "settings": [
     { "type": "checkbox", "id": "sticky_atc", "label": "Sticky add to cart bar", "default": true },
-    { "type": "page", "id": "size_guide_page", "label": "Default size guide page" },
-    { "type": "page", "id": "size_guide_boots", "label": "Boots size guide page" },
-    { "type": "page", "id": "size_guide_gloves", "label": "Gloves size guide page" },
-    { "type": "page", "id": "size_guide_jerseys", "label": "Jerseys size guide page" }
+    { "type": "page", "id": "size_guide_page", "label": "Default size guide page", "info": "Add a 'Size guide' block to use a different page for boots, gloves or jerseys." }
   ],
   "blocks": [
     { "type": "@app" },
@@ -181,6 +169,10 @@
     ] },
     { "type": "shipping", "name": "Shipping & returns", "limit": 1, "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Shipping costs and delivery options are shown at checkout.</p>" } ] },
     { "type": "sku", "name": "SKU", "limit": 1, "settings": [] },
+    { "type": "size_guide", "name": "Size guide (per type)", "limit": 3, "settings": [
+      { "type": "select", "id": "only_kind", "label": "Product type", "default": "boots", "options": [ { "value": "boots", "label": "Boots" }, { "value": "gloves", "label": "Gloves" }, { "value": "jerseys", "label": "Jerseys" } ] },
+      { "type": "page", "id": "page", "label": "Size guide page" }
+    ] },
     { "type": "custom_liquid", "name": "Custom liquid", "settings": [ { "type": "liquid", "id": "liquid", "label": "Liquid" } ] }
   ]
 }

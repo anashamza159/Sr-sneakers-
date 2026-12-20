@@ -615,3 +615,4 @@ body.is-locked{overflow:hidden}
 .size-chip.is-unavailable span{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
 .size-chip.is-unavailable input:checked+span{opacity:.75}
 .icon--flip{transform:rotate(180deg)}
+.sticky-atc:not(.is-visible){visibility:hidden}
