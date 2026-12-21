@@ -116,6 +116,8 @@
                   </p>
                 </div></div>
               </details>
+            {%- when 'boots_extras' -%}
+              {%- if block.settings.only_kind == 'all' or block.settings.only_kind == kind -%}{% render 'product-boots-extras', block: block %}{%- endif -%}
             {%- when 'sku' -%}
               {%- if current.sku != blank -%}<p class="muted" style="font-size:.8rem" {{ block.shopify_attributes }}>{{ 'products.sku' | t }}: <span data-sku>{{ current.sku }}</span></p>{%- endif -%}
             {%- when 'custom_liquid' -%}
@@ -187,6 +189,26 @@
       { "type": "select", "id": "only_kind", "label": "Show on", "default": "all", "options": [ { "value": "all", "label": "All products" }, { "value": "boots", "label": "Boots" }, { "value": "gloves", "label": "Gloves" }, { "value": "jerseys", "label": "Jerseys" } ] }
     ] },
     { "type": "shipping", "name": "Shipping & returns", "limit": 1, "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Shipping costs and delivery options are shown at checkout.</p>" } ] },
+    { "type": "boots_extras", "name": "Delivery & free gifts", "limit": 1, "settings": [
+      { "type": "select", "id": "only_kind", "label": "Show on", "default": "boots", "options": [ { "value": "all", "label": "All products" }, { "value": "boots", "label": "Boots" }, { "value": "gloves", "label": "Gloves" }, { "value": "jerseys", "label": "Jerseys" } ] },
+      { "type": "header", "content": "Delivery timeline" },
+      { "type": "checkbox", "id": "show_timeline", "label": "Show delivery timeline", "default": true },
+      { "type": "text", "id": "label_ordered", "label": "Step 1", "default": "Ordered" },
+      { "type": "text", "id": "label_shipped", "label": "Step 2", "default": "Shipped" },
+      { "type": "text", "id": "label_delivered", "label": "Step 3", "default": "Delivered" },
+      { "type": "range", "id": "ship_min", "label": "Shipped from (days after order)", "min": 0, "max": 15, "step": 1, "default": 3 },
+      { "type": "range", "id": "ship_max", "label": "Shipped until (days after order)", "min": 0, "max": 20, "step": 1, "default": 5 },
+      { "type": "range", "id": "del_min", "label": "Delivered from (days after order)", "min": 1, "max": 30, "step": 1, "default": 5 },
+      { "type": "range", "id": "del_max", "label": "Delivered until (days after order)", "min": 1, "max": 40, "step": 1, "default": 18 },
+      { "type": "text", "id": "trust_text", "label": "Line under the timeline", "default": "Secure checkout | Worldwide fulfilment | Help before and after checkout" },
+      { "type": "header", "content": "Free gifts" },
+      { "type": "image_picker", "id": "gift_image", "label": "Free gifts image" },
+      { "type": "header", "content": "Info tabs" },
+      { "type": "text", "id": "shipping_heading", "label": "Tab 1 heading", "default": "Shipping information" },
+      { "type": "richtext", "id": "shipping_text", "label": "Tab 1 text" },
+      { "type": "text", "id": "policy_heading", "label": "Tab 2 heading", "default": "Order policy" },
+      { "type": "richtext", "id": "policy_text", "label": "Tab 2 text" }
+    ] },
     { "type": "sku", "name": "SKU", "limit": 1, "settings": [] },
     { "type": "size_guide", "name": "Size guide (per type)", "limit": 3, "settings": [
       { "type": "select", "id": "only_kind", "label": "Product type", "default": "boots", "options": [ { "value": "boots", "label": "Boots" }, { "value": "gloves", "label": "Gloves" }, { "value": "jerseys", "label": "Jerseys" } ] },

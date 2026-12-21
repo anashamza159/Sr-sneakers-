@@ -403,3 +403,25 @@ h1.header__logo{margin:0;font:inherit;line-height:1;letter-spacing:normal;text-t
   .cf--banner .cf__heading{color:#fff}
   .cf--banner .cf__body{color:rgba(255,255,255,.78);opacity:1}
 }
+/* Boots: delivery timeline, free gifts, info tabs */
+.bx{display:grid;gap:18px;margin-top:6px}
+.bx-time{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:start;padding:6px 4px 0}
+.bx-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:84px}
+.bx-step__icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#111;color:#fff;margin-bottom:6px}
+.bx-step__icon svg{width:26px;height:26px}
+.bx-step__label{font-size:.92rem;line-height:1.2}
+.bx-step__date{font-size:.8rem;opacity:.72;white-space:nowrap}
+.bx-line{height:2px;margin:27px -14px 0;background:repeating-linear-gradient(90deg,#111 0 6px,transparent 6px 12px);background-size:24px 2px;animation:bx-dash .9s linear infinite}
+@keyframes bx-dash{from{background-position:0 0}to{background-position:24px 0}}
+.bx-step__icon--truck svg{animation:bx-truck 1.2s ease-in-out infinite}
+@keyframes bx-truck{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
+@media (prefers-reduced-motion:reduce){.bx-line,.bx-step__icon--truck svg{animation:none}}
+.bx-trust{margin:0;text-align:center;font-size:.74rem;opacity:.65}
+.bx-gift img{display:block;width:100%;height:auto;border-radius:var(--radius,6px)}
+.bx-acc summary{text-transform:none;letter-spacing:0;font-size:.92rem}
+.bx-acc__title{display:flex;align-items:center;gap:12px}
+.bx-acc__title svg{width:22px;height:22px;flex:none}
+.bx-acc .accordion__content-inner{font-size:.86rem;opacity:.85}
+.bx-acc ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.bx + .accordion,.bx-acc + .bx-acc{border-top:1px solid rgba(var(--c-text-rgb),.12)}
+@media (max-width:420px){.bx-step{min-width:72px}.bx-step__icon{width:48px;height:48px}.bx-line{margin-top:23px}.bx-step__date{font-size:.72rem}}

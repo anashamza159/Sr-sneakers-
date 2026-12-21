@@ -660,3 +660,17 @@
   document.addEventListener('shopify:section:load', (e) => { initReveal(e.target); initCarousels(e.target); initTabs(e.target); initAccordions(e.target); initProduct(e.target); initGallery(e.target); initWishlist(e.target); initReviews(e.target); $$('.hero[data-hero]', e.target).forEach((h) => h.classList.add('is-in')); if (e.target.querySelector('[data-header]')) initHeader(); });
   window.KicksorCart = Cart;
 })();
+
+/* Delivery timeline dates (boots) */
+(function () {
+  var fmt = function (d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+  var add = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d; };
+  var range = function (a, b) { return a === b ? fmt(add(a)) : fmt(add(a)) + '–' + fmt(add(b)); };
+  document.querySelectorAll('[data-eta]').forEach(function (el) {
+    var n = function (k) { return parseInt(el.getAttribute('data-' + k), 10) || 0; };
+    var set = function (sel, txt) { var t = el.querySelector(sel); if (t) t.textContent = txt; };
+    set('[data-eta-ordered]', fmt(new Date()));
+    set('[data-eta-shipped]', range(n('ship-min'), n('ship-max')));
+    set('[data-eta-delivered]', range(n('del-min'), n('del-max')));
+  });
+})();
