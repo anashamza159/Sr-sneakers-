@@ -393,3 +393,13 @@ h1.header__logo{margin:0;font:inherit;line-height:1;letter-spacing:normal;text-t
 .team:hover .team__crest:has(img){box-shadow:0 0 0 3px var(--c-accent),0 10px 26px rgba(0,0,0,.4)}
 @media (max-width:749px){.team__crest:has(img){width:72px;height:72px}}
 @media (max-width:749px){.team__name{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:.68rem;letter-spacing:.04em}}
+/* Banner on mobile: image stays clean, text sits below it on a dark panel */
+@media (max-width:989px){
+  .cf--banner .cf__stage{background:#0b0b0b}
+  .cf--banner .cf__media::after{inset:auto 0 0;height:22%;background:linear-gradient(180deg,rgba(11,11,11,0),#0b0b0b)}
+  .cf--banner .cf__content{position:relative;left:auto;right:auto;bottom:auto;color:#fff;margin-top:-1px}
+  .cf--banner .cf__text{padding:6px 0 34px;gap:12px}
+  .cf--banner .cf__eyebrow{color:var(--c-accent);opacity:1}
+  .cf--banner .cf__heading{color:#fff}
+  .cf--banner .cf__body{color:rgba(255,255,255,.78);opacity:1}
+}
