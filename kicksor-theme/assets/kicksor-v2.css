@@ -386,3 +386,10 @@ h1.header__logo{margin:0;font:inherit;line-height:1;letter-spacing:normal;text-t
 .perso__err{margin:0;font-size:.85rem;color:#c62828;font-weight:var(--f-body-weight-bold)}
 .perso__input[aria-invalid=true]{border-color:#c62828}
 @media (prefers-reduced-motion:reduce){.perso__switch,.perso__switch::after{transition:none}}
+
+/* Team crests: uploaded logos sit in a round white badge */
+.team__crest:has(img){width:84px;height:84px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.35)}
+.team__crest:has(img) img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;padding:14%;border-radius:50%}
+.team:hover .team__crest:has(img){box-shadow:0 0 0 3px var(--c-accent),0 10px 26px rgba(0,0,0,.4)}
+@media (max-width:749px){.team__crest:has(img){width:72px;height:72px}}
+@media (max-width:749px){.team__name{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:.68rem;letter-spacing:.04em}}
