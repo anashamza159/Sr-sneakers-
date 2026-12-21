@@ -219,10 +219,47 @@
       if (main && sections[main.dataset.section]) { const doc = parse(sections[main.dataset.section]); const src = $('[data-main-cart]', doc); if (src) main.replaceWith(src); }
     }
   };
+  /* Name on the back (jerseys): optional, adds the paid printing add-on with the shirt. */
+  const persoOn = (p) => { const t = p && $('[data-perso-toggle]', p); return !!(t && t.checked); };
+  const persoData = (form, p) => {
+    const nameEl = $('[data-perso-name]', p); const numEl = $('[data-perso-num]', p); const err = $('[data-perso-err]', p);
+    const name = nameEl.value.trim().replace(/\s+/g, ' ').toUpperCase();
+    const num = numEl ? numEl.value.trim() : '';
+    if (!name || (num && !/^[0-9]{1,2}$/.test(num))) { err.hidden = false; nameEl.setAttribute('aria-invalid', 'true'); (name ? numEl : nameEl).focus(); return null; }
+    const qtyEl = form.querySelector('[name=quantity]'); const qty = Math.max(1, Number(qtyEl && qtyEl.value) || 1);
+    const idEl = form.querySelector('[name=id]'); const d = p.dataset;
+    const fd = new FormData();
+    fd.append('items[0][id]', idEl.value); fd.append('items[0][quantity]', qty);
+    fd.append(`items[0][properties][${d.propName}]`, name); if (num) fd.append(`items[0][properties][${d.propNumber}]`, num);
+    const sv = $('[data-sticky-variant]'); const vt = sv && sv.textContent.trim();
+    fd.append('items[1][id]', d.addon); fd.append('items[1][quantity]', qty);
+    fd.append(`items[1][properties][${d.propShirt}]`, d.title + (vt ? ` (${vt})` : ''));
+    fd.append(`items[1][properties][${d.propName}]`, name); if (num) fd.append(`items[1][properties][${d.propNumber}]`, num);
+    return fd;
+  };
+  document.addEventListener('change', (e) => {
+    const t = e.target.closest('[data-perso-toggle]'); if (!t) return;
+    const p = t.closest('[data-perso]'); const fields = $('.perso__fields', p); const on = t.checked;
+    fields.hidden = !on; t.setAttribute('aria-expanded', on ? 'true' : 'false');
+    $$('.perso__input', p).forEach((i) => { i.disabled = !on; });
+    $('[data-perso-err]', p).hidden = true;
+    /* Buy it now can't carry the add-on, so it is hidden while printing is on. */
+    const form = p.closest('form'); const dc = form && $('.dynamic-checkout', form); if (dc) dc.hidden = on;
+    if (on) $('[data-perso-name]', p).focus();
+  });
+  document.addEventListener('input', (e) => {
+    const i = e.target.closest('.perso__input'); if (!i) return;
+    const p = i.closest('[data-perso]');
+    if (i.hasAttribute('data-perso-num')) i.value = i.value.replace(/[^0-9]/g, '').slice(0, 2);
+    else { const pos = i.selectionStart; i.value = i.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ .'-]/g, '').toUpperCase(); try { i.setSelectionRange(pos, pos); } catch (_) {} const c = $('[data-perso-count]', p); if (c) c.textContent = i.value.length; }
+    i.removeAttribute('aria-invalid'); $('[data-perso-err]', p).hidden = true;
+  });
   document.addEventListener('submit', (e) => {
     const form = e.target.closest('form[data-product-form]'); if (!form) return;
     e.preventDefault();
-    Cart.add(new FormData(form), form.querySelector('[type=submit]'));
+    const btn = form.querySelector('[type=submit]'); const p = $('[data-perso]', form);
+    if (persoOn(p)) { const fd = persoData(form, p); if (fd) Cart.add(fd, btn); else p.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    Cart.add(new FormData(form), btn);
   });
   document.addEventListener('click', (e) => {
     const q = e.target.closest('[data-qty-change]');

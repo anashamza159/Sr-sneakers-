@@ -365,3 +365,24 @@ h1.header__logo{margin:0;font:inherit;line-height:1;letter-spacing:normal;text-t
 .proof-lb__next{right:12px;top:50%;transform:translateY(-50%)}
 @media (max-width:749px){.proof-lb__prev,.proof-lb__next{top:auto;bottom:10px;transform:none}.proof-lb__prev{left:calc(50% - 56px)}.proof-lb__prev .icon{transform:rotate(180deg)}.proof-lb__next{right:calc(50% - 56px)}}
 .proof-lb__pos{position:absolute;top:22px;left:50%;transform:translateX(-50%);margin:0;color:#fff;font-size:.85rem;letter-spacing:.08em}
+
+/* Name on the back (jerseys) */
+.perso{border:1.5px solid rgba(var(--c-text-rgb),.14);border-radius:var(--radius-btn);padding:14px 16px;display:grid;gap:14px}
+.perso__toggle{position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:var(--f-body-weight-bold);min-height:28px}
+.perso__toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.perso__switch{flex:none;width:42px;height:24px;border-radius:999px;background:rgba(var(--c-text-rgb),.2);position:relative;transition:background .2s ease}
+.perso__switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--c-white);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease}
+.perso__toggle input:checked+.perso__switch{background:var(--c-ink)}
+.perso__toggle input:checked+.perso__switch::after{transform:translateX(18px)}
+.perso__toggle input:focus-visible+.perso__switch{outline:2px solid var(--c-ink);outline-offset:2px}
+.perso__label{flex:1;font-size:.95rem}
+.perso__price{font-size:.9rem;white-space:nowrap}
+.perso__fields[hidden],.perso__err[hidden],.dynamic-checkout[hidden]{display:none!important}
+.perso__row{display:grid;grid-template-columns:1fr 92px;gap:10px}
+.perso__row>.field:only-child{grid-column:1/-1}
+.perso__input{text-transform:uppercase;letter-spacing:.06em;font-weight:var(--f-body-weight-bold)}
+.perso__input::placeholder{letter-spacing:.04em;font-weight:400}
+.perso__help{margin:0;font-size:.8rem;opacity:.7}
+.perso__err{margin:0;font-size:.85rem;color:#c62828;font-weight:var(--f-body-weight-bold)}
+.perso__input[aria-invalid=true]{border-color:#c62828}
+@media (prefers-reduced-motion:reduce){.perso__switch,.perso__switch::after{transition:none}}

@@ -61,6 +61,7 @@
                 {%- form 'product', product, id: form_id, data-product-form: '', novalidate: 'novalidate' -%}
                   <input type="hidden" name="id" value="{{ current.id }}">
                   <div style="display:grid;gap:12px">
+                    {%- if block.settings.show_perso and kind == 'jerseys' -%}{% render 'product-personalise', block: block, form_id: form_id, product: product %}{%- endif -%}
                     {%- if block.settings.show_quantity -%}
                       <div class="qty">
                         <button type="button" data-qty-change="-1" aria-label="{{ 'accessibility.decrease_quantity' | t: product: product.title | escape }}">{% render 'icon', icon: 'minus' %}</button>
@@ -169,7 +170,14 @@
     { "type": "stock", "name": "Availability", "limit": 1, "settings": [] },
     { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [
       { "type": "checkbox", "id": "show_quantity", "label": "Show quantity", "default": true },
-      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now", "default": true }
+      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now", "default": true },
+      { "type": "header", "content": "Name on the back (jerseys only)" },
+      { "type": "checkbox", "id": "show_perso", "label": "Let customers add a name to print", "default": true },
+      { "type": "checkbox", "id": "perso_number", "label": "Also ask for a number", "default": true },
+      { "type": "product", "id": "perso_product", "label": "Printing add-on product", "info": "Its price is added to the cart when a customer types a name. Defaults to the product with handle name-number-printing." },
+      { "type": "text", "id": "perso_label", "label": "Toggle label", "default": "Add a name on the back" },
+      { "type": "text", "id": "perso_help", "label": "Help text", "default": "Capital letters, printed exactly as typed." },
+      { "type": "range", "id": "name_max", "label": "Maximum letters", "min": 6, "max": 16, "step": 1, "default": 12 }
     ] },
     { "type": "description", "name": "Description", "limit": 1, "settings": [ { "type": "checkbox", "id": "open", "label": "Open by default", "default": true } ] },
     { "type": "collapsible", "name": "Collapsible tab", "settings": [

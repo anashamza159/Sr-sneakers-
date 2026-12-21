@@ -105,7 +105,16 @@
     "size_guide_title": "Size guide",
     "add_to_cart_named": "Add {{ title }} to cart",
     "choose_size_named": "Choose a size for {{ title }}",
-    "select_size": "Select a size"
+    "select_size": "Select a size",
+    "perso": {
+      "name": "Name",
+      "number": "Number",
+      "name_property": "Name on back",
+      "number_property": "Number on back",
+      "name_placeholder": "YOUR NAME",
+      "error": "Type the name to print, or switch the option off.",
+      "shirt_property": "Shirt"
+    }
   },
   "wishlist": {
     "add": "Add to wishlist",

@@ -1,0 +1,36 @@
+{%- comment -%}
+  Name (and optional number) printed on the back of a jersey.
+  Optional. When switched on, theme.js adds the shirt (with the name/number as line item
+  properties) plus the paid "printing" add-on product in one cart request.
+  Renders nothing if the add-on product is missing or unavailable.
+{%- endcomment -%}
+{%- assign uid = form_id | append: '-perso' -%}
+{%- assign name_max = block.settings.name_max | default: 12 -%}
+{%- assign addon = block.settings.perso_product | default: all_products['name-number-printing'] -%}
+{%- assign addon_variant = addon.selected_or_first_available_variant -%}
+{%- if addon_variant and addon_variant.available -%}
+<div class="perso" data-perso data-addon="{{ addon_variant.id }}" data-title="{{ product.title | escape }}" data-prop-name="{{ 'products.perso.name_property' | t | escape }}" data-prop-number="{{ 'products.perso.number_property' | t | escape }}" data-prop-shirt="{{ 'products.perso.shirt_property' | t | escape }}">
+  <label class="perso__toggle">
+    <input type="checkbox" data-perso-toggle aria-controls="{{ uid }}" aria-expanded="false">
+    <span class="perso__switch" aria-hidden="true"></span>
+    <span class="perso__label">{{ block.settings.perso_label | default: 'Add a name on the back' | escape }}</span>
+    <span class="perso__price">+{{ addon_variant.price | money }}</span>
+  </label>
+  <div class="perso__fields" id="{{ uid }}" hidden>
+    <div class="perso__row">
+      <div class="field perso__name">
+        <label class="field-label" for="{{ uid }}-name">{{ 'products.perso.name' | t }}</label>
+        <input class="field__input perso__input" id="{{ uid }}-name" type="text" maxlength="{{ name_max }}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ 'products.perso.name_placeholder' | t }}" data-perso-name disabled required aria-describedby="{{ uid }}-help {{ uid }}-err">
+      </div>
+      {%- if block.settings.perso_number -%}
+        <div class="field perso__num">
+          <label class="field-label" for="{{ uid }}-num">{{ 'products.perso.number' | t }}</label>
+          <input class="field__input perso__input" id="{{ uid }}-num" type="text" maxlength="2" inputmode="numeric" pattern="[0-9]{1,2}" autocomplete="off" placeholder="10" data-perso-num disabled>
+        </div>
+      {%- endif -%}
+    </div>
+    <p class="perso__help" id="{{ uid }}-help">{{ block.settings.perso_help | default: '' | escape }} <span data-perso-count>0</span>/{{ name_max }}</p>
+    <p class="perso__err" id="{{ uid }}-err" role="alert" data-perso-err hidden>{{ 'products.perso.error' | t }}</p>
+  </div>
+</div>
+{%- endif -%}
