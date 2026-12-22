@@ -58,9 +58,9 @@ def fit(im, w, h):
 def paste_c(cv, img, cx, cy, shadow=0.18, off=(10, 16), blur=12):
     x, y = int(cx - img.width / 2), int(cy - img.height / 2)
     if shadow:
-        sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        sh.putalpha(img.split()[3].point(lambda v: int(v * shadow)).filter(ImageFilter.GaussianBlur(blur)))
-        cv.paste(sh, (x + off[0], y + off[1]), sh)
+        pad = int(blur * 3) + 2; m = Image.new("L", (img.width + 2 * pad, img.height + 2 * pad), 0)
+        m.paste(img.split()[3].point(lambda v: int(v * shadow)), (pad, pad)); m = m.filter(ImageFilter.GaussianBlur(blur))
+        cv.paste(Image.new("RGB", m.size, (0, 0, 0)), (x + off[0] - pad, y + off[1] - pad), m)
     cv.paste(img, (x, y), img); return (x, y, x + img.width, y + img.height)
 
 def emoji(code, size, style="noto"):
