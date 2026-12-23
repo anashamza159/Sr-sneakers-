@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Profile check</title>
+<style>
+  :root { color-scheme: dark light; --bg: #101414; --fg: #e9eeec; --dim: #a9b4b1; --box: #1a2020; --ok: #7fdcbf; --bad: #ff9c8f; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f5f7f6; --fg: #171c1b; --dim: #4c5654; --box: #fff; --ok: #17654f; --bad: #b3261e; } }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.45 sans-serif; margin: 0 auto; padding: 20px 16px 40px; max-width: 46em; }
+  h1 { font-size: 1.4rem; margin: 4px 0; } h2 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p { color: var(--dim); margin: 0 0 12px; }
+  .row { background: var(--box); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+  .row b { display: flex; justify-content: space-between; gap: 12px; }
+  .row b span { font-weight: 600; } .ok { color: var(--ok); } .bad { color: var(--bad); } .real { color: var(--dim); }
+  .row div { color: var(--dim); overflow-wrap: anywhere; font-size: .92em; }
+  button { font: inherit; color: var(--fg); background: var(--box); border: 0; border-radius: 22px; padding: 11px 20px; }
+</style>
+<h1 id="verdict">Checking…</h1>
+<p>What the engine reports to pages in this profile. "Real" means the profile leaves the value alone.</p>
+<div id="rows"></div>
+<h2>WebRTC</h2>
+<div id="rtc"></div>
+<p>This first test stays on your device. The next one contacts a public Google STUN server, as a website could, to see which address WebRTC would reveal.</p>
+<button id="stun">Test with a public server</button>
+<h2>Not controlled by a profile</h2>
+<div id="info"></div>
+<script>
+const expected = JSON.parse(decodeURIComponent(location.hash.slice(1)) || '{}');
+let bad = 0;
+function row(target, name, state, text) {
+  const d = document.createElement('div'); d.className = 'row';
+  const b = document.createElement('b'), n = document.createElement('span'), s = document.createElement('span'), t = document.createElement('div');
+  n.textContent = name; s.textContent = { ok: 'Matches', bad: 'Differs', real: 'Real', info: '' }[state]; s.className = state; t.textContent = text;
+  b.append(n, s); d.append(b, t); document.getElementById(target).append(d);
+  if (state === 'bad') bad++;
+}
+function shared() {
+  const o = Intl.DateTimeFormat().resolvedOptions();
+  return { userAgent: navigator.userAgent, platform: navigator.platform, appVersion: navigator.appVersion,
+    languages: navigator.languages.join(','), timezone: o.timeZone, hardwareConcurrency: navigator.hardwareConcurrency };
+}
+function inWorker() {
+  return new Promise(resolve => {
+    try {
+      const w = new Worker(URL.createObjectURL(new Blob([`postMessage((${shared})())`])));
+      w.onmessage = e => { resolve(e.data); w.terminate(); };
+      w.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+function canvasState() {
+  const draw = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 32; const x = c.getContext('2d');
+    x.fillStyle = 'rgb(120,60,200)'; x.fillRect(0, 0, 64, 32); return x.getImageData(0, 0, 64, 32).data; };
+  const d = draw(); let changed = 0, white = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i] !== 120 || d[i + 1] !== 60 || d[i + 2] !== 200) changed++;
+    if (d[i] === 255 && d[i + 1] === 255 && d[i + 2] === 255) white++;
+  }
+  // A single flat colour is not randomised by the engine, so a second, varied drawing is used too.
+  const v = document.createElement('canvas'); v.width = 64; v.height = 64; const g = v.getContext('2d');
+  const src = g.createImageData(64, 64); for (let i = 0; i < src.data.length; i++) src.data[i] = i % 4 === 3 ? 255 : (i * 37) % 251;
+  g.putImageData(src, 0, 0); const out = g.getImageData(0, 0, 64, 64).data; let noisy = 0;
+  for (let i = 0; i < out.length; i++) if (out[i] !== src.data[i]) noisy++;
+  if (white === d.length / 4 || noisy > out.length / 2) return 'BLOCK';
+  return changed || noisy ? 'RANDOMIZE' : 'STANDARD';
+}
+async function candidates(servers) {
+  if (typeof RTCPeerConnection === 'undefined') return null;
+  const pc = new RTCPeerConnection({ iceServers: servers }), found = [];
+  pc.createDataChannel('check');
+  const done = new Promise(r => { pc.onicecandidate = e => { if (!e.candidate) r(); else if (e.candidate.candidate) found.push(e.candidate.candidate); }; setTimeout(r, 6000); });
+  await pc.setLocalDescription(await pc.createOffer()); await done; pc.close();
+  return found.map(c => { const p = c.split(' '); return { address: p[4], type: p[7] }; });
+}
+(async () => {
+  const worker = await inWorker(), page = shared();
+  const gl = document.createElement('canvas').getContext('webgl'), ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+  const actual = { ...page, oscpu: navigator.oscpu, maxTouchPoints: navigator.maxTouchPoints,
+    pointer: matchMedia('(pointer: fine)').matches ? 'fine' : matchMedia('(pointer: coarse)').matches ? 'coarse' : 'none',
+    screen: `${screen.width}x${screen.height}`, devicePixelRatio: Math.round(devicePixelRatio * 1000) / 1000,
+    webglVendor: ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : 'unavailable',
+    webglRenderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unavailable', canvas: canvasState() };
+  const names = { userAgent: 'User agent', platform: 'Platform', oscpu: 'OS', appVersion: 'App version', languages: 'Languages',
+    timezone: 'Time zone', screen: 'Screen', devicePixelRatio: 'Pixel ratio', maxTouchPoints: 'Touch points', pointer: 'Pointer',
+    hardwareConcurrency: 'Processor count', webglVendor: 'WebGL vendor', webglRenderer: 'WebGL renderer', canvas: 'Canvas readout' };
+  for (const [key, name] of Object.entries(names)) {
+    const want = expected[key], got = actual[key];
+    const inW = worker && key in worker ? worker[key] : undefined;
+    const splitWorker = inW !== undefined && String(inW) !== String(got);
+    // Firefox reports real graphics chips as a family: "<name>, or similar".
+    const same = String(got) === String(want) || (key === 'webglRenderer' && String(got) === want + ', or similar');
+    const state = splitWorker ? 'bad' : want === undefined ? 'real' : same ? 'ok' : 'bad';
+    row('rows', name, state, String(got) + (state === 'bad' && want !== undefined ? ` (profile: ${want})` : '') + (splitWorker ? ` (in workers: ${inW})` : ''));
+  }
+  if (innerWidth > screen.width || innerHeight > screen.height)
+    row('rows', 'Window size', 'bad', `The window (${innerWidth}x${innerHeight}) is larger than the screen.`);
+  else row('rows', 'Window size', 'ok', `${innerWidth}x${innerHeight}, fits the screen`);
+
+  const local = await candidates([]);
+  const exposed = (local || []).filter(c => !c.address.endsWith('.local') && c.type === 'host');
+  const names2 = (local || []).filter(c => c.address.endsWith('.local'));
+  const policy = expected.webrtc;
+  const good = policy === 'DISABLED' ? local === null : local !== null && !exposed.length && (policy === 'STANDARD' || !names2.length);
+  row('rtc', 'Local addresses', policy === undefined ? 'real' : good ? 'ok' : 'bad',
+    local === null ? 'WebRTC is off' : exposed.length ? 'Exposed: ' + exposed.map(c => c.address).join(', ')
+      : names2.length ? 'Masked with random .local names' : 'No local addresses offered');
+  document.getElementById('stun').hidden = local === null;
+
+  row('info', 'Screen orientation', 'info', screen.orientation ? screen.orientation.type : 'not exposed');
+  row('info', 'Device memory', 'info', navigator.deviceMemory === undefined ? 'Not exposed by this engine' : navigator.deviceMemory + ' GB');
+  row('info', 'Languages used for formatting', 'info', Intl.DateTimeFormat().resolvedOptions().locale + ', ' + new Date().toString());
+  if (gl) row('info', 'WebGL limits', 'info', `Largest texture ${gl.getParameter(gl.MAX_TEXTURE_SIZE)}, ${gl.getSupportedExtensions().length} extensions`);
+  const v = document.getElementById('verdict');
+  v.textContent = bad ? `${bad} value${bad > 1 ? 's' : ''} differ from the profile` : 'The profile is applied';
+  document.title = 'Profile check: ' + (bad ? bad + ' differ' : 'applied');
+})();
+document.getElementById('stun').onclick = async e => {
+  e.target.disabled = true; e.target.textContent = 'Testing…';
+  const found = await candidates([{ urls: 'stun:stun.l.google.com:19302' }]);
+  const open = [...new Set(found.filter(c => c.type === 'srflx').map(c => c.address))];
+  row('rtc', 'Public address through WebRTC', 'info', open.length
+    ? `${open.join(', ')}. With a VPN on, this should be the VPN's address.` : 'None revealed.');
+  e.target.hidden = true;
+};
+</script>
+</html>

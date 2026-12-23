@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A cut gem: one object, several faces. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#8FE8CD" android:pathData="M39,34 L54,34 L45,48 L29,48 Z" />
+    <path android:fillColor="#5FD3B3" android:pathData="M54,34 L69,34 L79,48 L63,48 Z" />
+    <path android:fillColor="#F1F5F4" android:pathData="M54,34 L63,48 L45,48 Z" />
+    <path android:fillColor="#F2A65A" android:pathData="M29,48 L45,48 L54,78 Z" />
+    <path android:fillColor="#3FA98C" android:pathData="M45,48 L63,48 L54,78 Z" />
+    <path android:fillColor="#2C7F6A" android:pathData="M63,48 L79,48 L54,78 Z" />
+</vector>

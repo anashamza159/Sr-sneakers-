@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Page not opened</title>
+<style>
+  :root { color-scheme: dark light; --bg: #101414; --fg: #e9eeec; --dim: #a9b4b1; --box: #242b2b; }
+  @media (prefers-color-scheme: light) { :root { --bg: #f5f7f6; --fg: #171c1b; --dim: #4c5654; --box: #e3e8e6; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.5 sans-serif; margin: 0; padding: 18vh 24px 24px; max-width: 34em; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 12px; }
+  p { color: var(--dim); margin: 0 0 24px; overflow-wrap: anywhere; }
+  button { font: inherit; color: var(--fg); background: var(--box); border: 0; border-radius: 24px; padding: 12px 22px; margin: 0 8px 12px 0; }
+</style>
+<h1 id="title"></h1>
+<p id="text"></p>
+<button id="retry">Try again</button>
+<button id="risk" hidden></button>
+<script>
+  const q = new URLSearchParams(location.search.slice(1) || document.documentURI.split('?')[1]);
+  const host = q.get('host') || 'This site';
+  const pages = {
+    https: ['No secure version of this site', `${host} does not offer an encrypted connection. If you continue, others on your network can read and change what you see and send.`, 'Continue without encryption'],
+    cert: ['This connection is not private', `${host} could not prove its identity. Someone may be intercepting the connection, or the site is set up wrongly. Do not enter passwords or payment details.`, 'Accept the risk and continue'],
+    secure: ['Secure connection failed', `A trusted connection to ${host} could not be made, and the site does not allow exceptions.`],
+    host: ['Address not found', `No site was found at ${host}. Check the spelling. If you use a VPN, check that it is connected.`],
+    offline: ['You are offline', 'Connect to Wi-Fi or mobile data, then try again.'],
+    timeout: ['The site took too long', `${host} did not answer in time.`],
+    refused: ['The connection was lost', `${host} closed or refused the connection.`],
+    loop: ['The site keeps redirecting', `${host} is sending the browser in circles. Clearing this site's data often fixes it.`],
+    local: ['Local network access blocked', `${host} is on your local network and access was not allowed.`],
+    unsafe: ['Dangerous site blocked', `${host} is on a list of sites known for scams or malware.`],
+    crash: ['The page stopped working', 'Try loading it again.'],
+    other: ['This page could not be opened', `Something went wrong while opening ${host}.`],
+  };
+  const [title, text, risk] = pages[q.get('kind')] || pages.other;
+  document.title = title;
+  document.getElementById('title').textContent = title;
+  document.getElementById('text').textContent = text;
+  document.getElementById('retry').onclick = () => location.reload();
+  if (risk) {
+    const b = document.getElementById('risk');
+    b.textContent = risk;
+    b.hidden = false;
+    b.onclick = () => q.get('kind') === 'https'
+      ? document.reloadWithHttpsOnlyException()
+      : document.addCertException(false).then(() => location.reload());
+  }
+</script>
+</html>
