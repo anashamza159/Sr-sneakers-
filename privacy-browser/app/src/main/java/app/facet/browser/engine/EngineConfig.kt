@@ -60,7 +60,7 @@ class EngineConfig(val prefs: Map<String, Any>, val env: Map<String, String>) {
                 WebGlMode.ENGINE -> Unit
                 WebGlMode.OVERRIDE -> {
                     prefs["webgl.override-unmasked-vendor"] = config.webGlVendor
-                    prefs["webgl.override-unmasked-renderer"] = config.webGlRenderer
+                    prefs["webgl.override-unmasked-renderer"] = rendererInput(config.webGlRenderer)
                 }
                 WebGlMode.DISABLED -> prefs["webgl.disabled"] = true
             }
@@ -90,6 +90,13 @@ class EngineConfig(val prefs: Map<String, Any>, val env: Map<String, String>) {
             prefs["device.sensors.enabled"] = config.motionSensors
             return EngineConfig(prefs, env)
         }
+
+        /**
+         * The engine turns a driver's name into the text pages see, and it only recognises a
+         * Direct3D name that still has its driver part. This gives it one, which it removes again.
+         */
+        private fun rendererInput(shown: String) =
+            if ("Direct3D" in shown) shown.replace(Regex("\\)(, or similar)?$"), ", D3D11)") else shown
 
         internal fun quote(s: String): String {
             require(s.none { it.code < 32 }) { "Control characters are not allowed" }

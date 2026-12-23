@@ -33,6 +33,12 @@ class ProfileValidationTest {
         ProfileTemplates.all.forEach { assertEquals(it.id, emptyList<Any>(), check(it.config).issues) }
     }
 
+    @Test fun `a pixel ratio the engine would round is announced`() {
+        val report = check(template("android-phone").copy(screen = ScreenSpec(412, 915, 2.625)))
+        assertTrue(report.isValid)
+        assertEquals("The engine rounds this to 2.6087, so pages will see 415×921.", report.warnings.single().message)
+    }
+
     @Test fun `config survives saving and loading`() {
         ProfileTemplates.all.forEach { assertEquals(it.config, ProfileConfig.fromJson(it.config.toJson())) }
         val c = template("android-phone").copy(languages = listOf("fr-FR", "fr"), timezone = "Europe/Paris",

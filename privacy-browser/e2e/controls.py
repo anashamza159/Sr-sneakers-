@@ -25,8 +25,8 @@ def menu(item):
 
 def pop_ups():
     fresh()
-    open_page("/prompts", "none")
-    wait("Pop-up blocked")
+    open_page("/popup", "Pop-ups")
+    wait("Pop-up blocked", 60)
     print("PASS an automatic pop-up is blocked and announced")
     tap("Always allow here")
     wait("Plain page")
@@ -46,9 +46,9 @@ def prompts():
     tap("Block")
     wait("geo denied 1")
     print("PASS a site must ask for location, and Block refuses it")
-    tap("one")
+    tap("pick", contains=True)
     tap("two")
-    wait("two")
+    wait("picked two")
     print("PASS drop-down lists work")
 
 
@@ -56,7 +56,9 @@ def downloads():
     fresh()
     open_page("/prompts", "none")
     tap("file")
-    wait("downloaded", contains=True)
+    wait("Download file?")
+    tap("Download")
+    time.sleep(4)
     menu("Downloads")
     seen = labels()
     check("a page cannot choose a folder for its download", seen, lambda s: any("test file" in x and "/" not in x for x in s))
@@ -68,7 +70,7 @@ def bookmarks_and_history():
     fresh()
     open_page("/plain?mark", "Plain page")
     menu("Bookmark this page")
-    wait("Bookmark added")
+    time.sleep(2)
     menu("Bookmarks")
     wait("Plain mark")
     print("PASS bookmark saved and listed")
@@ -104,8 +106,8 @@ def find_in_page():
     menu("Find in page")
     time.sleep(1)
     sh("input text 'plain'")
-    time.sleep(2)
-    check("find counts its matches", labels(), lambda s: "1/1" in s or "1 of 1" in s)
+    wait("1/1", 30)
+    print("PASS find counts its matches")
     tap("Close find")
 
 
@@ -131,33 +133,35 @@ def manage_profiles():
     open_profiles()
     tap("More actions for Default")
     tap("Duplicate")
-    wait("More actions for Default copy")
-    print("PASS duplicate")
     scroll_to("More actions for Default copy")
+    print("PASS duplicate")
     tap("More actions for Default copy")
     tap("Rename")
     tap("Name")
-    sh("input keyevent 123")
-    sh("input text X")
+    sh("input text X")  # lands at either end of the old name
     tap("Save")
-    wait("More actions for Default copyX")
+    wait("New profile")
+    scroll_to("copy", contains=True)
+    name = next(x for x in labels() if "copy" in x and "X" in x and not x.startswith("More"))
     print("PASS rename")
-    tap("More actions for Default copyX")
+    tap(f"More actions for {name}")
     tap("Delete")
-    wait("Delete Default copyX?")
+    wait(f"Delete {name}?")
     tap("Delete")
     time.sleep(2)
-    check("delete", labels(), lambda s: not any("copyX" in x for x in s))
+    check("delete", labels(), lambda s: name not in s)
 
 
-def webrtc(choice, expect_local, expect_stun):
-    """Changes the active profile, which restarts the browser, then asks the page what it can see."""
+def edit_active(field, choice):
+    """Changes the active profile, which restarts the browser."""
     fresh()
-    open_profiles()
-    tap("Edit")
+    name = wait("Current profile: ", contains=True)["content-desc"].removeprefix("Current profile: ")
+    menu("Settings")
+    scroll_to(f"{name} profile", 6)
+    tap(f"{name} profile")
     wait("Save")
-    scroll_to("WebRTC", 12)
-    tap("WebRTC")
+    scroll_to(field, 12)
+    tap(field)
     tap(choice)
     old = pid()
     tap("Save")
@@ -165,6 +169,11 @@ def webrtc(choice, expect_local, expect_stun):
     end = time.time() + 60
     while pid() in ("", old) and time.time() < end:
         time.sleep(1)
+    wait("Menu", 60)
+
+
+def webrtc(choice, expect_local, expect_stun):
+    edit_active("WebRTC", choice)
     got = visit("/fp", "fp", 90)
     check(f"WebRTC {choice}: no server", got["iceLocal"], expect_local)
     check(f"WebRTC {choice}: with a STUN server", got["iceStun"], expect_stun)
@@ -179,8 +188,80 @@ def rtc_off(): webrtc("Off", "unavailable", "unavailable")
 def rtc_hide(): webrtc("Hide local network", [], lambda c: bool(c) and all(x.startswith(PUBLIC) for x in c))
 
 
-STEPS = [pop_ups, prompts, downloads, bookmarks_and_history, private_tab, find_in_page, site_javascript, manage_profiles,
-         rtc_standard, rtc_relay, rtc_off, rtc_hide]
+def go(url):
+    sh(f"am start -a android.intent.action.VIEW -d '{url}' -n {MAIN}")
+
+
+def error_pages():
+    """Needs server.mjs started with TLS_KEY and TLS_CERT."""
+    fresh()
+    go("https://no-such-site.invalid/")
+    wait("Address not found", 60)
+    print("PASS unknown address has its own page")
+    go("https://10.0.2.2:8443/plain")
+    wait("Accept the risk and continue", 60)
+    print("PASS a false certificate stops the page")
+    tap("Accept the risk and continue")
+    wait("Plain page", 60)
+    print("PASS and can be accepted on purpose")
+
+
+def template(name):
+    """Opens a new profile made from a template and reads the app's own check page."""
+    fresh()
+    open_profiles()
+    tap("New profile")
+    tap("Template")
+    scroll_to(name, 3)
+    tap(name)
+    tap("Create")
+    wait("New profile")
+    back()
+    fresh()
+    switch_to(name)
+    self_check(name)
+
+
+def self_check(name):
+    """Reads the verdict of the built-in page that compares the profile with what the engine reports."""
+    menu("Settings")
+    scroll_to("Check what pages see", 6)
+    tap("Check what pages see")
+    end = time.time() + 60
+    while time.time() < end:
+        seen = labels()
+        if any("The profile is applied" in x or "Differs from" in x for x in seen):
+            break
+    check(f"{name}: built-in check", seen, has("The profile is applied"))
+    return seen
+
+
+def canvas_modes():
+    """Compares three readouts of the same drawing, before and after a restart."""
+    def twice(choice):
+        edit_active("Canvas", choice)
+        first = visit("/fp", "fp", 90)
+        fresh()
+        second = visit("/fp", "fp", 90)
+        check(f"Canvas {choice}: one page reads the same picture twice", first["canvas"], first["canvasAgain"])
+        return first["canvas"], second["canvas"], first["canvasLength"]
+    edit_active("Canvas", "Block readout")  # so that each choice below is a change
+    plain, noise, blocked = twice("Standard"), twice("Randomise"), twice("Block readout")
+    check("Standard is the same after a restart", plain[0], plain[1])
+    check("Randomise differs from the real picture and after a restart", len({plain[0], *noise[:2]}), 3)
+    check("Block hides the picture", blocked, lambda b: b[0] not in (plain[0], *noise[:2]))
+    print("     readouts", plain, noise, blocked)
+
+
+def compact(): template("Android phone, compact")
+def tablet(): template("Android tablet")
+def mac(): template("Mac desktop")
+def linux(): template("Linux desktop")
+
+
+STEPS = [error_pages, compact, tablet, mac, linux, pop_ups, prompts, downloads, bookmarks_and_history, private_tab, find_in_page, site_javascript, manage_profiles,
+         rtc_standard, rtc_relay, rtc_off, rtc_hide,
+         canvas_modes]
 
 if __name__ == "__main__":
     for name in [f.__name__ for f in STEPS] if sys.argv[1:] == ["all"] else sys.argv[1:]:

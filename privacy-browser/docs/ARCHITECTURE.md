@@ -67,7 +67,7 @@ Changing the running engine would leave open pages and workers with a mixture of
 4. **App start** reads the stored id. Nothing is generated again.
 5. **Deleting** removes the profile's settings, website data, bookmarks, history and tabs. The active profile cannot be deleted.
 
-The canvas noise is the one value that is not constant: with **Randomise**, the engine draws a new key for each session and site. Choose **Standard** for a canvas that stays the same.
+The canvas noise is the one value that is not constant: with **Randomise** (the default), the engine draws a new key for each session and site. Choose **Standard** for a canvas that stays the same.
 
 ## Storage isolation
 

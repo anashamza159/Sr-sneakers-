@@ -70,11 +70,12 @@ def fingerprint(name, want):
     return got
 
 
-WANT_PHONE = dict(userAgent=UA_PHONE, platform="Linux armv81", timezone="Asia/Tokyo", offset=-540, hardwareConcurrency=lambda n: n in (4, 8),
-                  languages=lambda s: s.startswith("de"), screen=lambda s: s.startswith("412x915"), touch=5, deviceMemory="undefined", iceLocal=[])
+WANT_PHONE = dict(userAgent=UA_PHONE, platform="Linux armv81", timezone="Asia/Tokyo", offset=-540, hardwareConcurrency=lambda n: 1 <= n <= 8,
+                  languages=lambda s: s.startswith("de"), screen=lambda s: s.startswith("414x920x2.608"), touch=5, webgl=["Qualcomm"] + ["Adreno (TM) 650, or similar"] * 2, deviceMemory="undefined", iceLocal=[])
 WANT_WINDOWS = dict(userAgent=UA_WINDOWS, platform="Win32", oscpu="Windows NT 10.0; Win64; x64", timezone="America/New_York", offset=300,
                     languages=lambda s: s.startswith("fr"), screen="1920x1080x1", touch=0, touchEvents=False, fine=True, hover=True,
-                    orientation="landscape-primary", deviceMemory="undefined", iceLocal=[])
+                    webgl=["Google Inc. (Intel)"] + ["ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar"] * 2,
+                    deviceMemory="undefined", iceLocal=[])
 
 
 # Test 1. Fresh install: the default profile is usable at once

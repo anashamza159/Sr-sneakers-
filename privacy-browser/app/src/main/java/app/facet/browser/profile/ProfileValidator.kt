@@ -1,6 +1,8 @@
 package app.facet.browser.profile
 
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 enum class Severity { ERROR, WARNING }
 
@@ -33,7 +35,7 @@ fun validateProfileConfiguration(config: ProfileConfig, facts: DeviceFacts): Val
     fun warn(field: String, message: String) { issues += Issue(Severity.WARNING, field, message) }
 
     val os = config.identity?.let { checkIdentity(it, config, facts, ::error, ::warn) }
-    checkScreen(config, ::error)
+    checkScreen(config, ::error, ::warn)
     checkLanguages(config.languages, ::error, ::warn)
 
     config.timezone?.let { tz ->
@@ -57,7 +59,7 @@ fun validateProfileConfiguration(config: ProfileConfig, facts: DeviceFacts): Val
         }
     }
 
-    if (config.webGlMode == WebGlMode.OVERRIDE) checkGraphics(config, os, ::error)
+    if (config.webGlMode == WebGlMode.OVERRIDE) checkGraphics(config, os, ::error, ::warn)
 
     if (config.motionSensors && config.deviceClass == DeviceClass.DESKTOP) {
         warn("Motion sensors", "Desktop computers do not report motion. Turn sensors off for this profile.")
@@ -161,7 +163,7 @@ private fun osName(os: OsFamily) = when (os) {
     OsFamily.LINUX -> "Linux"
 }
 
-private fun checkScreen(config: ProfileConfig, error: (String, String) -> Unit) {
+private fun checkScreen(config: ProfileConfig, error: (String, String) -> Unit, warn: (String, String) -> Unit) {
     if (config.deviceClass == DeviceClass.DESKTOP && config.identity == null) {
         error("Device type", "A desktop profile needs a desktop user agent.")
     }
@@ -190,7 +192,15 @@ private fun checkScreen(config: ProfileConfig, error: (String, String) -> Unit) 
         }
     }
     if (ratio > 2.5) error("Screen", "The screen is too long and narrow to be a real device.")
+    val reported = engineRatio(s.pixelRatio)
+    if (abs(reported - s.pixelRatio) > 0.001) {
+        warn("Pixel ratio", String.format(
+            Locale.US, "The engine rounds this to %.4f, so pages will see %d×%d.", reported, (s.physicalWidth / reported).roundToInt(), (s.physicalHeight / reported).roundToInt()))
+    }
 }
+
+/** Gecko measures in sixtieths of a CSS pixel, so it can only use ratios of 60 divided by a whole number. */
+private fun engineRatio(ratio: Double) = 60.0 / (60.0 / ratio).roundToInt().coerceAtLeast(1)
 
 private fun checkLanguages(
     languages: List<String>,
@@ -210,7 +220,9 @@ private fun checkLanguages(
     }
 }
 
-private fun checkGraphics(config: ProfileConfig, os: OsFamily?, error: (String, String) -> Unit) {
+private fun checkGraphics(
+    config: ProfileConfig, os: OsFamily?, error: (String, String) -> Unit, warn: (String, String) -> Unit,
+) {
     val field = "WebGL"
     val vendor = config.webGlVendor
     val renderer = config.webGlRenderer
@@ -243,6 +255,9 @@ private fun checkGraphics(config: ProfileConfig, os: OsFamily?, error: (String, 
         "Direct3D" in renderer -> vendor.startsWith("Google Inc.")
         renderer.startsWith("Apple") -> vendor == "Apple"
         else -> true
+    }
+    if (ProfileTemplates.all.none { it.config.webGlRenderer == renderer }) {
+        warn(field, "The engine groups graphics chips into families, so pages may see another name. Check it under Settings, Check what pages see.")
     }
     if (!vendorOk) error(field, "Vendor \"$vendor\" does not make \"$renderer\".")
 }

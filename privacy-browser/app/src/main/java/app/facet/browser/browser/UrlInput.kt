@@ -28,5 +28,5 @@ object UrlInput {
             ?: url.substringAfter("://", "").substringBefore('/').substringBefore('?').substringBefore('#')
                 .substringAfterLast('@').substringBefore(':').lowercase()
 
-    fun display(url: String): String = host(url).removePrefix("www.").ifEmpty { url }
+    fun display(url: String): String = if (url.startsWith("resource://android/")) "Built-in page" else host(url).removePrefix("www.").ifEmpty { url }
 }

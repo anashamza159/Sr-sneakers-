@@ -16,8 +16,9 @@ import android.widget.TextView
 import app.facet.browser.ui.MainActivity
 
 /**
- * Runs in its own small process. It waits for the browser process to end and opens a new one,
- * so the next profile starts with an engine that has never seen the previous profile.
+ * Runs in its own small process. It waits while the old browser process writes cookies and
+ * storage to disk and ends, then opens a new one, so the next profile starts with an engine that
+ * has never seen the previous profile. A browser that does not end in time is stopped.
  */
 class RestartActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
@@ -37,17 +38,19 @@ class RestartActivity : Activity() {
                 setPadding(48, 40, 48, 0)
             })
         })
-        val pid = intent.getIntExtra(EXTRA_PID, 0)
-        if (pid > 0) Process.killProcess(pid)
-        openWhenGone(attemptsLeft = 50)
+        openWhenGone(attempt = 0)
     }
 
-    private fun openWhenGone(attemptsLeft: Int) {
+    private fun openWhenGone(attempt: Int) {
         val running = getSystemService(ActivityManager::class.java).runningAppProcesses.orEmpty()
         // The engine's own child processes are named "<package>:<name>" and end with their parent.
         val busy = running.any { it.processName.startsWith(packageName) && it.pid != Process.myPid() }
-        if (busy && attemptsLeft > 0) {
-            handler.postDelayed({ openWhenGone(attemptsLeft - 1) }, 100)
+        if (attempt == STOP_AFTER) {
+            val pid = intent.getIntExtra(EXTRA_PID, 0)
+            if (running.any { it.pid == pid }) Process.killProcess(pid)
+        }
+        if (busy && attempt < GIVE_UP_AFTER) {
+            handler.postDelayed({ openWhenGone(attempt + 1) }, 100)
             return
         }
         startActivity(
@@ -59,6 +62,9 @@ class RestartActivity : Activity() {
     }
 
     companion object {
+        // Counted in tenths of a second.
+        private const val STOP_AFTER = 80
+        private const val GIVE_UP_AFTER = 130
         private const val EXTRA_PID = "pid"
         private const val EXTRA_MESSAGE = "message"
 

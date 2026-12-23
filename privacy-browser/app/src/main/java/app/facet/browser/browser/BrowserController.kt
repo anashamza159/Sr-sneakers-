@@ -244,11 +244,11 @@ class BrowserController(
         if (wait) task.get()
     }
 
-    fun shutdown(done: () -> Unit) {
+    fun shutdown() {
         saveTabs(wait = true)
         downloads.cancelAll()
         tabs.forEach { it.session?.close(); it.session = null }
-        engine.shutdown(done)
+        engine.runtime.shutdown()
     }
 
     // Sessions

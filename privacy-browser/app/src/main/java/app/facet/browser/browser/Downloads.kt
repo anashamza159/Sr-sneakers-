@@ -133,7 +133,7 @@ class Downloads(private val context: Context, private val db: BrowserDatabase, p
         /** A page picks this name, so path separators and hidden-file dots are removed. */
         fun fileName(response: WebResponse): String {
             val guessed = URLUtil.guessFileName(response.uri, header(response, "Content-Disposition"), mimeOf(response))
-            return guessed.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trimStart('.', ' ').take(120).ifEmpty { "download" }
+            return guessed.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trimStart('.', ' ', '_').take(120).ifEmpty { "download" }
         }
 
         fun readableSize(bytes: Long): String = when {

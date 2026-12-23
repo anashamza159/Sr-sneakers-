@@ -27,13 +27,13 @@
 <div id="info"></div>
 <script>
 const expected = JSON.parse(decodeURIComponent(location.hash.slice(1)) || '{}');
-let bad = 0;
+const bad = [];
 function row(target, name, state, text) {
   const d = document.createElement('div'); d.className = 'row';
   const b = document.createElement('b'), n = document.createElement('span'), s = document.createElement('span'), t = document.createElement('div');
   n.textContent = name; s.textContent = { ok: 'Matches', bad: 'Differs', real: 'Real', info: '' }[state]; s.className = state; t.textContent = text;
   b.append(n, s); d.append(b, t); document.getElementById(target).append(d);
-  if (state === 'bad') bad++;
+  if (state === 'bad') bad.push(name);
 }
 function shared() {
   const o = Intl.DateTimeFormat().resolvedOptions();
@@ -48,22 +48,6 @@ function inWorker() {
       w.onerror = () => resolve(null);
     } catch (e) { resolve(null); }
   });
-}
-function canvasState() {
-  const draw = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 32; const x = c.getContext('2d');
-    x.fillStyle = 'rgb(120,60,200)'; x.fillRect(0, 0, 64, 32); return x.getImageData(0, 0, 64, 32).data; };
-  const d = draw(); let changed = 0, white = 0;
-  for (let i = 0; i < d.length; i += 4) {
-    if (d[i] !== 120 || d[i + 1] !== 60 || d[i + 2] !== 200) changed++;
-    if (d[i] === 255 && d[i + 1] === 255 && d[i + 2] === 255) white++;
-  }
-  // A single flat colour is not randomised by the engine, so a second, varied drawing is used too.
-  const v = document.createElement('canvas'); v.width = 64; v.height = 64; const g = v.getContext('2d');
-  const src = g.createImageData(64, 64); for (let i = 0; i < src.data.length; i++) src.data[i] = i % 4 === 3 ? 255 : (i * 37) % 251;
-  g.putImageData(src, 0, 0); const out = g.getImageData(0, 0, 64, 64).data; let noisy = 0;
-  for (let i = 0; i < out.length; i++) if (out[i] !== src.data[i]) noisy++;
-  if (white === d.length / 4 || noisy > out.length / 2) return 'BLOCK';
-  return changed || noisy ? 'RANDOMIZE' : 'STANDARD';
 }
 async function candidates(servers) {
   if (typeof RTCPeerConnection === 'undefined') return null;
@@ -80,16 +64,15 @@ async function candidates(servers) {
     pointer: matchMedia('(pointer: fine)').matches ? 'fine' : matchMedia('(pointer: coarse)').matches ? 'coarse' : 'none',
     screen: `${screen.width}x${screen.height}`, devicePixelRatio: Math.round(devicePixelRatio * 1000) / 1000,
     webglVendor: ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : 'unavailable',
-    webglRenderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unavailable', canvas: canvasState() };
+    webglRenderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unavailable' };
   const names = { userAgent: 'User agent', platform: 'Platform', oscpu: 'OS', appVersion: 'App version', languages: 'Languages',
     timezone: 'Time zone', screen: 'Screen', devicePixelRatio: 'Pixel ratio', maxTouchPoints: 'Touch points', pointer: 'Pointer',
-    hardwareConcurrency: 'Processor count', webglVendor: 'WebGL vendor', webglRenderer: 'WebGL renderer', canvas: 'Canvas readout' };
+    hardwareConcurrency: 'Processor count', webglVendor: 'WebGL vendor', webglRenderer: 'WebGL renderer' };
   for (const [key, name] of Object.entries(names)) {
     const want = expected[key], got = actual[key];
     const inW = worker && key in worker ? worker[key] : undefined;
     const splitWorker = inW !== undefined && String(inW) !== String(got);
-    // Firefox reports real graphics chips as a family: "<name>, or similar".
-    const same = String(got) === String(want) || (key === 'webglRenderer' && String(got) === want + ', or similar');
+    const same = String(got) === String(want);
     const state = splitWorker ? 'bad' : want === undefined ? 'real' : same ? 'ok' : 'bad';
     row('rows', name, state, String(got) + (state === 'bad' && want !== undefined ? ` (profile: ${want})` : '') + (splitWorker ? ` (in workers: ${inW})` : ''));
   }
@@ -107,13 +90,14 @@ async function candidates(servers) {
       : names2.length ? 'Masked with random .local names' : 'No local addresses offered');
   document.getElementById('stun').hidden = local === null;
 
+  row('info', 'Canvas readout', 'info', `${{ STANDARD: 'Standard', RANDOMIZE: 'Randomised', BLOCK: 'Blocked' }[expected.canvas] || 'Not set'}. The engine exempts built-in pages like this one, so it can only be tested on a website.`);
   row('info', 'Screen orientation', 'info', screen.orientation ? screen.orientation.type : 'not exposed');
   row('info', 'Device memory', 'info', navigator.deviceMemory === undefined ? 'Not exposed by this engine' : navigator.deviceMemory + ' GB');
   row('info', 'Languages used for formatting', 'info', Intl.DateTimeFormat().resolvedOptions().locale + ', ' + new Date().toString());
   if (gl) row('info', 'WebGL limits', 'info', `Largest texture ${gl.getParameter(gl.MAX_TEXTURE_SIZE)}, ${gl.getSupportedExtensions().length} extensions`);
   const v = document.getElementById('verdict');
-  v.textContent = bad ? `${bad} value${bad > 1 ? 's' : ''} differ from the profile` : 'The profile is applied';
-  document.title = 'Profile check: ' + (bad ? bad + ' differ' : 'applied');
+  v.textContent = bad.length ? 'Differs from the profile: ' + bad.join(', ') : 'The profile is applied';
+  document.title = 'Profile check: ' + (bad.length ? bad.length + ' differ' : 'applied');
 })();
 document.getElementById('stun').onclick = async e => {
   e.target.disabled = true; e.target.textContent = 'Testing…';

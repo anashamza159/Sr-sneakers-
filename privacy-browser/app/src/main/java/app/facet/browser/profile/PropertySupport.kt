@@ -19,7 +19,7 @@ object PropertySupport {
         PropertyInfo("Time zone", SupportCategory.CONFIGURABLE, "Date and Intl everywhere. It does not change your IP address."),
         PropertyInfo("Touch and pointer type", SupportCategory.CONFIGURABLE, "Follows the device type."),
         PropertyInfo("Processor count", SupportCategory.CONFIGURABLE, "Can be lowered, never raised above the real count."),
-        PropertyInfo("Graphics vendor and renderer", SupportCategory.CONFIGURABLE, "Names only. Limits, extensions and rendering stay real. Unknown names are reported as Generic Renderer."),
+        PropertyInfo("Graphics vendor and renderer", SupportCategory.CONFIGURABLE, "Names only, from the chip families the engine knows. Limits, extensions and rendering stay real."),
         PropertyInfo("Canvas readout", SupportCategory.PROTECTION, "Randomised or blocked."),
         PropertyInfo("WebRTC addresses", SupportCategory.PROTECTION, "Local addresses masked or hidden, relay only, or off."),
         PropertyInfo("Location", SupportCategory.PROTECTION, "Allowed per site or blocked. A made-up location is not supported."),

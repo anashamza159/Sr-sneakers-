@@ -93,6 +93,8 @@ class AppGraph(private val context: Context) {
     fun restart(message: String) {
         if (restarting) return
         restarting = true
-        browser.shutdown { RestartActivity.start(context, message) }
+        // First, because the engine ends this process by itself when it has shut down.
+        RestartActivity.start(context, message)
+        browser.shutdown()
     }
 }

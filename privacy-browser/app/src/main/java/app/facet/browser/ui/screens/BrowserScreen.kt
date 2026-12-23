@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -83,14 +84,17 @@ import app.facet.browser.AppGraph
 import app.facet.browser.browser.BrowserController
 import app.facet.browser.browser.BrowserTab
 import app.facet.browser.browser.UrlInput
+import app.facet.browser.profile.DeviceClass
 import app.facet.browser.profile.Profile
 import app.facet.browser.ui.MainActivity
 import app.facet.browser.ui.Navigator
 import app.facet.browser.ui.Screen
 import app.facet.browser.ui.components.ProfileBadge
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.mozilla.geckoview.GeckoView
+import kotlin.math.floor
 
 private enum class Sheet { MENU, PROFILES, SITE }
 
@@ -171,17 +175,28 @@ fun BrowserScreen(
     }
 }
 
+/** The narrowest layout the engine uses in desktop mode (browser.viewport.desktopWidth), in CSS pixels. */
+private const val DESKTOP_LAYOUT_WIDTH = 980.0
+
 /**
  * Shows the page. When the profile sets a screen size, the page area is limited to it: a window
- * wider or taller than its own screen would be an impossible combination.
+ * wider or taller than its own screen would be an impossible combination. On a narrow device a
+ * desktop page is zoomed out, which makes the window taller in CSS pixels, so its height is
+ * limited further.
  */
 @Composable
-private fun PageView(activity: MainActivity, tab: BrowserTab, profile: Profile) {
-    val session = tab.session
-    if (session == null) return
+private fun PageView(activity: MainActivity, tab: BrowserTab, profile: Profile) = BoxWithConstraints(
+    Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter,
+) {
+    val session = tab.session ?: return@BoxWithConstraints
     val screen = profile.config.screen
-    val limit = if (screen == null) Modifier else with(LocalDensity.current) {
-        Modifier.widthIn(max = screen.physicalWidth.toDp()).heightIn(max = screen.physicalHeight.toDp())
+    val limit = if (screen == null) Modifier else {
+        val width = minOf(constraints.maxWidth, screen.physicalWidth)
+        val zoomOut = if (profile.config.deviceClass != DeviceClass.DESKTOP) 1.0
+            else maxOf(1.0, DESKTOP_LAYOUT_WIDTH * screen.pixelRatio / width)
+        with(LocalDensity.current) {
+            Modifier.widthIn(max = width.toDp()).heightIn(max = floor(screen.physicalHeight / zoomOut).toInt().toDp())
+        }
     }
     AndroidView(
         factory = { context -> GeckoView(context).also { activity.geckoView = it } },
@@ -354,7 +369,14 @@ private fun FindBar(browser: BrowserController, onClose: () -> Unit) {
         if (text.isNotEmpty()) browser.findInPage(text, backwards) { current, total -> position = current to total }
     }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    LaunchedEffect(text) { if (text.isEmpty()) { position = 0 to 0; browser.stopFinding() } else find(false) }
+    LaunchedEffect(text) {
+        position = 0 to 0
+        if (text.isEmpty()) browser.stopFinding() else {
+            // Searching on every letter interrupts the engine's count of matches.
+            delay(300)
+            find(false)
+        }
+    }
     Row(
         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(start = 16.dp),
         verticalAlignment = Alignment.CenterVertically,

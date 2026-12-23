@@ -15,6 +15,9 @@ A profile changes what the browser *reports* and keeps website data apart. It do
 | Processor count | Can be lowered, not raised |
 | Device memory | Firefox's engine has no `navigator.deviceMemory`. There is nothing to set |
 | Location | Real location with permission, or blocked. A made-up position is not supported |
+| Screen orientation | Follows how you hold the device. A desktop profile held upright reports a 1920×1080 screen in portrait, which no real PC does. Hold the device sideways to avoid that |
+| Pixel ratio | The engine can only use 60 divided by a whole number, such as 2, 2.5, 2.6087 or 3. The editor warns when it would round yours |
+| Window size | A phone profile larger than this device's real screen leaves the page area smaller than the claimed screen |
 | Motion sensors | On or off |
 | Hardware identifiers | Not visible to websites. Android and other apps are unaffected |
 | Accounts | A site knows you by your account in any profile |

@@ -1,6 +1,8 @@
 // Local test site for the end-to-end run. No external service is involved.
 // HTTP on 8099, plus a small STUN responder on UDP 3478 that always answers 203.0.113.7.
 import http from 'node:http';
+import https from 'node:https';
+import fs from 'node:fs';
 import dgram from 'node:dgram';
 
 const reports = {};
@@ -50,11 +52,14 @@ const ice = async servers => { if (typeof RTCPeerConnection === 'undefined') ret
 const PROMPTS = `<h1>Prompts</h1><p id=o>none</p><button onclick="o.textContent='confirm '+confirm('Proceed?')">ask</button>
 <button onclick="window.open('/plain?popup')">popup</button><a href="/file" >file</a> <a href="mailto:a@b.c">mail</a>
 <button onclick="navigator.geolocation.getCurrentPosition(p=>o.textContent='geo ok',e=>o.textContent='geo denied '+e.code)">locate</button>
-<select><option>one</option><option>two</option></select><script>setTimeout(()=>{window.open('/plain?auto')},1500)</script><noscript>scripts are off</noscript>`;
+<select aria-label=pick onchange="o.textContent='picked '+value"><option>one</option><option>two</option></select><noscript>scripts are off</noscript>`;
+
+// Repeats, because the browser's message can vanish before a slow emulator has read the screen.
+const POPUP = `<h1>Pop-ups</h1><script>const t = setInterval(() => { if (window.open('/plain?auto')) clearInterval(t); }, 7000)</script>`;
 
 const page = body => `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>loading</title><body>${body}`;
 
-http.createServer((q, r) => {
+const site = (q, r) => {
   const path = q.url.split('?')[0];
   const send = (type, body, extra = {}) => { r.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', ...extra }); r.end(body); };
   if (q.method === 'POST' && path.startsWith('/report/')) {
@@ -64,6 +69,7 @@ http.createServer((q, r) => {
   else if (path === '/state') send('text/html', page(STATE));
   else if (path === '/fp') send('text/html', page(FP));
   else if (path === '/prompts') send('text/html', page(PROMPTS).replace('loading', 'Prompt page'));
+  else if (path === '/popup') send('text/html', page(POPUP));
   else if (path === '/plain') send('text/html', page('<h1>Plain page</h1>').replace('loading', 'Plain ' + (q.url.split('?')[1] || '')));
   else if (path === '/cookie') send('text/plain', q.headers.cookie || '');
   else if (path === '/headers') send('application/json', JSON.stringify({ userAgent: q.headers['user-agent'], acceptLanguage: q.headers['accept-language'], gpc: q.headers['sec-gpc'] }));
@@ -71,9 +77,13 @@ http.createServer((q, r) => {
   else if (path === '/sw.js') send('text/javascript', 'self.oninstall=()=>skipWaiting();self.onactivate=e=>e.waitUntil(clients.claim())');
   else if (path === '/file') send('application/octet-stream', Buffer.alloc(300000, 7), { 'content-disposition': 'attachment; filename="../../test file.bin"', 'content-length': '300000' });
   else { r.writeHead(404); r.end(); }
-}).listen(8099);
+};
+http.createServer(site).listen(Number(process.env.PORT || 8099));
+// Optional, for the certificate warning: TLS_KEY and TLS_CERT name a self-signed pair.
+if (process.env.TLS_KEY) https.createServer({ key: fs.readFileSync(process.env.TLS_KEY), cert: fs.readFileSync(process.env.TLS_CERT) }, site).listen(8443);
 
-dgram.createSocket('udp4').on('message', function (m, from) {
+// A second copy for a second device sets PORT and shares the first one's STUN responder.
+if (!process.env.PORT) dgram.createSocket('udp4').on('message', function (m, from) {
   if (m.length < 20 || m.readUInt16BE(0) !== 1) return;
   const out = Buffer.alloc(32); out.writeUInt16BE(0x0101, 0); out.writeUInt16BE(12, 2); m.copy(out, 4, 4, 20);
   out.writeUInt16BE(0x0020, 20); out.writeUInt16BE(8, 22); out[25] = 1; out.writeUInt16BE(from.port ^ 0x2112, 26);

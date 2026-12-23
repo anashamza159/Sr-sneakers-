@@ -8,6 +8,8 @@ data class ProfileTemplate(
 )
 
 /**
+ * WebGL names end in ", or similar" because that is how Firefox itself reports graphics chips.
+ *
  * Each template is one complete, coherent configuration. Every template is a Firefox build,
  * because the engine underneath is Firefox's: its network handshake, JavaScript behaviour and
  * feature set would contradict any other browser name.
@@ -47,11 +49,11 @@ object ProfileTemplates {
         ),
         ProfileTemplate(
             "android-phone", "Android phone",
-            "Firefox for Android 15 on a 412×915 phone",
+            "Firefox for Android 15 on a 1080×2400 phone (414×920)",
             ProfileConfig(
                 "android-phone", DeviceClass.PHONE, androidIdentity(15, true),
-                ScreenSpec(412, 915, 2.625), hardwareConcurrency = 8,
-                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Qualcomm", webGlRenderer = "Adreno (TM) 650",
+                ScreenSpec(414, 920, 2.6087), hardwareConcurrency = 8,
+                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Qualcomm", webGlRenderer = "Adreno (TM) 650, or similar",
             ),
         ),
         ProfileTemplate(
@@ -60,7 +62,7 @@ object ProfileTemplates {
             ProfileConfig(
                 "android-compact", DeviceClass.PHONE, androidIdentity(14, true),
                 ScreenSpec(360, 800, 3.0), hardwareConcurrency = 8,
-                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "ARM", webGlRenderer = "Mali-G72",
+                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "ARM", webGlRenderer = "Mali-G72, or similar",
             ),
         ),
         ProfileTemplate(
@@ -69,7 +71,7 @@ object ProfileTemplates {
             ProfileConfig(
                 "android-tablet", DeviceClass.TABLET, androidIdentity(14, false),
                 ScreenSpec(800, 1280, 2.0), hardwareConcurrency = 8,
-                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Qualcomm", webGlRenderer = "Adreno (TM) 650",
+                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Qualcomm", webGlRenderer = "Adreno (TM) 650, or similar",
             ),
         ),
         ProfileTemplate(
@@ -79,7 +81,7 @@ object ProfileTemplates {
                 "desktop-windows", DeviceClass.DESKTOP, windows,
                 ScreenSpec(1920, 1080, 1.0), hardwareConcurrency = 8, motionSensors = false,
                 webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Google Inc. (Intel)",
-                webGlRenderer = "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0)",
+                webGlRenderer = "ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar",
             ),
         ),
         ProfileTemplate(
@@ -88,7 +90,7 @@ object ProfileTemplates {
             ProfileConfig(
                 "desktop-mac", DeviceClass.DESKTOP, mac,
                 ScreenSpec(1440, 900, 2.0), hardwareConcurrency = 8, motionSensors = false,
-                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Apple", webGlRenderer = "Apple M1",
+                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Apple", webGlRenderer = "Apple M1, or similar",
             ),
         ),
         ProfileTemplate(
@@ -98,7 +100,7 @@ object ProfileTemplates {
                 "desktop-linux", DeviceClass.DESKTOP, linux,
                 ScreenSpec(1920, 1080, 1.0), hardwareConcurrency = 8, motionSensors = false,
                 webGlMode = WebGlMode.OVERRIDE, webGlVendor = "Intel",
-                webGlRenderer = "Mesa Intel(R) HD Graphics",
+                webGlRenderer = "Intel(R) HD Graphics 400, or similar",
             ),
         ),
     )

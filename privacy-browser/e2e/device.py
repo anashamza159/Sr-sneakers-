@@ -1,5 +1,5 @@
 """Drives the installed app through adb the way a person would: it reads the screen and taps."""
-import json, re, subprocess, time, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, subprocess, time, urllib.request, xml.etree.ElementTree as ET
 
 PKG = "app.facet.browser"
 MAIN = f"{PKG}/.ui.MainActivity"
@@ -59,7 +59,7 @@ def scroll_to(label, swipes=8, contains=False):
 
 
 def reports():
-    return json.load(urllib.request.urlopen(SITE + "/reports"))
+    return json.load(urllib.request.urlopen(f"http://localhost:{os.environ.get('PORT', 8099)}/reports"))
 
 
 def visit(path, kind, seconds=60):

@@ -1,9 +1,7 @@
 package app.facet.browser.engine
 
 import android.content.Context
-import android.os.Handler
 import android.os.LocaleList
-import android.os.Looper
 import app.facet.browser.data.AppSettings
 import app.facet.browser.data.CookiePolicy
 import app.facet.browser.data.HttpsMode
@@ -131,21 +129,6 @@ class Engine(
         }
     }
 
-    /** Stops the engine so cookies and storage reach the disk, then calls [done] exactly once. */
-    fun shutdown(done: () -> Unit) {
-        val main = Handler(Looper.getMainLooper())
-        var finished = false
-        val finish = Runnable {
-            if (!finished) {
-                finished = true
-                done()
-            }
-        }
-        runtime.delegate = GeckoRuntime.Delegate { main.post(finish) }
-        runtime.shutdown()
-        main.postDelayed(finish, SHUTDOWN_LIMIT_MS)
-    }
-
     private fun cookieBehavior(policy: CookiePolicy) = when (policy) {
         CookiePolicy.ISOLATE -> ContentBlocking.CookieBehavior.ACCEPT_FIRST_PARTY_AND_ISOLATE_OTHERS
         CookiePolicy.BLOCK_THIRD_PARTY -> ContentBlocking.CookieBehavior.ACCEPT_FIRST_PARTY
@@ -154,7 +137,6 @@ class Engine(
     }
 
     companion object {
-        private const val SHUTDOWN_LIMIT_MS = 6_000L
         val VERSION: String = GeckoBuild.MOZILLA_VERSION
         val MAJOR_VERSION: Int = VERSION.substringBefore('.').toInt()
     }
