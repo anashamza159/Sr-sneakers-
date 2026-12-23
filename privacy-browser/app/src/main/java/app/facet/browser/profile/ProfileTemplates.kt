@@ -62,7 +62,7 @@ object ProfileTemplates {
             ProfileConfig(
                 "android-compact", DeviceClass.PHONE, androidIdentity(14, true),
                 ScreenSpec(360, 800, 3.0), hardwareConcurrency = 8,
-                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "ARM", webGlRenderer = "Mali-G72, or similar",
+                webGlMode = WebGlMode.OVERRIDE, webGlVendor = "ARM", webGlRenderer = "Mali-G51, or similar",
             ),
         ),
         ProfileTemplate(

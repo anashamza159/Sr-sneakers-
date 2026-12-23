@@ -243,7 +243,8 @@ def canvas_modes():
         first = visit("/fp", "fp", 90)
         fresh()
         second = visit("/fp", "fp", 90)
-        check(f"Canvas {choice}: one page reads the same picture twice", first["canvas"], first["canvasAgain"])
+        if choice != "Block readout":  # which returns different random data every time
+            check(f"Canvas {choice}: one page reads the same picture twice", first["canvas"], first["canvasAgain"])
         return first["canvas"], second["canvas"], first["canvasLength"]
     edit_active("Canvas", "Block readout")  # so that each choice below is a change
     plain, noise, blocked = twice("Standard"), twice("Randomise"), twice("Block readout")
@@ -259,9 +260,40 @@ def mac(): template("Mac desktop")
 def linux(): template("Linux desktop")
 
 
+def reset_profile():
+    """Resets the active profile: real values again, website data untouched."""
+    fresh()
+    name = wait("Current profile: ", contains=True)["content-desc"].removeprefix("Current profile: ")
+    open_profiles()
+    scroll_to(f"More actions for {name}")
+    tap(f"More actions for {name}")
+    tap("Reset to default")
+    wait(f"Reset {name}?")
+    old = pid()
+    tap("Reset")
+    end = time.time() + 60
+    while pid() in ("", old) and time.time() < end:
+        time.sleep(1)
+    wait("Menu", 60)
+    got = visit("/fp", "fp", 90)
+    check("reset brings back the real user agent", got["userAgent"], lambda u: "Android" in u and "Tablet" not in u)
+    check("reset brings back the real screen", got["screen"], lambda x: not x.startswith("800x1280"))
+
+
+def light_theme():
+    fresh()
+    menu("Settings")
+    scroll_to("Theme", 6)
+    tap("Theme")
+    tap("Light")
+    wait("Theme")
+    seen = labels()
+    check("theme shows the choice", seen, has("Light"))
+
+
 STEPS = [error_pages, compact, tablet, mac, linux, pop_ups, prompts, downloads, bookmarks_and_history, private_tab, find_in_page, site_javascript, manage_profiles,
          rtc_standard, rtc_relay, rtc_off, rtc_hide,
-         canvas_modes]
+         canvas_modes, reset_profile, light_theme]
 
 if __name__ == "__main__":
     for name in [f.__name__ for f in STEPS] if sys.argv[1:] == ["all"] else sys.argv[1:]:

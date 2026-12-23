@@ -13,9 +13,9 @@ enum class WebGlMode(val label: String, val detail: String) {
 }
 
 enum class CanvasMode(val label: String, val detail: String) {
-    STANDARD("Standard", "No extra protection"),
+    STANDARD("Standard", "No protection. The same picture on every visit, so sites can recognise it"),
     RANDOMIZE("Randomise", "Adds slight noise to canvas readouts, with a new key each session and site"),
-    BLOCK("Block readout", "Pages can draw but read back blank data. Some editors break"),
+    BLOCK("Block readout", "Pages can draw but read back meaningless data. Some editors break"),
 }
 
 enum class WebRtcPolicy(val label: String, val detail: String) {

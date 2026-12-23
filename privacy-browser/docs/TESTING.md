@@ -2,6 +2,8 @@
 
 All tests ran on the signed, shrunk release build for x86_64, on two Android emulators: Android 11 and Android 14. The ARM64 APK comes from the same sources. **It was built and its signature checked, but it has not been run on a real phone**, because none was available.
 
+The acceptance tests passed on both versions. Of the other controls, the WebRTC modes, private tabs and per-site JavaScript were tested on Android 14 only, and the check page for the templates, error pages, themes and profile management on Android 11 only. Fixes were made between runs: the last two (stable Standard canvas, one WebGL name) were followed by tests of the parts they touch, not by a second full run.
+
 ## Run them
 
 ```bash
@@ -40,6 +42,7 @@ The scripts use the app as a person would: they read the screen, tap, and compar
 | JavaScript off for one site | Pass |
 | Unknown address page, certificate warning | Pass |
 | Duplicate, rename and delete a profile | Pass |
+| Reset the active profile, light theme | Pass |
 | Canvas: Standard is stable, Randomise and Block hide the real picture | Pass |
 
 ## Found and fixed by these tests
@@ -49,6 +52,7 @@ The scripts use the app as a person would: they read the screen, tap, and compar
 - The engine rounds pixel ratios. Templates now use exact values, and the editor warns about others.
 - A desktop page on a narrow phone reported a window taller than its screen.
 - Find in page did not count matches.
+- A "Standard" canvas still had noise from a second protection layer in the engine, so it changed after a restart.
 
 ## Check on your phone
 
@@ -57,4 +61,4 @@ The scripts use the app as a person would: they read the screen, tap, and compar
 3. With your VPN on, open <https://browserleaks.com/webrtc> and <https://ipleak.net>. Only the VPN's address may appear.
 4. Repeat step 3 after switching profile.
 
-Not tested: camera and microphone, protected video, very large downloads, battery use, and long sessions.
+Not tested: HTTPS-only page, camera and microphone, protected video, very large downloads, battery use, and long sessions.

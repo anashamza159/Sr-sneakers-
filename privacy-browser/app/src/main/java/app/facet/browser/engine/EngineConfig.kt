@@ -68,6 +68,8 @@ class EngineConfig(val prefs: Map<String, Any>, val env: Map<String, String>) {
             when (config.canvasMode) {
                 CanvasMode.STANDARD -> {
                     prefs["privacy.fingerprintingProtection"] = false
+                    // The engine also has a baseline layer that is always on and adds canvas noise.
+                    prefs["privacy.baselineFingerprintingProtection.overrides"] = "-CanvasRandomization,-EfficientCanvasRandomization"
                 }
                 CanvasMode.RANDOMIZE -> {
                     prefs["privacy.fingerprintingProtection"] = true

@@ -9,7 +9,8 @@ A profile changes what the browser *reports* and keeps website data apart. It do
 | HTTP/2 and HTTP/3 behaviour, header order | Firefox's own, identical in every profile |
 | TCP/IP behaviour | Android's kernel. A site can notice that a "Windows" profile sends Android-style packets |
 | Engine behaviour | Always Firefox 162. That is why templates only offer Firefox identities. A Chrome or Safari name would contradict the engine, so the validator rejects it |
-| Graphics | Vendor and renderer *names* can be set. Limits, extensions, pixels and speed stay those of the real chip |
+| Graphics | Vendor and renderer *names* can be set. Limits, extensions, pixels and speed stay those of the real chip. The engine groups chips into families, so a name outside its list appears as another one or as "Generic Renderer". The templates use names from the list |
+| Canvas | "Randomise" adds noise with a new key for each session and site, so it cannot stay the same after a restart. "Standard" stays the same because it is the real picture, which sites can recognise. "Block readout" returns random data |
 | Fonts | The phone's fonts can be measured. A desktop profile still has Android's fonts |
 | Audio processing | Real |
 | Processor count | Can be lowered, not raised |
