@@ -3,6 +3,7 @@
     python3 controls.py prompts            one step
     python3 controls.py all                every step (about 20 minutes on an emulator without KVM)
 """
+import os
 import subprocess, sys, time
 import scenarios
 from scenarios import check, state, open_profiles
@@ -206,6 +207,23 @@ def error_pages():
     print("PASS and can be accepted on purpose")
 
 
+def https_only():
+    """HTTPS only stops a site without encryption until the user agrees. Needs an `adb root` device."""
+    # The engine exempts localhost and local addresses, so the test needs a site with a real name.
+    sh("cp /system/etc/hosts /data/local/tmp/hosts; echo '127.0.0.1 plain.example.com' >> /data/local/tmp/hosts; "
+       "chmod 644 /data/local/tmp/hosts; chcon u:object_r:system_file:s0 /data/local/tmp/hosts; mount --bind /data/local/tmp/hosts /system/etc/hosts")
+    try:
+        fresh()
+        go("http://plain.example.com:8099/plain")
+        wait("No secure version of this site", 90)
+        print("PASS HTTPS only stops a site without encryption")
+        tap("Continue without encryption")
+        wait("Plain page", 60)
+        print("PASS and opens it when the user agrees")
+    finally:
+        sh("umount /system/etc/hosts")
+
+
 def template(name):
     """Opens a new profile made from a template and reads the app's own check page."""
     fresh()
@@ -293,7 +311,7 @@ def light_theme():
 
 STEPS = [error_pages, compact, tablet, mac, linux, pop_ups, prompts, downloads, bookmarks_and_history, private_tab, find_in_page, site_javascript, manage_profiles,
          rtc_standard, rtc_relay, rtc_off, rtc_hide,
-         canvas_modes, reset_profile, light_theme]
+         canvas_modes, reset_profile, light_theme, https_only]
 
 if __name__ == "__main__":
     for name in [f.__name__ for f in STEPS] if sys.argv[1:] == ["all"] else sys.argv[1:]:
