@@ -57,6 +57,7 @@ then commit and push (see SKILL.md, step 7).
 - Supplier photos are often mirrored (PREDATOR / HYPERFAST read backwards on predator-elite-ft-fg, -copia, f50-hyperfast-elite-ll-ag-1 image 0): zoom in on the text and mirror them back (packs_post.py index "0m"). _(2026-12-26)_
 - White boots on white photos can lose the upper in rembg: check the cutout, try other gallery images or the same boot under another handle (nike-tiempo-13 is 1400 px, nike-tiempo-5 only 155 px). _(2026-12-26)_
 - shoot.js: kicksor.com never reaches networkidle, wait for domcontentloaded. _(2026-12-26)_
+- When the reference uses campaign photos, do not paste cutouts on gradients (user: looks like photoshop): make AI scenes from the real product photos. Canva generate-image made 1 image then errored (probably the AI allowance); Hugging Face Spaces anonymous quota was exhausted. Free fallback: give the user 5 ready 2x2 layouts + prompts for the Gemini app. scripts/ai_scene.py (spec ai_scenes_packs.json) is written but has NOT produced an image yet: needs HF_TOKEN. _(2026-12-26)_
 
 ## AI video (Canva connector)
 - get-video-production-guide -> pick the guide (unboxing-faceless for hands-only) -> upload the real product photo with
