@@ -41,6 +41,18 @@ def pack_slide(cat, s, out, size):
         d.text((W / 2, H * .962), price_str(ps.pop()), font=inter("Bold", int(W * .04)), fill="white", anchor="mm", stroke_width=5, stroke_fill="black")
     cv.save(out, quality=95)
 
+def ai_slide(cat, s, out, size):
+    """Finished AI picture (WORK/ai/<file>) + caption, price of the listed products, optional logo on the cover."""
+    im = Image.open(os.path.join(WORK, "ai", s["ai"])).convert("RGB"); W, H = size; k = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); x, y = (im.width - W) // 2, (im.height - H) // 2
+    cv = im.crop((x, y, x + W, y + H))
+    if s.get("logo"): logo(cv, W / 2, H * .09, W * .3, light=True)
+    title(cv, s["title"], H * s["ty"] if "ty" in s else H / 2 - (len(s["title"]) - 1) * W * .04, int(W * s.get("ts", .07)), s.get("emoji", ()))
+    ps = {prod(cat, h)["price"] for h in s.get("products", [])}
+    if len(ps) == 1:
+        ImageDraw.Draw(cv).text((W / 2, H * .962), price_str(ps.pop()), font=inter("Bold", int(W * .04)), fill="white", anchor="mm", stroke_width=5, stroke_fill="black")
+    cv.save(out, quality=95)
+
 def cover(cat, s, out, size):
     W, H = size; cv = backdrop(W, H, *s["bg"], floor=False)
     logo(cv, W / 2, H * .09, W * .3, light=True)
@@ -51,7 +63,9 @@ if __name__ == "__main__":
     spec = json.load(open(sys.argv[1])); cat = catalog(); O = os.path.join(WORK, spec["out"]); os.makedirs(O, exist_ok=True); size = tuple(spec["size"])
     for i, s in enumerate(spec["slides"]):
         o = f"{O}/slide{i + 1}.jpg"
-        if "boots" in s: cover(cat, s, o, size)
+        if "ai" in s and not os.path.exists(os.path.join(WORK, "ai", s["ai"])): print("missing AI picture", s["ai"]); continue
+        if "ai" in s: ai_slide(cat, s, o, size)
+        elif "boots" in s: cover(cat, s, o, size)
         elif "cells" in s: pack_slide(cat, s, o, size)
         elif os.path.exists(os.path.join(WORK, "shots", s["store"])): store_slide(os.path.join(WORK, "shots", s["store"]), o, size)
         else: print("missing store screenshot"); continue

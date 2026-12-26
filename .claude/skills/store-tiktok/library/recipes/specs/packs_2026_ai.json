@@ -1,0 +1,7 @@
+{"out": "out_ai", "size": [1200, 1600], "slides": [
+ {"ai": "1_cover.jpg", "logo": true, "title": ["Top 4 boot releases of 2026"], "ts": 0.083, "ty": 0.24, "emoji": ["1f4ab","1f525","1f60d"]},
+ {"ai": "2_green.jpg", "title": ["Adidas “Final Rush Pack”"], "products": ["f50-elite-fg-2","predator-elite-ft-fg-copia"]},
+ {"ai": "3_brick.jpg", "title": ["Nike “Break ‘em Pack”"], "products": ["nike-tiempo-13","phantom-6-low-elite-fg-pro","nike-mercurial-vapor-17-elite-se-3","phantom-6-low-elite-fg-2"]},
+ {"ai": "4_chrome.jpg", "title": ["Nike “Attack Pack”"], "products": ["phantom-gx-fg-elite-1","mercurial-vapor-fg-elite-28","mercurial-superfly-fg-elite-31","nike-phantom-gx-fg-elite-3582"]},
+ {"ai": "5_pink.jpg", "title": ["Adidas “Road to Glory 26", "Pack”"], "products": ["f50-hyperfast-elite-ll-ag-1","predator-elite-ft-fg"]},
+ {"store": "search_q_elite_type_product.png"}]}
