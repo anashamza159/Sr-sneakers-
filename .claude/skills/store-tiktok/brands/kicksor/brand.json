@@ -1,0 +1,21 @@
+{
+  "name": "KICKSOR",
+  "domain": "kicksor.com",
+  "store_url": "https://kicksor.com",
+  "tiktok": "@kicksor_",
+  "bio": "Football boots for every player",
+  "boot_type": "Football Boots",
+  "accent": [
+    0,
+    0,
+    0
+  ],
+  "logo_dark": "assets/logo_dark.png",
+  "logo_light": "assets/logo_light.png",
+  "mark_dark": "assets/mark_dark.png",
+  "mark_light": "assets/mark_light.png",
+  "badge": "assets/badge.png",
+  "telegram_label": "KICKSOR",
+  "logo_note": "From the TikTok avatar: black italic K with a swoosh + KICKSOR wordmark (Inter Black Italic).",
+  "catalog_note": "product_type is Football Boots / Goalkeeper Gloves / Football Shirts. Boots €94,99, shirts €49,99. No Copa, Mizuno, New Balance boots; no Brazil shirt."
+}

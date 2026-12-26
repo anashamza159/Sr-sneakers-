@@ -1,0 +1,43 @@
+{
+ "brand": "kicksor",
+ "ref": "$WORK/dl22",
+ "out": "$WORK/out22",
+ "size": [
+  1080,
+  1350
+ ],
+ "slides": [
+  {
+   "copy": 0
+  },
+  {
+   "grid": 1,
+   "picks": [
+    240,
+    445,
+    463,
+    230,
+    461,
+    438
+   ],
+   "cols": 2
+  },
+  {
+   "grid": 2,
+   "picks": [
+    555,
+    272,
+    267,
+    276,
+    253,
+    271
+   ],
+   "cols": 2
+  },
+  {
+   "store": "search_q_elite_type_product.png",
+   "text": "LINK IN BIO",
+   "emoji": "1f92b"
+  }
+ ]
+}
