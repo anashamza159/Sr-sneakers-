@@ -54,6 +54,9 @@ then commit and push (see SKILL.md, step 7).
 - rembg isnet-general-use with alpha remap (0 if v<110 else (v-110)*255/100) gives clean boot cutouts; product galleries
   often hold a photo with the boot above its sole (index 2 or 3): great for soleplate slides.
 - Captions: TikTokSans white with black stroke (tt_text auto-shrinks). Store labels: Montserrat / Jost like the reference.
+- Supplier photos are often mirrored (PREDATOR / HYPERFAST read backwards on predator-elite-ft-fg, -copia, f50-hyperfast-elite-ll-ag-1 image 0): zoom in on the text and mirror them back (packs_post.py index "0m"). _(2026-12-26)_
+- White boots on white photos can lose the upper in rembg: check the cutout, try other gallery images or the same boot under another handle (nike-tiempo-13 is 1400 px, nike-tiempo-5 only 155 px). _(2026-12-26)_
+- shoot.js: kicksor.com never reaches networkidle, wait for domcontentloaded. _(2026-12-26)_
 
 ## AI video (Canva connector)
 - get-video-production-guide -> pick the guide (unboxing-faceless for hands-only) -> upload the real product photo with

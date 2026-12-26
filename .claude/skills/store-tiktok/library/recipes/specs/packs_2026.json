@@ -1,0 +1,12 @@
+{"out": "out1", "size": [1200, 1600], "slides": [
+ {"title": ["Top 4 boot releases of 2026"], "emoji": ["1f4ab","1f525","1f60d"], "ty": 0.5, "bg": [[236,110,170],[176,48,112]],
+  "boots": [["f50-hyperfast-elite-ll-ag-1","0m",32,0.5,0.30,0.72],["predator-elite-ft-fg","0m",-28,0.5,0.755,0.74]]},
+ {"title": ["Adidas “Final Rush Pack”"], "bg": [[44,120,100],[6,24,22]],
+  "cells": [["f50-elite-fg-2",3,0],["predator-elite-ft-fg-copia","0m",28],["predator-elite-ft-fg-copia",6,0],["f50-elite-fg-2",0,24]]},
+ {"title": ["Nike “Break ‘em Pack”"], "bg": [[128,116,104],[20,18,17]],
+  "cells": [["nike-tiempo-13",5,0],["phantom-6-low-elite-fg-pro",4,0],["nike-mercurial-vapor-17-elite-se-3",3,0],["phantom-6-low-elite-fg-2",0,24]]},
+ {"title": ["Nike “Attack Pack”"], "bg": [[70,90,235],[10,6,60]],
+  "cells": [["phantom-gx-fg-elite-1",0,-24],["mercurial-vapor-fg-elite-28",0,28],["mercurial-superfly-fg-elite-31",0,0],["nike-phantom-gx-fg-elite-3582",3,0]]},
+ {"title": ["Adidas “Road to Glory 26", "Pack”"], "bg": [[238,120,178],[150,36,96]],
+  "cells": [["f50-hyperfast-elite-ll-ag-1",4,0],["predator-elite-ft-fg","0m",30],["predator-elite-ft-fg",5,0],["f50-hyperfast-elite-ll-ag-1","0m",-24]]},
+ {"store": "search_q_elite_type_product.png"}]}

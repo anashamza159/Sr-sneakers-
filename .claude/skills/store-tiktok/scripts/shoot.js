@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
     userAgent: 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
   const p = await ctx.newPage();
   for (const path of list) {
-    await p.goto(store + path, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+    await p.goto(store + path, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
     await p.waitForTimeout(6000); await p.keyboard.press('Escape').catch(() => {});
     for (const sel of ['button[aria-label*="Close" i]', '[class*="popup"] [class*="close"]', 'button:has-text("No thanks")']) {
       const el = await p.$(sel); if (el) await el.click().catch(() => {});

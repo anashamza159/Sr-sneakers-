@@ -63,6 +63,7 @@ fonts `inter("Black", 80)`, `var_font("Montserrat"|"Jost", size, weight)`.
 | Emoji tier ranking (4 tiers × 6 toe-up boots) | `library/recipes/ranking.py` | |
 | Meme faces + boot & soleplate pairs | `library/recipes/meme_pairs.py` | |
 | "Top 5 Jerseys You Need" | `scripts/jerseys_post.py spec.json` | shirts: Kicksor only |
+| "Top N releases / packs" (cover + 2x2 grid per pack + store slide) | `scripts/packs_post.py spec.json` | example spec: packs_2026.json |
 | Unboxing / product video + end card + music | `scripts/unboxing.py spec.json` | keeps the reference's dimensions |
 | Trend videos (dear santa, full price, who's that, it's time, POV) | `scripts/trends.py [size]` | silent: user adds the trend sound |
 | Video with animated lyric text over a rebuilt background | `video.overlay_from_reference` | |
