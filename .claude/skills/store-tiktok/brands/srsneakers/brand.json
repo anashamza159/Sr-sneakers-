@@ -1,0 +1,17 @@
+{
+  "name": "SR SNEAKERS",
+  "domain": "srsneakers00.com",
+  "store_url": "https://srsneakers00.com",
+  "tiktok": "@sr.sneakers.00",
+  "bio": "Elite football boots",
+  "boot_type": "",
+  "accent": [17, 17, 17],
+  "logo_dark": "assets/logo_dark.png",
+  "logo_light": "assets/logo_light.png",
+  "mark_dark": "assets/mark_dark.png",
+  "mark_light": "assets/mark_light.png",
+  "badge": "assets/badge.png",
+  "telegram_label": "SR SNEAKERS",
+  "logo_note": "The store has no image logo: its header shows the wordmark SR.SNEAKERS.00 in Poppins Bold, rebuilt here.",
+  "catalog_note": "No product_type on this store, so boots() filters only by title. Most boots €94,99; some €79,99 / €74,99."
+}

@@ -1,0 +1,70 @@
+{
+ "brand": "kicksor or srsneakers (same handle in both stores)",
+ "video": "$WORK/yt/v.mkv",
+ "out": "$WORK/yt/k",
+ "product": "predator-elite-ft-fg",
+ "name": "PREDATOR ELITE FT FG",
+ "keep_audio": true,
+ "price_colour": [
+  220,
+  30,
+  50
+ ],
+ "segments": [
+  [
+   0.5,
+   2.5,
+   "Unboxing the|Predator Elite FT",
+   "1f534"
+  ],
+  [
+   13,
+   2.2
+  ],
+  [
+   26.5,
+   2
+  ],
+  [
+   30,
+   2.5,
+   "first look",
+   "1f440"
+  ],
+  [
+   46,
+   2.3
+  ],
+  [
+   69,
+   2.5,
+   "that soleplate",
+   "1f525"
+  ],
+  [
+   74,
+   2
+  ],
+  [
+   150,
+   2.3,
+   "weight check",
+   "2696_fe0f"
+  ],
+  [
+   208,
+   2.5,
+   "on feet",
+   "1f525"
+  ],
+  [
+   230,
+   2.5
+  ],
+  [
+   246,
+   2.5
+  ]
+ ],
+ "note": "times are for https://youtu.be/aBCgV29wHz0; pick new ones from fetch_video.py sheet.jpg for another video (skip sponsor slides!)"
+}

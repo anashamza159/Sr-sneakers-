@@ -1,14 +1,34 @@
-"""Shared helpers for the TikTok post/video skill. Brand comes from ../brand.json, so the same scripts serve every store.
-Work folder: env WORK (default ./tiktok_work). Run with `python3 -I`, adding the scripts folder to sys.path."""
+"""Shared helpers for the multi-brand TikTok skill.
+Brand: env BRAND = folder name in ../brands (kicksor, srsneakers, ...). Default kicksor.
+Work folder: env WORK (default ./tiktok_work/<brand>). Run with `python3 -I`, adding the scripts folder to sys.path."""
 import json, io, os, hashlib, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BRAND = json.load(open(os.path.join(SKILL, "brand.json")))
-A = os.path.join(SKILL, "assets") + "/"
-WORK = os.path.abspath(os.environ.get("WORK", "tiktok_work")); os.makedirs(WORK, exist_ok=True)
+BRAND_ID = os.environ.get("BRAND", "kicksor")
+BRAND_DIR = os.path.join(SKILL, "brands", BRAND_ID)
+if not os.path.isdir(BRAND_DIR): raise SystemExit(f"unknown BRAND={BRAND_ID}; choose one of {os.listdir(os.path.join(SKILL, 'brands'))}")
+BRAND = json.load(open(os.path.join(BRAND_DIR, "brand.json")))
+A = os.path.join(SKILL, "assets") + "/"          # shared fonts
+WORK = os.path.abspath(os.environ.get("WORK", os.path.join("tiktok_work", BRAND_ID))); os.makedirs(WORK, exist_ok=True)
 CC = os.path.join(WORK, "cutcache") + "/"; os.makedirs(CC, exist_ok=True)
 INTER = "/usr/share/fonts/opentype/inter/Inter-"; TT = A + "TikTokSans.ttf"
+_W = {"Thin": 100, "Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700, "ExtraBold": 800, "Black": 900}
+
+def inter(style, size):
+    """Inter font, e.g. inter("Black", 80) or inter("BoldItalic", 40). System OTFs when present, else the bundled variable font."""
+    f = INTER + style + ".otf"
+    if os.path.exists(f): return ImageFont.truetype(f, size)
+    v = ImageFont.truetype(A + "Inter.ttf", size)
+    try: v.set_variation_by_axes([14, _W.get(style.replace("Italic", "") or "Regular", 400)])
+    except Exception: pass
+    return v
+def var_font(name, size, weight):
+    """Bundled variable fonts: var_font("Montserrat", 30, 700), var_font("Jost", 34, 400)."""
+    f = ImageFont.truetype(A + name + ".ttf", size)
+    try: f.set_variation_by_axes([weight])
+    except Exception: pass
+    return f
 
 def catalog(refresh=False):
     """All products of the brand's Shopify store -> list of {h,t,price,cmp,img,type,vendor}. Cached in WORK/catalog.json."""
@@ -17,7 +37,11 @@ def catalog(refresh=False):
     out = []
     for pg in range(1, 20):
         u = f"{BRAND['store_url']}/products.json?limit=250&page={pg}"
-        ps = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60))["products"]
+        for tr in range(5):   # big pages sometimes arrive cut (IncompleteRead): retry
+            try: ps = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=90).read())["products"]; break
+            except Exception as e:
+                if tr == 4: raise
+                import time; time.sleep(2 + 3 * tr)
         if not ps: break
         for p in ps:
             v = p["variants"][0]
@@ -37,7 +61,11 @@ def max_discount(cat):
 
 def fetch_url(u, w=1000):
     u = u + ("&" if "?" in u else "?") + f"width={w}"
-    return Image.open(io.BytesIO(urllib.request.urlopen(u, timeout=60).read())).convert("RGB")
+    for tr in range(4):
+        try: return Image.open(io.BytesIO(urllib.request.urlopen(u, timeout=60).read())).convert("RGB")
+        except Exception:
+            if tr == 3: raise
+            import time; time.sleep(2 * (tr + 1))
 
 _RS = None
 def cutout_url(u, w=1000):
@@ -88,17 +116,30 @@ def tt_text(cv, text, cx, cy, size, emos=(), fill="white", stroke="black", sw=No
         e = emoji(c, es); cv.paste(e, (int(ex), int(cy - es / 2)), e); ex += es + g
 
 def logo(cv, cx, cy, width, light=False, kind="logo"):
-    """Paste the brand logo centred at (cx, cy). kind: logo (K + KICKSOR), mark (K only), badge (white circle with K,
-    like the TikTok avatar). light=True for dark backgrounds."""
+    """Paste the brand logo centred at (cx, cy). kind: logo (full wordmark), mark (short mark), badge (round avatar-style).
+    light=True for dark backgrounds."""
     key = "badge" if kind == "badge" else f"{kind}_{'light' if light else 'dark'}"
-    im = Image.open(os.path.join(SKILL, BRAND[key])).convert("RGBA")
+    im = Image.open(os.path.join(BRAND_DIR, BRAND[key])).convert("RGBA")
     im = im.resize((int(width), int(im.height * width / im.width)), Image.LANCZOS)
     cv.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im); return im.size
 
 def footer(cv, y=None, light=False, size=44):
     d = ImageDraw.Draw(cv); y = y or cv.height - 110
-    d.text((cv.width / 2, y), BRAND["domain"], font=ImageFont.truetype(INTER + "SemiBold.otf", size),
+    d.text((cv.width / 2, y), BRAND["domain"], font=inter("SemiBold", size),
            fill=("white" if light else (40, 40, 40)), anchor="mm")
+
+def prod(cat, x):
+    """A product by catalog index (int / "12") or by Shopify handle ("predator-elite-ft-fg-3"). Handles survive catalog
+    changes, indexes do not: store handles in specs and in learn.py records."""
+    if isinstance(x, int) or (isinstance(x, str) and x.isdigit()):
+        i = int(x)
+        if not 0 <= i < len(cat): raise SystemExit(f"product {x} not in the {BRAND_ID} catalog ({len(cat)} products)")
+        return cat[i]
+    for p in cat:
+        if p["h"] == x: return p
+    raise SystemExit(f"no product with handle {x} in the {BRAND_ID} catalog (catalog.json may be old: catalog(refresh=True))")
+
+def handles(cat, ks): return [cat[k]["h"] for k in ks]
 
 def boots(cat, kws=None, price=None, exclude=("tf", "futsal", "turf", " ic", "celebrating", "kids", "junior")):
     """Indexes of football boots, optionally filtered by title keywords / exact price."""

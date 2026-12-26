@@ -1,0 +1,43 @@
+{
+ "brand": "kicksor",
+ "out": "$WORK/out28",
+ "title": [
+  "Top 5 Jerseys",
+  "You Need"
+ ],
+ "title_emojis": [
+  "1f525"
+ ],
+ "cover": [
+  59,
+  2
+ ],
+ "shirts": [
+  [
+   42,
+   "Argentina 2026 x Messi|Authentic Shirt"
+  ],
+  [
+   59,
+   "Spain 2026 Authentic|Home Shirt"
+  ],
+  [
+   46,
+   "Real Madrid 26/27|Authentic Third Shirt"
+  ],
+  [
+   53,
+   "Al Nassr 26/27 Home|Shirt Ronaldo 7"
+  ],
+  [
+   81,
+   "FC Barcelona x Kobe Bryant|26/27 Away Shirt"
+  ]
+ ],
+ "photos": [
+  0,
+  4,
+  1,
+  3
+ ]
+}
