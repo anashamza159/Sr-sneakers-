@@ -1,0 +1,126 @@
+{
+ "ref": "<dl dir of the reference>",
+ "out": "out2",
+ "slides": [
+  {
+   "name": "RED",
+   "c": [
+    237,
+    20,
+    30
+   ],
+   "sil": "black",
+   "divider": false,
+   "boots": [
+    "mercurial-superfly-fg-elite-15",
+    "f50-fg-7",
+    "mercurial-vapor-4",
+    "adidas-predator-fg-2766",
+    "mercurial-vapor-15",
+    "predator-fg-elite-6",
+    "nike-tiempo-10",
+    "f50-fg-elite-20"
+   ]
+  },
+  {
+   "name": "ORANGE",
+   "c": [
+    255,
+    122,
+    0
+   ],
+   "sil": "black",
+   "divider": false,
+   "boots": [
+    "mercurial-vapor-sg-elite-18",
+    "adidas-f50-fg-0366",
+    "mercurial-vapor",
+    "mercurial-vapor-fg-elite-52",
+    "hypervenom-x-15",
+    "predator-fg-2",
+    "puma-ultra-future-18",
+    "nike-tiempo-41"
+   ]
+  },
+  {
+   "name": "WHITE",
+   "c": [
+    255,
+    255,
+    255
+   ],
+   "sil": "black",
+   "divider": true,
+   "boots": [
+    "puma-ultra-future-8",
+    "adidas-predator-fg-elite-5966",
+    "f50-2",
+    "mercurial-vapor-fg-elite",
+    "nike-tiempo-34",
+    "mercurial-superfly-fg-elite-6",
+    "phantom-gx-fg-16",
+    "puma-ultra-ultimate-14"
+   ]
+  },
+  {
+   "name": "BLUE",
+   "c": [
+    0,
+    60,
+    255
+   ],
+   "sil": "black",
+   "divider": false,
+   "boots": [
+    "mercurial-vapor-fg-elite-6",
+    "f50-sg-elite-messi",
+    "nike-tiempo-copy-3",
+    "predator-fg-elite-5",
+    "mercurial-vapor-fg-elite-41",
+    "nike-phantom-gx-fg-9358",
+    "puma-ultra-ultimate-6",
+    "puma-ultra-future-20"
+   ]
+  },
+  {
+   "name": "PINK",
+   "c": [
+    255,
+    105,
+    180
+   ],
+   "sil": "black",
+   "divider": false,
+   "boots": [
+    "mercurial-superfly-fg-elite-17",
+    "nike-tiempo-1982",
+    "f50-fg-elite-13",
+    "predator-fg-17",
+    "phantom-high-6-elite-adults-firm-ground-football-boots",
+    "predator-fg-15",
+    "predator-fg-elite-2",
+    "f50-fg-elite-7"
+   ]
+  },
+  {
+   "name": "BLACK",
+   "c": [
+    0,
+    0,
+    0
+   ],
+   "sil": "white",
+   "divider": false,
+   "boots": [
+    "mercurial-superfly-fg-elite-cr7",
+    "f50-elite-fg-copia",
+    "puma-ultra-ultimate-8",
+    "mercurial-superfly-fg-elite-9",
+    "nike-tiempo-39",
+    "mercurial-vapor-fg-elite-26",
+    "f50-fg-elite-19",
+    "phantom-gx-fg-6"
+   ]
+  }
+ ]
+}
