@@ -60,7 +60,7 @@ fonts `inter("Black", 80)`, `var_font("Montserrat"|"Jost", size, weight)`.
 |---|---|---|
 | Brand / series grid ("ADIDAS BOOTS", "BEST BLACK CLEATS") | `scripts/grid_post.py spec.json` | slides = series logo header + 2/3-col grid with name + price, store slide "LINK IN BIO 🤫" |
 | "<COLOUR> BOOTS" (title + silhouette, adidas 2×4, Nike 2×4, wallet meme, store grid) | `scripts/colour_post.py spec.json` | |
-| Colour column (silhouette on a solid colour + 2x4 boots, no text) | `scripts/colour_column.py spec.json` | example spec: colour_column_2.json; about 110k views on KICKSOR |
+| Colour column (silhouette on a solid colour + 2x4 boots, then the SR-style store slide) | `scripts/colour_column.py spec.json` | example spec: colour_column_2.json; about 110k views on KICKSOR |
 | Emoji tier ranking (4 tiers × 6 toe-up boots) | `library/recipes/ranking.py` | |
 | Meme faces + boot & soleplate pairs | `library/recipes/meme_pairs.py` | |
 | "Top 5 Jerseys You Need" | `scripts/jerseys_post.py spec.json` | shirts: Kicksor only |
