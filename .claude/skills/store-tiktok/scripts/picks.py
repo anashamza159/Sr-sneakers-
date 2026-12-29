@@ -56,3 +56,33 @@ def vertical(p, j=0):
     r = cut(p, j); m = np.array(r.split()[3]) > 0; e = max(1, m.shape[1] // 7)
     hl = m[:, :e].any(1).sum(); hr = m[:, -e:].any(1).sum()
     r = r.rotate(-90 if hl < hr else 90, expand=True, resample=Image.BICUBIC); return r.crop(r.getbbox())
+
+def sole_index(p, tries=(2, 3, 4, 5)):
+    """Gallery index of the soleplate photo (boot seen from below): ONE compact convex piece (solidity ~0.9+), long,
+    no ankle collar, no studs sticking out of the outline. Returns None if no photo looks like a sole. Check on a sheet."""
+    from scipy.spatial import ConvexHull
+    from scipy import ndimage as ndi
+    best, bi = 0, None
+    for j in tries:
+        if j >= len(p["img"]): break
+        try: m = np.array(cut(p, j).split()[3].resize((240, 240 * cut(p, j).height // max(1, cut(p, j).width)))) > 60
+        except Exception: continue
+        h, w = m.shape
+        if h == 0 or w < h * 2.0: continue
+        lab, n = ndi.label(m); sz = ndi.sum(m, lab, range(1, n + 1)) if n else [0]
+        if n == 0 or (sorted(sz)[-2] if n > 1 else 0) > .08 * max(sz): continue            # two boots -> pair shot
+        ys, xs = np.nonzero(lab == np.argmax(sz) + 1)
+        try: hull = ConvexHull(np.c_[xs, ys]).volume
+        except Exception: continue
+        sol = len(xs) / hull
+        if sol > best: best, bi = sol, j
+    return bi if best > .86 else None
+def side_sole(p, angle=-22, sole=None, gap=.32):
+    """Boot side view over its soleplate, tilted, like the 'pair shots' fan pages use (side on top, sole behind)."""
+    s = sole if sole is not None else sole_index(p)
+    a = cut(p, 0); b = cut(p, s) if s is not None else None
+    W = a.width; cv = Image.new("RGBA", (int(W * 1.25), int(a.height * 2.6)), (0, 0, 0, 0))
+    if b is not None:
+        b = b.resize((int(W * .95), int(b.height * W * .95 / b.width)), Image.LANCZOS); cv.paste(b, (int(W * .02), int(a.height * (1 + gap) - b.height * .1)), b)
+    cv.paste(a, (int(W * .22), int(a.height * .45)), a)
+    r = cv.rotate(angle, expand=True, resample=Image.BICUBIC); return r.crop(r.getbbox())
