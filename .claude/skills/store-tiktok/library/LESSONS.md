@@ -18,6 +18,7 @@ then commit and push (see SKILL.md, step 7).
 - Delivery always to Telegram: album, the same files as documents (uncompressed), the sound, then the caption.
   Token and chat id come from the user each session (env TG_TOKEN / TG_CHAT); never write them into the skill.
 - The user wants posts that look real and premium; realistic AI video is OK when they ask, with TikTok's AI label.
+- Per-post language requests ('2 b espaniya, 2 b almaniya, 1 English'): translate every text on the slides + the caption; keep a song-lyric video in the song's language (lyrics must match the sound) and map the other languages to the posts that suit them (a reference already written in Spanish -> Spanish). Tell the user the mapping. _(2026-12-29)_
 
 ## Products and prices
 - Only real store products and prices. Boots are mostly €94,99 (SR also €79,99 / €74,99); KICKSOR shirts €49,99.
@@ -34,6 +35,7 @@ then commit and push (see SKILL.md, step 7).
   `predator-elite-ft-fg` in KICKSOR and SR. Use the same handle for both stores' end cards.
 - When the reference is one of SR's own posts with SR's own boots (GOLD / PINK BOOTS), re-making it as is would be a
   duplicate: change the colour (BLACK / BLUE BOOTS) and tell the user.
+- SR's own old posts may be recreated for KICKSOR (other store, other boots) and vice versa; only a same-store repeat needs a new angle. _(2026-12-29)_
 
 ## Getting references
 - tikwm needs a browser User-Agent (403 otherwise). fetch_post.py does it.
@@ -42,6 +44,7 @@ then commit and push (see SKILL.md, step 7).
 - YouTube may answer "Sign in to confirm you're not a bot": retry with another player client (fetch_video.py).
 - YouTube videos carry sponsor / end-screen slides: look at the timestamped sheet and skip them.
 - Footage from someone else's YouTube channel can get a copyright claim on TikTok: say so and suggest filming their own.
+- kicksor.com was redesigned (2026-12-29: 'BUILT FOR THE GAME' hero, new header). Take fresh screenshots each time; the catalog grew to ~800 products. _(2026-12-29)_
 
 ## Building
 - Look at a preview (scripts/preview.py, or the unboxing prev.jpg) before every send. Check text never covers the boot.
@@ -54,6 +57,8 @@ then commit and push (see SKILL.md, step 7).
 - rembg isnet-general-use with alpha remap (0 if v<110 else (v-110)*255/100) gives clean boot cutouts; product galleries
   often hold a photo with the boot above its sole (index 2 or 3): great for soleplate slides.
 - Captions: TikTokSans white with black stroke (tt_text auto-shrinks). Store labels: Montserrat / Jost like the reference.
+- Replacing products inside a photo/video background (boots on a tree): rembg mask alone misses dark or patterned parts -> add a colour mask (not needle-green, not beige) touching it; fill with texture shifted from unmasked places of the same region (tree hull vs background), not a blur; place each new boot by the rembg geometry and pick flip/tilt by best IoU. Recipe: library/recipes/<id>/build1.py. _(2026-12-29)_
+- Never leave a test or placeholder send line in a delivery command: one album went out with caption 'x' and had to be flagged. Send each post once, with its final caption. _(2026-12-29)_
 
 ## AI video (Canva connector)
 - get-video-production-guide -> pick the guide (unboxing-faceless for hands-only) -> upload the real product photo with

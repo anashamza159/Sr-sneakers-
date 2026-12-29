@@ -7,7 +7,12 @@ usage: BRAND=srsneakers WORK=... python3 -I colour_post.py spec.json
 spec = {"ref": "<dl dir of a GOLD/PINK BOOTS post: img0..img4>", "out": "<out dir>", "word": "BLACK",
         "c0": [250,250,250], "c1": [170,170,175],               # gradient centre / edge colour
         "adidas": [8 indexes], "nike": [8 indexes], "grid": [12 indexes],
-        "store_band": true}                                     # true: keep the reference's top band (caption + sticker) on slide 5
+        "store_band": true,                                     # true: keep the reference's top band (caption + sticker) on slide 5
+        # other languages (defaults = English reference):
+        "title": ["PINKE", "SCHUHE"],                           # slide-1 lines (default [word, "BOOTS"])
+        "wallet": {"text": "Mehr hab ich nicht", "emoji": "1f972", "box": [90, 190, 520, 300], "y": 245, "size": 50},
+                                                                # whites out box on the wallet slide, writes the caption there
+        "store_text": "kein Problem", "store_emoji": "1fae1"}
 Sizes follow the reference (1428x2176 slides, 1290x1502 store slide)."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from picks import *
@@ -35,14 +40,21 @@ if __name__ == "__main__":
     ADI = dark_alpha(Image.open(f"{K}/img1.jpg").convert("RGB").crop((520, 250, 900, 520)))
     NIK = dark_alpha(Image.open(f"{K}/img2.jpg").convert("RGB").crop((520, 250, 900, 520)))
     cv = radial(1428, 2176, c0, c1); d = ImageDraw.Draw(cv); f = inter("ExtraBold", 200)
-    for t, y in ((S["word"], 513), ("BOOTS", 737)): d.text((709, y), t, font=f, fill="black", anchor="mm", stroke_width=9, stroke_fill="white")
+    for t, y in zip(S.get("title", [S["word"], "BOOTS"]), (513, 737)):
+        ft = f; sz = 200
+        while d.textlength(t, font=ft) > 1300: sz -= 8; ft = inter("ExtraBold", sz)
+        d.text((709, y), t, font=ft, fill="black", anchor="mm", stroke_width=9, stroke_fill="white")
     cv.paste(SIL, (358, 855), SIL); cv.save(f"{O}/slide1.jpg", quality=95)
     for n, (lg, ks) in enumerate(((ADI, S["adidas"]), (NIK, S["nike"]))):
         cv = radial(1428, 2184, c0, c1); cv.paste(lg, (714 - lg.width // 2, 375 - lg.height // 2), lg)
         for i, k in enumerate(ks):
             r, c = divmod(i, 2); paste_c(cv, fit(cut(prod(cat, k)), 540, 230), [376, 1030][c], [802, 1126, 1462, 1788][r], shadow=.3, off=(0, 18), blur=12)
         cv.save(f"{O}/slide{n + 2}.jpg", quality=95)
-    Image.open(f"{K}/img3.jpg").convert("RGB").save(f"{O}/slide4.jpg", quality=95)
+    w4 = Image.open(f"{K}/img3.jpg").convert("RGB")
+    if S.get("wallet"):
+        wl = S["wallet"]; ImageDraw.Draw(w4).rectangle(wl["box"], fill=w4.getpixel((wl["box"][0], wl["box"][1])))
+        tt_text(w4, wl["text"], wl.get("cx", (wl["box"][0] + wl["box"][2]) // 2), wl["y"], wl.get("size", 50), emos=(wl["emoji"],) if wl.get("emoji") else (), sw=5)
+    w4.save(f"{O}/slide4.jpg", quality=95)
     J = var_font("Jost", 34, 400); JP = var_font("Jost", 26, 400)
     cv = Image.new("RGB", (1290, 1502), "white"); d = ImageDraw.Draw(cv)
     if S.get("store_band", True): cv.paste(Image.open(f"{K}/img4.jpg").convert("RGB").crop((0, 0, 1290, 300)), (0, 0)); rows = (310, 720, 1130)
@@ -53,5 +65,5 @@ if __name__ == "__main__":
         ls = wrap(d, prod(cat, k)["t"], J, 240)
         for j, l in enumerate(ls): d.text((x, y + 215 + j * 50), l, font=J, fill=(25, 25, 25), anchor="lm")
         d.text((x, y + 215 + len(ls) * 50), price_str(prod(cat, k)["price"]), font=JP, fill=(60, 60, 60), anchor="lm")
-    if not S.get("store_band", True): tt_text(cv, "no problem", 645, 735, 96, emos=("1fae1",))
+    if not S.get("store_band", True): tt_text(cv, S.get("store_text", "no problem"), 645, 735, 96, emos=(S.get("store_emoji", "1fae1"),))
     cv.save(f"{O}/slide5.jpg", quality=95); print("ok", O)

@@ -53,7 +53,8 @@ handles(cat, ks)                      # put HANDLES (not indexes) in specs/recor
 ```
 Cutouts `cut(p, j)` (rembg, cached), toe-up `vertical(p)`, place with `fit` + `paste_c`, captions `tt_text`,
 emoji `emoji("1f525", size)`, brand logo `logo(cv, cx, cy, w, light=False, kind="logo"|"mark"|"badge")`,
-fonts `inter("Black", 80)`, `var_font("Montserrat"|"Jost", size, weight)`.
+fonts `inter("Black", 80)`, `var_font("Montserrat"|"Jost", size, weight)`, and in assets/: Anton (condensed titles), Poppins SemiBold/Bold/LightItalic, TikTokSans.
+Languages: every on-slide text and the caption can be any language (colour_post.py takes `title`, `wallet`, `store_text`).
 
 ## 3. Build: ready templates (spec-driven; examples of each spec in library/recipes/specs/)
 | Format | Script | When |
@@ -66,6 +67,10 @@ fonts `inter("Black", 80)`, `var_font("Montserrat"|"Jost", size, weight)`.
 | Unboxing / product video + end card + music | `scripts/unboxing.py spec.json` | keeps the reference's dimensions |
 | Trend videos (dear santa, full price, who's that, it's time, POV) | `scripts/trends.py [size]` | silent: user adds the trend sound |
 | Video with animated lyric text over a rebuilt background | `video.overlay_from_reference` | |
+| Pack carousel (cover + per pack: side, sole, top, angle) | `library/recipes/p0023/build2.py` | "VAPOR 17 packs" |
+| Meme quotes over a 3×2 grid ("I don't like Pink 🤡") | `library/recipes/p0025/build4.py` | |
+| Timeline (3×6 cover + slides of 3 with "\| name · price") | `library/recipes/p0026/build5.py` | |
+| Video: swap products inside a static background, keep animated text + sound | `library/recipes/p0022/build1.py` | Christmas tree |
 | Anything else | write `$WORK/buildN.py` from the helpers | then save it as a recipe (step 7) |
 
 Rules (details and more in LESSONS.md):

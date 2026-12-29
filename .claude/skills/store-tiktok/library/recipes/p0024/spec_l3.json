@@ -1,0 +1,6 @@
+{"ref": "l3", "out": "out3", "word": "PINK", "c0": [252, 232, 248], "c1": [238, 170, 228],
+ "title": ["PINKE", "SCHUHE"],
+ "adidas": [519, 522, 342, 531, 277, 348, 349, 545], "nike": [442, 314, 434, 117, 453, 245, 246, 292],
+ "grid": [519, 342, 522, 277, 442, 117, 245, 292, 531, 348, 453, 246], "store_band": false,
+ "wallet": {"text": "Mehr hab ich nicht", "emoji": "1f972", "box": [95, 205, 412, 292], "y": 238, "size": 44, "cx": 300},
+ "store_text": "kein Problem", "store_emoji": "1fae1"}
