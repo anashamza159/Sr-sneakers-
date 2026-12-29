@@ -1,0 +1,54 @@
+BROWSER IDENTITY MANAGER - DIAGNOSTICS REPORT
+=============================================
+
+Created:  2026-12-29T13:27:03+00:00
+Profile:  Profile A
+System:   Linux 6.18.44-fc-v5796 (x86_64)
+Python:   3.12.3
+Selenium: 4.55.0
+Browser:  Chrome/Chromium 159.0.8154.112
+Overall:  PASS  (4.2 s)
+
+CHECKS
+------
+ 1. [PASS] Browser startup
+           Version 159.0.8154.112 started
+ 2. [PASS] Selenium connection
+           Commands are answered
+ 3. [PASS] Profile loading
+           Configuration of 'Profile A' loaded and validated
+           Note - os: pages will be told 'Windows', but the real system is Linux; fonts, GPU and network behaviour still reveal it
+ 4. [PASS] Profile persistence
+           Settings on disk are unchanged after a browser session
+ 5. [PASS] Browser configuration consistency
+           All 7 configured values are in effect
+ 6. [PASS] Timezone
+           UTC (real system value, not overridden)
+ 7. [PASS] Language
+           en-US, en (real system value, not overridden)
+ 8. [PASS] Screen resolution
+           1536x864 (as configured)
+ 9. [PASS] WebRTC configuration
+           Policy: Strict - no direct UDP (video calls may be slower or fail)
+           GREEN: No WebRTC IP exposure detected
+10. [PASS] Cookie persistence
+           Cookie survived closing the browser
+11. [PASS] LocalStorage persistence
+           localStorage survived closing the browser
+12. [PASS] Profile isolation
+           A second profile cannot see the first profile's cookie or localStorage
+13. [PASS] Browser restart behavior
+           Same configuration after restart; no processes left behind
+
+NETWORK PRIVACY
+---------------
+GREEN: No WebRTC IP exposure detected
+- The strict policy is active: WebRTC offered no address to websites.
+- This covers WebRTC only. Websites always see the address your connection uses; only a correctly configured VPN or proxy changes that.
+
+Network interfaces:
+- lo (up): 127.0.0.1
+- eth0 (up): 192.0.2.2
+
+Note: these checks cover JavaScript-visible settings, storage and WebRTC. TLS, TCP/IP,
+HTTP/2 and GPU characteristics cannot be changed or verified by this application.

@@ -1,0 +1,122 @@
+{
+  "overall": "PASS",
+  "created_at": "2026-12-29T13:27:03+00:00",
+  "profile": "Profile A",
+  "system": {
+    "System": "Linux 6.18.44-fc-v5796 (x86_64)",
+    "Python": "3.12.3",
+    "Selenium": "4.55.0",
+    "Browser": "Chrome/Chromium 159.0.8154.112"
+  },
+  "results": [
+    {
+      "id": "startup",
+      "name": "Browser startup",
+      "status": "PASS",
+      "detail": "Version 159.0.8154.112 started"
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium connection",
+      "status": "PASS",
+      "detail": "Commands are answered"
+    },
+    {
+      "id": "loading",
+      "name": "Profile loading",
+      "status": "PASS",
+      "detail": "Configuration of 'Profile A' loaded and validated\nNote - os: pages will be told 'Windows', but the real system is Linux; fonts, GPU and network behaviour still reveal it"
+    },
+    {
+      "id": "profile_persistence",
+      "name": "Profile persistence",
+      "status": "PASS",
+      "detail": "Settings on disk are unchanged after a browser session"
+    },
+    {
+      "id": "consistency",
+      "name": "Browser configuration consistency",
+      "status": "PASS",
+      "detail": "All 7 configured values are in effect"
+    },
+    {
+      "id": "timezone",
+      "name": "Timezone",
+      "status": "PASS",
+      "detail": "UTC (real system value, not overridden)"
+    },
+    {
+      "id": "language",
+      "name": "Language",
+      "status": "PASS",
+      "detail": "en-US, en (real system value, not overridden)"
+    },
+    {
+      "id": "screen",
+      "name": "Screen resolution",
+      "status": "PASS",
+      "detail": "1536x864 (as configured)"
+    },
+    {
+      "id": "webrtc",
+      "name": "WebRTC configuration",
+      "status": "PASS",
+      "detail": "Policy: Strict - no direct UDP (video calls may be slower or fail)\nGREEN: No WebRTC IP exposure detected"
+    },
+    {
+      "id": "cookies",
+      "name": "Cookie persistence",
+      "status": "PASS",
+      "detail": "Cookie survived closing the browser"
+    },
+    {
+      "id": "storage",
+      "name": "LocalStorage persistence",
+      "status": "PASS",
+      "detail": "localStorage survived closing the browser"
+    },
+    {
+      "id": "isolation",
+      "name": "Profile isolation",
+      "status": "PASS",
+      "detail": "A second profile cannot see the first profile's cookie or localStorage"
+    },
+    {
+      "id": "restart",
+      "name": "Browser restart behavior",
+      "status": "PASS",
+      "detail": "Same configuration after restart; no processes left behind"
+    }
+  ],
+  "privacy": {
+    "status": "GREEN",
+    "summary": "No WebRTC IP exposure detected",
+    "messages": [
+      "The strict policy is active: WebRTC offered no address to websites.",
+      "This covers WebRTC only. Websites always see the address your connection uses; only a correctly configured VPN or proxy changes that."
+    ],
+    "policy": "disable_non_proxied_udp",
+    "stun_tested": true,
+    "candidates": [],
+    "interfaces": [
+      {
+        "name": "lo",
+        "up": true,
+        "addresses": [
+          "127.0.0.1"
+        ],
+        "looks_like_vpn": false
+      },
+      {
+        "name": "eth0",
+        "up": true,
+        "addresses": [
+          "192.0.2.2"
+        ],
+        "looks_like_vpn": false
+      }
+    ],
+    "public_ip": null
+  },
+  "duration_seconds": 4.247539869000093
+}
