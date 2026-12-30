@@ -76,6 +76,8 @@ then commit and push (see SKILL.md, step 7).
 
 ## Editing reference images
 - When blanking old boots in a reference slide, fill with the median background colour of that slide and check the rectangle does not cut a character's hair or leave a toe sliver; zoom-crop to check. _(2026-12-29)_
+- Reference backgrounds are rarely pure white (often 245-251): fill blanked areas with the sampled bg colour and paste cut decor with a mask, never as a rectangle, or the edge shows. _(2026-12-30)_
+- To remove a caption over a photo, fill only the stroke pixels (white fill + black outline, dilated) with a small-to-large normalised blur; filling the whole box or shifting texture leaves a visible patch. No cv2 here: scipy.ndimage. _(2026-12-30)_
 
 ## Video recreation
 - For cut-based videos: b/cuts.py style frame-diff on the product area gives the exact cut frames; merge segments under 8 frames (transitions); keep the reference audio by muxing -map 1:a from the original mp4. _(2026-12-29)_
