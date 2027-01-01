@@ -81,3 +81,6 @@ then commit and push (see SKILL.md, step 7).
 
 ## Video recreation
 - For cut-based videos: b/cuts.py style frame-diff on the product area gives the exact cut frames; merge segments under 8 frames (transitions); keep the reference audio by muxing -map 1:a from the original mp4. _(2026-12-29)_
+
+## Sources
+- Before building, grep library/posts.jsonl for the post id: SR often reposts our own outputs, and some links were already made (7719993483250896148 = p0003). Say so instead of making a duplicate. _(2027-01-01)_
