@@ -85,3 +85,4 @@ then commit and push (see SKILL.md, step 7).
 
 ## Sources
 - Before building, grep library/posts.jsonl for the post id: SR often reposts our own outputs, and some links were already made (7719993483250896148 = p0003). Say so instead of making a duplicate. _(2027-01-01)_
+- Language labels in a list of links ("link1 HADA B SPAIN link2 HADA B FRANCE link3"): a label glued to the next link belongs to THAT link; if unsure, ask or make the doubtful one in both languages. _(2027-01-02)_
