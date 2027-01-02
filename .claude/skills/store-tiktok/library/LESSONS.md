@@ -73,6 +73,7 @@ then commit and push (see SKILL.md, step 7).
 
 ## Pair shots / soles
 - picks.sole_index guesses the soleplate photo (compact convex single piece, photo 2-5); always confirm on a sheet: some listings have a heel-pair shot at index 2-5. For video pairs prefer a hand-checked list. _(2026-12-29)_
+- by_colour('red') returns grey/volt boots too: always check the red stack on a sheet (SR good reds: 575, 228, 542, 240, 536, 564). _(2027-01-02)_
 
 ## Editing reference images
 - When blanking old boots in a reference slide, fill with the median background colour of that slide and check the rectangle does not cut a character's hair or leave a toe sliver; zoom-crop to check. _(2026-12-29)_
